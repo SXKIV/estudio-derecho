@@ -353,9 +353,7 @@
     });
     var gActual = Math.max(0, grupos.findIndex(function (g) { return g.items.indexOf(actual) >= 0; }));
     var conGrupos = grupos.length > 1;
-    var donde = actual
-      ? (actual.grupo ? '<span class="ni-grupo">' + esc(actual.grupo) + '</span><span class="ni-sep" aria-hidden="true">›</span>' : '') + '<b>' + esc(actual.titulo) + '</b>'
-      : '<b>' + esc(o.sinActual || '') + '</b>';
+    var donde = dondeIndice(actual, o.sinActual);
     function enlace(x) {
       return '<a href="' + x.href + '" data-item="' + esc(x.id) + '" class="' + (x.leida ? 'leida' : '') + (x.actual ? ' actual' : '') + '"' + (x.actual ? ' aria-current="page"' : '') +
         (x.nota ? ' title="' + esc(x.nota) + '"' : '') + '>' + (x.leida ? '✓ ' : '') + esc(x.titulo) + '</a>';
@@ -364,9 +362,9 @@
       if (!o.conLeidas) return g.items.length;
       return g.items.filter(function (x) { return x.leida; }).length + '/' + g.items.length;
     }
-    return '<div class="nav-indice">' +
+    return '<div class="nav-indice' + (o.fijo ? ' fijo' : '') + '">' +
       '<div class="ni-fila"><div class="ni-donde">' + donde + '</div>' +
-        '<div class="ni-acciones">' + (actual ? '<span class="small">' + (items.indexOf(actual) + 1) + ' de ' + items.length + '</span>' : '') +
+        '<div class="ni-acciones"><span class="small ni-pos"' + (actual ? '>' + (items.indexOf(actual) + 1) + ' de ' + items.length : ' hidden>') + '</span>' +
         '<button type="button" class="ni-abrir" aria-expanded="false">☰ ' + esc(o.etiqueta || 'Índice') + ' <span class="ni-flecha" aria-hidden="true">▾</span></button>' + (o.extra || '') + '</div></div>' +
       '<div class="ni-avance" aria-hidden="true">' + items.map(function (x) {
         return '<a href="' + x.href + '" tabindex="-1" data-item="' + esc(x.id) + '" title="' + esc(x.titulo) + '" class="' + (x.leida ? 'leida' : '') + (x.actual ? ' actual' : '') + '"></a>';
@@ -380,6 +378,16 @@
         }).join('') +
       '</div></div>';
   }
+  function dondeIndice(actual, sinActual) {
+    return actual
+      ? (actual.grupo ? '<span class="ni-grupo">' + esc(actual.grupo) + '</span><span class="ni-sep" aria-hidden="true">›</span>' : '') + '<b>' + esc(actual.titulo) + '</b>'
+      : '<b>' + esc(sinActual || '') + '</b>';
+  }
+  // Índice abierto: muestra las secciones del grupo k (pestaña horizontal).
+  function elegirGrupoIndice(nav, k) {
+    $$('.ni-grupos button', nav).forEach(function (x) { var si = x.dataset.g === String(k); x.classList.toggle('activo', si); x.setAttribute('aria-selected', String(si)); });
+    $$('.ni-lista', nav).forEach(function (l) { l.hidden = l.dataset.g !== String(k); });
+  }
   function conectarBarraIndice(c) {
     var nav = $('.nav-indice', c); if (!nav) return;
     var abrir = $('.ni-abrir', nav), panel = $('.ni-panel', nav);
@@ -387,17 +395,14 @@
     abrir.onclick = function () { mostrar(panel.hidden); };
     nav.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { mostrar(false); abrir.focus(); } });
     $$('.ni-grupos button', nav).forEach(function (b) {
-      b.onclick = function () {
-        $$('.ni-grupos button', nav).forEach(function (x) { var si = x === b; x.classList.toggle('activo', si); x.setAttribute('aria-selected', String(si)); });
-        $$('.ni-lista', nav).forEach(function (l) { l.hidden = l.dataset.g !== b.dataset.g; });
-      };
+      b.onclick = function () { elegirGrupoIndice(nav, b.dataset.g); };
     });
     // Al elegir un ítem, el índice se cierra (la vista se vuelve a dibujar igual; esto cubre la vista de lista).
     $$('.ni-lista a', nav).forEach(function (a) { a.addEventListener('click', function () { mostrar(false); }); });
   }
-  function barraContenido(u, d, actual, extra) {
+  function barraContenido(u, d, actual, extra, fijo) {
     return barraIndice({
-      conLeidas: true, extra: extra, sinActual: u.secciones.length + ' secciones',
+      conLeidas: true, extra: extra, fijo: fijo, sinActual: u.secciones.length + ' secciones',
       items: u.secciones.map(function (s) {
         return { id: s.id, titulo: s.titulo, href: rutaSec(u, s), grupo: s.grupo, leida: !!d.leidas[u.id + ':' + s.id], actual: actual === s.id };
       })
@@ -555,18 +560,62 @@
   function pintarLista(c, u, ancla, sub) {
     var d = E.datos();
     var html = '';
-    html += barraContenido(u, d, null, botonModo('lista')) + materialBase(u);
+    html += barraContenido(u, d, null, botonModo('lista'), true) + materialBase(u);
     u.secciones.forEach(function (s) {
       html += '<section class="seccion" id="sec-' + s.id + '">' + cabeceraSeccion(u, s, d, true) + fichaCaso(s) + s.html + avisoCasos(u, s) + pieCaso(s) + bloqueInteractivos(u, s) + '</section>';
     });
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" style="text-decoration:none" href="#/u/' + u.id + '/oral">Preguntas orales</a></div>';
     c.innerHTML = html;
-    conectarLeidas(c, u); conectarBarraIndice(c);
+    conectarLeidas(c, u); conectarBarraIndice(c); fijarIndiceLista(c, u);
     montarInteractivos(c, u);
     if (ancla) {
       var s = $('#sec-' + ancla, c);
       irAlElemento((sub && s && $('[data-sub="' + sub + '"]', s)) || s, true);
     }
+  }
+
+  /* Vista de lista: el índice compacto queda fijo arriba (bajo la cabecera de la página) y sigue
+     la sección que se está leyendo: «dónde estoy», «N de M», la barra de avance y, con el índice
+     cerrado, la pestaña de su grupo. --margen-fijo deja los saltos a secciones y subsecciones
+     debajo del índice (ver estilos.css). */
+  function fijarIndiceLista(c, u) {
+    var nav = $('.nav-indice.fijo', c); if (!nav) return;
+    var cab = $('header.top'), panel = $('.ni-panel', nav), pos = $('.ni-pos', nav);
+    var secs = u.secciones.map(function (s) { return { s: s, el: $('#sec-' + s.id, c) }; }).filter(function (x) { return x.el; });
+    var actual = null, pendiente = false;
+    function medir() {
+      var alto = cab ? cab.offsetHeight : 0;
+      nav.style.top = alto + 'px';
+      if (panel.hidden) c.style.setProperty('--margen-fijo', (alto + nav.offsetHeight + 12) + 'px');
+    }
+    function mostrar(x) {
+      $('.ni-donde', nav).innerHTML = dondeIndice(x && x.s, u.secciones.length + ' secciones');
+      pos.hidden = !x; pos.textContent = x ? (u.secciones.indexOf(x.s) + 1) + ' de ' + u.secciones.length : '';
+      $$('[data-item]', nav).forEach(function (a) {
+        var si = !!x && a.dataset.item === x.s.id;
+        a.classList.toggle('actual', si);
+        if (a.closest('.ni-lista')) { if (si) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }
+      });
+      var enlace = x && $$('.ni-lista a', nav).filter(function (a) { return a.dataset.item === x.s.id; })[0];
+      if (enlace && panel.hidden) elegirGrupoIndice(nav, enlace.closest('.ni-lista').dataset.g);
+    }
+    function revisar() {
+      pendiente = false;
+      if (!nav.isConnected) return soltar(); // «Ver como diapositivas» redibuja sin pasar por enrutar()
+      // Cuenta como visible la última sección cuyo inicio ya llegó (casi) al borde del índice;
+      // el margen cubre el salto por el índice, que deja el título 12-20 px más abajo.
+      var r = nav.getBoundingClientRect(), linea = r.bottom + 40, x = null;
+      secs.forEach(function (o) { if (o.el.getBoundingClientRect().top <= linea) x = o; });
+      if (x !== actual) { actual = x; mostrar(x); }
+      nav.classList.toggle('pegado', window.scrollY > 0 && r.top <= parseFloat(nav.style.top) + 1);
+    }
+    function alMover() { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }
+    function alCambiarTamano() { if (nav.isConnected) medir(); alMover(); }
+    function soltar() { window.removeEventListener('scroll', alMover); window.removeEventListener('resize', alCambiarTamano); }
+    medir(); revisar();
+    window.addEventListener('scroll', alMover, { passive: true });
+    window.addEventListener('resize', alCambiarTamano);
+    E.alSalir(soltar);
   }
 
   function pintarDiapositivas(c, u, ancla, sub) {
