@@ -203,10 +203,12 @@
       else if (meta.bloque !== bloque) { bloque = meta.bloque; html += '<div class="lat-titulo">' + esc(bloque) + '</div>'; }
       var u = E.unidad(meta.id);
       if (!u) { html += '<span class="lat-link pronto">' + nombreUnidadHtml(meta) + '<span class="sub">Próximamente</span></span>'; return; }
+      // El dominio y la barra se ven solo en la unidad abierta; en las demás, al pasar el mouse (title).
       var res = SRS.resumen(u.preguntas, d.preguntas);
       var activo = ruta === '#/u/' + u.id || ruta.indexOf('#/u/' + u.id + '/') === 0;
-      html += '<a class="lat-link' + (activo ? ' activo' : '') + '" href="#/u/' + u.id + '">' + nombreUnidadHtml(u) +
-        '<span class="sub">' + res.porcentaje + '% dominio · ' + res.total + ' preguntas</span>' + minibarra(res) + '</a>';
+      var detalle = res.porcentaje + '% dominio · ' + res.total + ' preguntas';
+      html += '<a class="lat-link' + (activo ? ' activo' : '') + '" href="#/u/' + u.id + '"' + (activo ? ' aria-current="page"' : ' title="' + esc(detalle) + '"') + '>' + nombreUnidadHtml(u) +
+        (activo ? '<span class="sub">' + detalle + '</span>' + minibarra(res) : '') + '</a>';
     });
     $('#lateral').innerHTML = html;
     var pend = SRS.resumen(E.todasLasPreguntas(), d.preguntas).vencidas;
