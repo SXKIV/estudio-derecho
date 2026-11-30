@@ -55,7 +55,11 @@ header.top{
 }
 .top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;min-height:64px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.marca .punto{width:10px;height:10px;background:var(--yellow);border:2px solid var(--acento);border-radius:50%}
+/* Logo: libro abierto (estudio) con una balanza (derecho), en el color de la materia y el amarillo UC. */
+.marca .logo{width:34px;height:34px;flex:none;display:block}
+.logo-fondo{fill:var(--acento)}
+.logo-balanza{stroke:var(--yellow);fill:var(--yellow)}
+.logo-libro{fill:#fff}
 .marca b{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:900}
 .marca span{font-size:13px;color:var(--muted);font-weight:700}
 .top-der{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

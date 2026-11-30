@@ -46,6 +46,8 @@ motor/                      igual para todas las materias — no depende del con
   estilos.css                 colores y diseño (paleta UC: azul #1479c9, amarillo #ffdd00);
                               los colores son variables de :root y se redefinen en
                               :root[data-theme="dark"] (modo oscuro). Usar var(--…), no #hex.
+                              Logo de la cabecera (.logo: libro abierto con balanza): SVG en línea en index.html y
+                              materia.html; se pinta con --acento y --yellow
   tema.js                     botón 🌙/☀️ de modo claro/oscuro (se carga en el <head>)
   iconos.js                   íconos SVG propios de un color (Icono('libro')); la interfaz no usa emojis.
                               El campo icono de una unidad acepta un nombre de iconos.js o un emoji
