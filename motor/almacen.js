@@ -8,6 +8,7 @@
   var CLAVE_PERFILES = 'ed:perfiles';
   var CLAVE_ACTIVO = 'ed:perfil-activo';
   var CLAVE_AVISO = 'ed:aviso-visto';
+  var CLAVE_TUTORIAL = 'ed:tutorial-visto'; // guía rápida (tutorial.js): una vez por navegador
   var memoria = {}; // respaldo si el navegador bloquea localStorage
 
   function leer(clave, porDefecto) {
@@ -113,7 +114,9 @@
     },
 
     avisoVisto: function () { return !!leer(CLAVE_AVISO, false); },
-    marcarAviso: function () { escribir(CLAVE_AVISO, true); }
+    marcarAviso: function () { escribir(CLAVE_AVISO, true); },
+    tutorialVisto: function () { return !!leer(CLAVE_TUTORIAL, false); },
+    marcarTutorial: function () { escribir(CLAVE_TUTORIAL, true); }
   };
 
   window.Almacen = Almacen;

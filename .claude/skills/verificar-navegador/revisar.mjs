@@ -76,6 +76,8 @@ export default async function run(page) {
   await page.fill('#nuevo-perfil', env.VN_PERFIL || 'Revisión');
   await page.click('#f-perfil button');
   await page.waitForSelector('#lateral a.lat-link', { state: 'attached' });
+  // Al crear el primer perfil se abre la guía rápida (motor/tutorial.js): se salta para seguir.
+  if (await page.$('.guia')) await page.click('.guia-saltar');
   await page.evaluate(() => localStorage.setItem('estudio-vista-contenido', 'diapositivas'));
   const todas = (await page.$$eval('#lateral a.lat-link[href^="#/u/"]', (as) => as.map((a) => a.getAttribute('href').split('/')[2])));
   const unidades = env.VN_UNIDADES ? env.VN_UNIDADES.split(',').map((s) => s.trim()).filter(Boolean) : todas;
