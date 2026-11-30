@@ -10,7 +10,7 @@ Se publica con GitHub Pages desde la rama `main` y se comparte con amigos.
 El nombre visible de la página es **«Derecho al Estudio»** (antes «Estudio Derecho»; el repo y el formato
 del archivo de progreso, `formato: 'estudio-derecho'` en `almacen.js`, conservan el nombre antiguo para no
 romper la importación de progresos ya exportados). La portada y cada materia terminan con la firma
-«Joaquín Anza Pizarro - DT DEPT» (`.firma` en `estilos.css`): no cambiarla ni quitarla.
+«© Joaquín Anza Pizarro - DT DEPT» (`.firma` en `estilos.css`, con la tipografía de la página): no cambiarla ni quitarla.
 
 ## Reglas de contenido
 - No publicar notas ni calificaciones de nadie, ni datos personales.

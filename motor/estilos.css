@@ -334,8 +334,8 @@ figure.diagrama figcaption{font-size:13px;color:var(--muted);margin-top:8px;text
 footer.pie{border-top:1px solid var(--line);padding:16px 22px;font-size:12.5px;color:var(--muted);background:var(--card)}
 /* Agradecimiento opcional de la materia (materia.js), bajo la descripción del inicio. */
 .agradecimiento{margin:-4px 0 0;font-size:14.5px;color:var(--muted);font-style:italic}
-/* Firma al pie (portada y materia): centrada y con letra serif, como en la primera página web del autor. */
-.firma{margin:14px 0 0;text-align:center;font-family:"Times New Roman",Times,serif;font-size:17px;color:var(--ink)}
+/* Firma al pie (portada y materia): centrada, con la tipografía de la página. */
+.firma{margin:14px 0 0;text-align:center;font-size:14.5px;font-weight:700;color:var(--ink)}
 
 /* ---------- Portada ---------- */
 .portada{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
