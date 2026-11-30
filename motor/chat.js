@@ -192,6 +192,15 @@
       }
       burbuja.onclick = function () { panel.classList.toggle('oculto'); if (!panel.classList.contains('oculto')) panel.querySelector('#chat-in').focus(); };
       panel.querySelector('#chat-x').onclick = function () { panel.classList.add('oculto'); };
+      // Al bajar leyendo, la burbuja se esconde (en el celular tapaba texto y botones); al subir,
+      // vuelve. La clase .escondida solo tiene efecto en pantallas angostas (estilos.css).
+      var ultimoY = window.scrollY;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        if (Math.abs(y - ultimoY) < 6) return;
+        burbuja.classList.toggle('escondida', y > ultimoY && y > 80 && panel.classList.contains('oculto'));
+        ultimoY = y;
+      }, { passive: true });
       panel.querySelector('#chat-f').onsubmit = function (e) { e.preventDefault(); var i = panel.querySelector('#chat-in'); preguntar(i.value); i.value = ''; };
     },
     buscar: function (q) { return buscar(q); }
