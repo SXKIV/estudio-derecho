@@ -130,6 +130,11 @@ materias/
 - U3 3.2/3.3.2: el apunte de Goldenberg incluye a los directores entre los relacionados del art. 84 N°2
   (crédito permitido en condiciones no más favorables) y, a la vez, el N°4 prohíbe «en ningún caso» el
   crédito a directores y a sociedades en que participen. No se hicieron preguntas sobre ese cruce.
+- Casos / Cencosud (tarjeta Jumbo Más): el apunte dice que la comisión subió de $190 a $490 y que se devolvieron
+  «$400 de exceso» a más de dos millones de tarjetahabientes; según el Sernac, pasó de $460 a $990 desde marzo de 2006
+  y los afectados fueron unos 608 mil o 700.486. El apunte no da el año (Corte Suprema, 24 de abril de 2013, según el
+  Sernac) y las fuentes revisadas no mencionan el Costanera Center (callout amarillo). La tarjeta de la U1
+  (`cc-proconsumidor`) repite las cifras del apunte; no se cambió.
 - U8: número de la Ley Fintech (el apunte dice 21.521 y 21.236).
 - U9/U10: numeración del delito de información falsa y de oferta sin registro (arts. 59 A / 62 a);
   el apunte completo mantiene la contradicción.
@@ -145,23 +150,8 @@ materias/
 
 ## Próximas tareas (cada una en una conversación nueva)
 Cada tarea es un pull request propio. Al empezar: `git checkout main && git pull`, leer este archivo y
-la sección de la tarea, y crear la rama indicada. Las tareas A, B y C-contenido son de contenido; C-motor
+la sección de la tarea, y crear la rama indicada. Las tareas B y C-contenido son de contenido; C-motor
 y D son de `motor/` (PR separados, como pide «Fuentes y colaboración»).
-
-### A. Caso Cencosud / tarjeta Jumbo Más (apunte de Goldenberg, 3.14.2)
-- Rama `actualizacion/financiamiento-casos-cencosud`. Goldenberg tiene hoy un solo caso (Cofisa).
-- **No confundir** con el caso `videla` de `casos.js` (Matías Videla / Cencosud, uso de información
-  privilegiada, apunte de Gaspar). Es otro caso: `id: 'cencosud-jumbo'`, `grupo: 'Prof. Goldenberg'`,
-  título con el año que dé el apunte. Va justo después de Cofisa (las secciones se pueden reordenar).
-- Fuente: `Financiamiento-Gol-Completo.pdf`, punto 3.14.2 (buscar la página con `r.outline`, como en
-  «Numerar una unidad»). La U1 ya lo menciona: sección `credito-consumo`, sub `cc-proconsumidor`, y hay
-  una V/F publicada sobre «Jumbo Más». Usar esos datos como referencia, sin cambiarlos.
-- Forma: la de «Casos vistos en clases» (ficha con `datos`, `enLaMateria` →
-  `{ u: 'u1', seccion: 'credito-consumo', sub: 'cc-proconsumidor' }`, fuentes https; subsecciones
-  `cencosud-jumbo-hechos`, `-problema`, `-decision`, `-importancia`, `-contexto`). Contexto externo solo
-  con datos confirmados en la fuente enlazada; si no coincide con el apunte, callout amarillo.
-- Preguntas al final de `casos.js`: la oral del caso y 2–3 alternativas o V/F. Actualizar el «Estado
-  (financiamiento)» de «Casos vistos en clases» (16 casos).
 
 ### B. Ejercicio de cuenta corriente mercantil (Transportes Pacífico SpA con Comercial Andes Ltda.)
 - Rama `actualizacion/financiamiento-u2-ejercicio-ccm`. Ejercicio entregado en papel por Goldenberg.
@@ -362,7 +352,8 @@ sección. Así heredan diapositivas, «Comprueba lo que leíste», modo oral, re
 5. `verificar.js` revisa que `enLaMateria` apunte a unidades, secciones y subsecciones existentes
    y que las fuentes sean links https con título.
 
-**Estado (financiamiento):** `casos.js` tiene 15 casos, en el orden del apunte: Cofisa, Inverlink, Howey,
+**Estado (financiamiento):** `casos.js` tiene 16 casos, en el orden de los apuntes: Cofisa, Cencosud / tarjeta
+Jumbo Más (`cencosud-jumbo`, Goldenberg 3.14.2; no confundir con `videla`), Inverlink, Howey,
 Azul Azul, Aurus, Sartor, Crisis subprime, Chang, Clínica Las Condes, Piñera/LAN, Cascadas, La Polar,
 Videla/Cencosud, Blanco y Negro y Navarrete/CAP. Incluye todos los que el apunte de Gaspar marca con la
 nota «Pregunta de examen». Cada caso tiene subsecciones `<id>-hechos`, `-problema`, `-decision`,
