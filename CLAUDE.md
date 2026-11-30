@@ -20,7 +20,9 @@ romper la importación de progresos ya exportados). La portada y cada materia te
   que entregó el usuario: los apuntes completos de clases de ambos profesores
   (`Financiamiento-Gol-Completo.pdf` y `Financiamiento-Gaspar Completo.pdf`), los apuntes y
   diapositivas del Prof. Goldenberg y Sandoval, Derecho Comercial, tomo II (5ª ed., 2005).
-  No se nombra en la página ni en el repo a quien escribió los apuntes completos. Lo que viene
+  A quien redactó y preparó los apuntes se le nombra solo por su nombre de pila («Naomi»), y solo en el
+  agradecimiento del inicio de la materia (`agradecimiento` en `materia.js`); nunca su apellido ni en
+  otra parte de la página o del repo. Lo que viene
   de Sandoval va en secciones «Profundización (Sandoval)» o con la fuente indicada. No agregar
   normas ni artículos de memoria. Si algo no está en el material, se deja fuera o se marca
   como pendiente.
