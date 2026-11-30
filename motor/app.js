@@ -377,11 +377,32 @@
   function materialBase(u) {
     return u.lecturas ? '<details class="material-base"><summary>📚 Material base</summary><p>' + u.lecturas + '</p></details>' : '';
   }
-  // conGrupo: en la vista de lista (sin barra de «dónde estoy») el punto principal va sobre el título;
-  // en diapositivas ya se ve en el índice compacto.
-  function cabeceraSeccion(u, s, d, conGrupo) {
+  // enLista: en la vista de lista (sin barra de «dónde estoy») el punto principal va sobre el título
+  // y el botón «Marcar como leída» al lado del título. En diapositivas, el punto se ve en el índice
+  // compacto y la marca va al final, en «✓ Leída y seguir» (ver navDiapositiva).
+  function botonLeida(s, leida, extra) {
+    return '<button type="button" class="marcar-leida' + (leida ? ' si' : '') + (extra ? ' ' + extra : '') + '" data-sec="' + s.id + '">' + (leida ? '✓ Leída' : 'Marcar como leída') + '</button>';
+  }
+  function cabeceraSeccion(u, s, d, enLista) {
     var leida = d.leidas[u.id + ':' + s.id];
-    return (s.grupo && conGrupo ? '<div class="kicker grupo-seccion">' + esc(s.grupo) + '</div>' : '') + '<h2><span>' + esc(s.titulo) + '</span><button class="marcar-leida' + (leida ? ' si' : '') + '" data-sec="' + s.id + '">' + (leida ? '✓ Leída' : 'Marcar como leída') + '</button></h2>';
+    return (s.grupo && enLista ? '<div class="kicker grupo-seccion">' + esc(s.grupo) + '</div>' : '') + '<h2><span>' + esc(s.titulo) + '</span>' + (enLista ? botonLeida(s, leida) : '') + '</h2>';
+  }
+  /* Pie de la diapositiva. Si la sección no está leída: «Seguir sin marcar» y «✓ Leída y seguir: …»
+     (marca y avanza en un clic). Si ya está leída: «✓ Leída» (para desmarcar) y «… →».
+     Se dibujan ambas variantes y la clase .leida del <nav> elige cuál se ve. */
+  function navDiapositiva(u, s, ant, sig, leida) {
+    var der;
+    if (sig) {
+      der = '<span class="diapo-sig">' +
+        botonLeida(s, true, 'si-leida') +
+        '<a class="seguir-sin-marcar si-no-leida" href="' + rutaSec(u, sig) + '">Seguir sin marcar</a>' +
+        '<a class="btn si-no-leida" data-marcar="' + s.id + '" href="' + rutaSec(u, sig) + '">✓ Leída y seguir: ' + esc(sig.titulo) + ' →</a>' +
+        '<a class="btn si-leida" href="' + rutaSec(u, sig) + '">' + esc(sig.titulo) + ' →</a></span>';
+    } else {
+      der = '<span class="diapo-fin">' + botonLeida(s, leida) + '<a class="btn" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" href="#/u/' + u.id + '/oral">Preguntas orales</a></span>';
+    }
+    return '<nav class="diapo-nav' + (leida ? ' leida' : '') + '" data-sec="' + s.id + '">' +
+      (ant ? '<a class="btn sec" href="' + rutaSec(u, ant) + '">← ' + esc(ant.titulo) + '</a>' : '<span></span>') + der + '</nav>';
   }
   /* ---------------- ejemplos interactivos ----------------
      Cada interactivo lleva seccion:'<id>'. Se ordenan según el orden de las secciones de la
@@ -464,22 +485,27 @@
     return links.length ? '<div class="callout caso-relacionado"><p>⚖️ ' + (links.length === 1 ? 'Caso relacionado: ' : 'Casos relacionados: ') + links.join(' · ') + '</p></div>' : '';
   }
   function conectarLeidas(c, u) {
+    function marcar(sec, si) {
+      var d2 = E.datos(), k = u.id + ':' + sec;
+      if (si) d2.leidas[k] = d2.leidas[k] || Date.now(); else delete d2.leidas[k];
+      Almacen.guardar(E.materia.id, d2);
+      $$('.marcar-leida[data-sec="' + sec + '"]:not(.si-leida)', c).forEach(function (b) { b.classList.toggle('si', si); b.textContent = si ? '✓ Leída' : 'Marcar como leída'; });
+      $$('.diapo-nav[data-sec="' + sec + '"]', c).forEach(function (n) { n.classList.toggle('leida', si); });
+      $$('.nav-indice [data-item="' + sec + '"]', c).forEach(function (a) {
+        a.classList.toggle('leida', si);
+        if (a.textContent) a.textContent = (si ? '✓ ' : '') + a.textContent.replace(/^✓ /, '');
+      });
+      $$('.ni-lista', c).forEach(function (l) {
+        var t = $('.ni-grupos button[data-g="' + l.dataset.g + '"] .ni-cuenta', c);
+        if (t) t.textContent = $$('a.leida', l).length + '/' + $$('a', l).length;
+      });
+    }
     $$('.marcar-leida', c).forEach(function (b) {
-      b.onclick = function () {
-        var d2 = E.datos(), k = u.id + ':' + b.dataset.sec;
-        if (d2.leidas[k]) delete d2.leidas[k]; else d2.leidas[k] = Date.now();
-        Almacen.guardar(E.materia.id, d2);
-        b.classList.toggle('si', !!d2.leidas[k]); b.textContent = d2.leidas[k] ? '✓ Leída' : 'Marcar como leída';
-        $$('.nav-indice [data-item="' + b.dataset.sec + '"]', c).forEach(function (a) {
-          a.classList.toggle('leida', !!d2.leidas[k]);
-          if (a.textContent) a.textContent = (d2.leidas[k] ? '✓ ' : '') + a.textContent.replace(/^✓ /, '');
-        });
-        $$('.ni-lista', c).forEach(function (l) {
-          var t = $('.ni-grupos button[data-g="' + l.dataset.g + '"] .ni-cuenta', c);
-          if (t) t.textContent = $$('a.leida', l).length + '/' + $$('a', l).length;
-        });
-      };
+      // El botón «✓ Leída» del pie (.si-leida) solo desmarca; los demás alternan.
+      b.onclick = function () { marcar(b.dataset.sec, b.classList.contains('si-leida') ? false : !E.datos().leidas[u.id + ':' + b.dataset.sec]); };
     });
+    // «✓ Leída y seguir»: marca y deja que el link lleve a la diapositiva siguiente.
+    $$('[data-marcar]', c).forEach(function (a) { a.addEventListener('click', function () { marcar(a.dataset.marcar, true); }); });
   }
   function botonModo(modo) {
     return modo === 'lista'
@@ -534,11 +560,8 @@
       (subs.length ? '<nav class="subindice" aria-label="Subsecciones">' + subs.map(function (x) { return '<a href="' + rutaSec(u, s, x.id) + '">' + esc(x.titulo) + '</a>'; }).join('') + '</nav>' : '') +
       s.html + avisoCasos(u, s) + pieCaso(s) + bloqueInteractivos(u, s) +
       '<div class="comprueba" id="comprueba"></div>' +
-      '<nav class="diapo-nav">' +
-        (ant ? '<a class="btn sec" href="' + rutaSec(u, ant) + '">← ' + esc(ant.titulo) + '</a>' : '<span></span>') +
-        (sig ? '<a class="btn" href="' + rutaSec(u, sig) + '">' + esc(sig.titulo) + ' →</a>'
-             : '<span class="diapo-fin"><a class="btn" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" href="#/u/' + u.id + '/oral">Preguntas orales</a></span>') +
-      '</nav></section>' + flecha(sig, 'der') + '</div>';
+      navDiapositiva(u, s, ant, sig, !!d.leidas[u.id + ':' + s.id]) +
+      '</section>' + flecha(sig, 'der') + '</div>';
     c.innerHTML = html;
     conectarLeidas(c, u); conectarBarraIndice(c);
     montarInteractivos(c, u);
