@@ -217,7 +217,9 @@ Sandoval no está en el cuaderno de NotebookLM.
      lista» se ven todas seguidas). Al final de cada diapositiva aparece «Comprueba lo que leíste»
      con las preguntas cuyo `seccion` es esa sección.
      - `grupo` (opcional): el punto principal del apunte al que pertenece la sección, p. ej.
-       `grupo: '1. Dinero'`. Agrupa el índice de pestañas y se muestra sobre el título.
+       `grupo: '1. Dinero'`. Agrupa el índice de pestañas y se muestra sobre el título. El índice es
+       compacto (una línea con «dónde estoy» y una barra de avance); al abrirlo, cada `grupo` es una
+       pestaña horizontal con sus secciones debajo. Los ejemplos interactivos usan el mismo índice.
        Las secciones siguen el orden y la numeración del apunte completo de clases.
      - Subsecciones: los títulos internos llevan `data-sub` con un id único en la unidad y el número
        del apunte, p. ej. `<h3 data-sub="dinero-funciones">1.1.2. Funciones y naturaleza jurídica</h3>`.

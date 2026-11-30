@@ -296,15 +296,72 @@
   function rutaSec(u, s, sub) { return '#/u/' + u.id + '/contenido/' + s.id + (sub ? '/' + sub : ''); }
   // Campo opcional de la sección: grupo:'1. Dinero' (punto principal del apunte). Agrupa el índice
   // y se muestra sobre el título de la diapositiva.
-  function chipsIndice(u, d, actual) {
-    var grupo = null;
-    return '<div class="indice">' + u.secciones.map(function (s) {
-      var leida = d.leidas[u.id + ':' + s.id];
-      var cab = '';
-      if (s.grupo && s.grupo !== grupo) cab = '<span class="indice-grupo">' + esc(s.grupo) + '</span>';
-      grupo = s.grupo || null;
-      return cab + '<a href="' + rutaSec(u, s) + '" class="' + (leida ? 'leida' : '') + (actual === s.id ? ' actual' : '') + '"' + (actual === s.id ? ' aria-current="page"' : '') + '>' + (leida ? '✓ ' : '') + esc(s.titulo) + '</a>';
-    }).join('') + '</div>';
+  /* Índice compacto: una línea con «dónde estoy», una barra de avance (un segmento por ítem) y un
+     botón que abre el índice completo. Abierto, los puntos principales (grupo) van en una fila y
+     debajo las secciones del punto elegido. Sirve para el contenido y para los ejemplos.
+     items: [{ id, titulo, href, grupo, leida, actual, nota }] */
+  function barraIndice(o) {
+    var items = o.items, actual = items.filter(function (x) { return x.actual; })[0];
+    var grupos = [];
+    items.forEach(function (x) {
+      var g = grupos[grupos.length - 1];
+      if (!g || g.nombre !== (x.grupo || '')) grupos.push(g = { nombre: x.grupo || '', items: [] });
+      g.items.push(x);
+    });
+    var gActual = Math.max(0, grupos.findIndex(function (g) { return g.items.indexOf(actual) >= 0; }));
+    var conGrupos = grupos.length > 1;
+    var donde = actual
+      ? (actual.grupo ? '<span class="ni-grupo">' + esc(actual.grupo) + '</span><span class="ni-sep" aria-hidden="true">›</span>' : '') + '<b>' + esc(actual.titulo) + '</b>'
+      : '<b>' + esc(o.sinActual || '') + '</b>';
+    function enlace(x) {
+      return '<a href="' + x.href + '" data-item="' + esc(x.id) + '" class="' + (x.leida ? 'leida' : '') + (x.actual ? ' actual' : '') + '"' + (x.actual ? ' aria-current="page"' : '') +
+        (x.nota ? ' title="' + esc(x.nota) + '"' : '') + '>' + (x.leida ? '✓ ' : '') + esc(x.titulo) + '</a>';
+    }
+    function cuenta(g) {
+      if (!o.conLeidas) return g.items.length;
+      return g.items.filter(function (x) { return x.leida; }).length + '/' + g.items.length;
+    }
+    return '<div class="nav-indice">' +
+      '<div class="ni-fila"><div class="ni-donde">' + donde + '</div>' +
+        '<div class="ni-acciones">' + (actual ? '<span class="small">' + (items.indexOf(actual) + 1) + ' de ' + items.length + '</span>' : '') +
+        '<button type="button" class="ni-abrir" aria-expanded="false">☰ ' + esc(o.etiqueta || 'Índice') + ' <span class="ni-flecha" aria-hidden="true">▾</span></button>' + (o.extra || '') + '</div></div>' +
+      '<div class="ni-avance" aria-hidden="true">' + items.map(function (x) {
+        return '<a href="' + x.href + '" tabindex="-1" data-item="' + esc(x.id) + '" title="' + esc(x.titulo) + '" class="' + (x.leida ? 'leida' : '') + (x.actual ? ' actual' : '') + '"></a>';
+      }).join('') + '</div>' +
+      '<div class="ni-panel" hidden>' +
+        (conGrupos ? '<div class="ni-grupos" role="tablist">' + grupos.map(function (g, k) {
+          return '<button type="button" role="tab" data-g="' + k + '" aria-selected="' + (k === gActual) + '"' + (k === gActual ? ' class="activo"' : '') + '>' + esc(g.nombre || 'Otros') + ' <span class="ni-cuenta">' + cuenta(g) + '</span></button>';
+        }).join('') + '</div>' : '') +
+        grupos.map(function (g, k) {
+          return '<div class="ni-lista" data-g="' + k + '"' + (k === gActual ? '' : ' hidden') + '>' + g.items.map(enlace).join('') + '</div>';
+        }).join('') +
+      '</div></div>';
+  }
+  function conectarBarraIndice(c) {
+    var nav = $('.nav-indice', c); if (!nav) return;
+    var abrir = $('.ni-abrir', nav), panel = $('.ni-panel', nav);
+    function mostrar(si) { panel.hidden = !si; abrir.setAttribute('aria-expanded', String(si)); nav.classList.toggle('abierto', si); }
+    abrir.onclick = function () { mostrar(panel.hidden); };
+    nav.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { mostrar(false); abrir.focus(); } });
+    $$('.ni-grupos button', nav).forEach(function (b) {
+      b.onclick = function () {
+        $$('.ni-grupos button', nav).forEach(function (x) { var si = x === b; x.classList.toggle('activo', si); x.setAttribute('aria-selected', String(si)); });
+        $$('.ni-lista', nav).forEach(function (l) { l.hidden = l.dataset.g !== b.dataset.g; });
+      };
+    });
+    // Al elegir un ítem, el índice se cierra (la vista se vuelve a dibujar igual; esto cubre la vista de lista).
+    $$('.ni-lista a', nav).forEach(function (a) { a.addEventListener('click', function () { mostrar(false); }); });
+  }
+  function barraContenido(u, d, actual, extra) {
+    return barraIndice({
+      conLeidas: true, extra: extra, sinActual: u.secciones.length + ' secciones',
+      items: u.secciones.map(function (s) {
+        return { id: s.id, titulo: s.titulo, href: rutaSec(u, s), grupo: s.grupo, leida: !!d.leidas[u.id + ':' + s.id], actual: actual === s.id };
+      })
+    });
+  }
+  function materialBase(u) {
+    return u.lecturas ? '<details class="material-base"><summary>📚 Material base</summary><p>' + u.lecturas + '</p></details>' : '';
   }
   function cabeceraSeccion(u, s, d) {
     var leida = d.leidas[u.id + ':' + s.id];
@@ -397,15 +454,21 @@
         if (d2.leidas[k]) delete d2.leidas[k]; else d2.leidas[k] = Date.now();
         Almacen.guardar(E.materia.id, d2);
         b.classList.toggle('si', !!d2.leidas[k]); b.textContent = d2.leidas[k] ? '✓ Leída' : 'Marcar como leída';
-        var chip = $('.indice a[href$="/' + b.dataset.sec + '"]', c);
-        if (chip) { chip.classList.toggle('leida', !!d2.leidas[k]); chip.textContent = (d2.leidas[k] ? '✓ ' : '') + chip.textContent.replace(/^✓ /, ''); }
+        $$('.nav-indice [data-item="' + b.dataset.sec + '"]', c).forEach(function (a) {
+          a.classList.toggle('leida', !!d2.leidas[k]);
+          if (a.textContent) a.textContent = (d2.leidas[k] ? '✓ ' : '') + a.textContent.replace(/^✓ /, '');
+        });
+        $$('.ni-lista', c).forEach(function (l) {
+          var t = $('.ni-grupos button[data-g="' + l.dataset.g + '"] .ni-cuenta', c);
+          if (t) t.textContent = $$('a.leida', l).length + '/' + $$('a', l).length;
+        });
       };
     });
   }
   function botonModo(modo) {
     return modo === 'lista'
-      ? '<button class="btn ghost" id="cambiar-vista" data-modo="diapositivas">▭ Ver como diapositivas</button>'
-      : '<button class="btn ghost" id="cambiar-vista" data-modo="lista">☰ Ver todo como lista</button>';
+      ? '<button type="button" class="ni-modo" id="cambiar-vista" data-modo="diapositivas">Ver como diapositivas</button>'
+      : '<button type="button" class="ni-modo" id="cambiar-vista" data-modo="lista">Ver todo como lista</button>';
   }
   function irAlElemento(el, suave) {
     if (el) setTimeout(function () { el.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' }); }, 30);
@@ -420,14 +483,13 @@
   function pintarLista(c, u, ancla, sub) {
     var d = E.datos();
     var html = '';
-    if (u.lecturas) html += '<div class="callout"><p><b>Material base:</b> ' + u.lecturas + '</p></div>';
-    html += '<div class="diapo-barra">' + chipsIndice(u, d, null) + '<div class="diapo-acciones">' + botonModo('lista') + '</div></div>';
+    html += barraContenido(u, d, null, botonModo('lista')) + materialBase(u);
     u.secciones.forEach(function (s) {
       html += '<section class="seccion" id="sec-' + s.id + '">' + cabeceraSeccion(u, s, d) + fichaCaso(s) + s.html + avisoCasos(u, s) + pieCaso(s) + bloqueInteractivos(u, s) + '</section>';
     });
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" style="text-decoration:none" href="#/u/' + u.id + '/oral">Preguntas orales</a></div>';
     c.innerHTML = html;
-    conectarLeidas(c, u);
+    conectarLeidas(c, u); conectarBarraIndice(c);
     montarInteractivos(c, u);
     if (ancla) {
       var s = $('#sec-' + ancla, c);
@@ -450,9 +512,7 @@
         : '') + '</div>';
     }
     var html = '';
-    if (u.lecturas && i === 0) html += '<div class="callout"><p><b>Material base:</b> ' + u.lecturas + '</p></div>';
-    html += '<div class="diapo-barra">' + chipsIndice(u, d, s.id) +
-      '<div class="diapo-acciones"><span class="small">' + (i + 1) + ' de ' + secs.length + '</span>' + botonModo('diapositivas') + '</div></div>';
+    html += barraContenido(u, d, s.id, botonModo('diapositivas')) + (i === 0 ? materialBase(u) : '');
     html += '<div class="carrusel" id="carrusel">' + flecha(ant, 'izq') +
       '<section class="seccion diapo' + (dir ? ' entra-' + dir : '') + '" id="sec-' + s.id + '">' + cabeceraSeccion(u, s, d) + fichaCaso(s) +
       (subs.length ? '<nav class="subindice" aria-label="Subsecciones">' + subs.map(function (x) { return '<a href="' + rutaSec(u, s, x.id) + '">' + esc(x.titulo) + '</a>'; }).join('') + '</nav>' : '') +
@@ -464,7 +524,7 @@
              : '<span class="diapo-fin"><a class="btn" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" href="#/u/' + u.id + '/oral">Preguntas orales</a></span>') +
       '</nav></section>' + flecha(sig, 'der') + '</div>';
     c.innerHTML = html;
-    conectarLeidas(c, u);
+    conectarLeidas(c, u); conectarBarraIndice(c);
     montarInteractivos(c, u);
     pintarComprueba($('#comprueba', c), u, s, subs);
 
@@ -556,20 +616,20 @@
     function seccionDe(i) { return u.secciones.filter(function (s) { return s.id === i.seccion; })[0]; }
     var sec = seccionDe(it);
 
-    var grupo = null;
-    var indice = '<div class="indice">' + lista.map(function (i) {
-      var s = seccionDe(i), cab = '';
-      var g = s ? s.titulo : 'Otros ejemplos';
-      if (g !== grupo) cab = '<span class="indice-grupo">' + esc(g) + '</span>';
-      grupo = g;
-      return cab + '<a href="' + rutaInt(u, i) + '"' + (i === it ? ' class="actual" aria-current="page"' : '') + '>' + esc(i.titulo) + '</a>';
-    }).join('') + '</div>';
+    // Agrupados por el punto principal (grupo) de su sección; en «dónde estoy» se ve la sección.
+    var indice = barraIndice({
+      etiqueta: 'Ejemplos',
+      items: lista.map(function (i) {
+        var s = seccionDe(i);
+        return { id: i.id, titulo: i.titulo, href: rutaInt(u, i), grupo: s ? (s.grupo || s.titulo) : 'Otros ejemplos', nota: s ? s.titulo : '', actual: i === it };
+      })
+    });
     function flecha(x, lado) {
       return '<div class="diapo-lado ' + lado + '">' + (x
         ? '<a class="flecha" href="' + rutaInt(u, x) + '" aria-label="' + (lado === 'izq' ? 'Anterior: ' : 'Siguiente: ') + esc(x.titulo) + '" title="' + esc(x.titulo) + '">' + (lado === 'izq' ? '‹' : '›') + '</a>'
         : '') + '</div>';
     }
-    c.innerHTML = '<div class="diapo-barra">' + indice + '<div class="diapo-acciones"><span class="small">' + (k + 1) + ' de ' + lista.length + '</span></div></div>' +
+    c.innerHTML = indice +
       '<div class="carrusel" id="carrusel">' + flecha(ant, 'izq') +
       '<section class="seccion diapo' + (dir ? ' entra-' + dir : '') + '" id="int-' + esc(it.id) + '" data-int="' + esc(it.id) + '">' +
         '<div class="kicker grupo-seccion">🧪 Ejemplo interactivo' + (sec && sec.grupo ? ' · ' + esc(sec.grupo) : '') + '</div>' +
@@ -581,7 +641,7 @@
           (sig ? '<a class="btn" href="' + rutaInt(u, sig) + '">' + esc(sig.titulo) + ' →</a>'
                : '<span class="diapo-fin"><a class="btn" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" href="#/u/' + u.id + '/oral">Preguntas orales</a></span>') +
         '</nav></section>' + flecha(sig, 'der') + '</div>';
-    montarInteractivos(c, u);
+    montarInteractivos(c, u); conectarBarraIndice(c);
     if (ancla) irAlElemento($('#carrusel', c), false);
     navegarConTecladoYDedo($('#int-' + it.id, c), ant, sig, function (x) { return rutaInt(u, x); });
   }
