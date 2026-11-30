@@ -273,7 +273,7 @@
       }).join('') + '</nav><div id="cuerpo-unidad"></div>';
     v.innerHTML = html;
     var c = $('#cuerpo-unidad');
-    if (pestana === 'interactivos') return pintarInteractivos(c, u);
+    if (pestana === 'interactivos') return pintarInteractivos(c, u, ancla);
     if (pestana === 'practicar') return Quiz.selector(c, u.preguntas.filter(function (q) { return q.tipo !== 'oral'; }), { titulo: u.numero != null ? 'Practicar la unidad ' + u.numero : 'Practicar: ' + u.titulo });
     if (pestana === 'oral') return Quiz.oral(c, orales, {});
     pintarContenido(c, u, ancla, sub);
@@ -310,9 +310,35 @@
     var leida = d.leidas[u.id + ':' + s.id];
     return (s.grupo ? '<div class="kicker grupo-seccion">' + esc(s.grupo) + '</div>' : '') + '<h2><span>' + esc(s.titulo) + '</span><button class="marcar-leida' + (leida ? ' si' : '') + '" data-sec="' + s.id + '">' + (leida ? '✓ Leída' : 'Marcar como leída') + '</button></h2>';
   }
-  function avisoInteractivos(u, s) {
-    var inter = u.interactivos.filter(function (i) { return i.seccion === s.id; });
-    return inter.length ? '<div class="callout green"><p>🧪 Ejemplo interactivo: ' + inter.map(function (i) { return '<a href="#/u/' + u.id + '/interactivos/' + i.id + '">' + esc(i.titulo) + '</a>'; }).join(' · ') + '</p></div>' : '';
+  /* ---------------- ejemplos interactivos ----------------
+     Cada interactivo lleva seccion:'<id>'. Se ordenan según el orden de las secciones de la
+     unidad (el del apunte), y se muestran en dos lugares:
+       - dentro de la diapositiva de su sección, antes de «Comprueba lo que leíste»;
+       - en la pestaña «Ejemplos interactivos», como diapositivas (#/u/<unidad>/interactivos/<id>). */
+  function interactivosOrdenados(u) {
+    var orden = u.secciones.map(function (s) { return s.id; });
+    function pos(i) { var k = orden.indexOf(i.seccion); return k < 0 ? orden.length : k; }
+    return u.interactivos.map(function (i, k) { return { i: i, k: k }; })
+      .sort(function (a, b) { return pos(a.i) - pos(b.i) || a.k - b.k; })
+      .map(function (x) { return x.i; });
+  }
+  function rutaInt(u, i) { return '#/u/' + u.id + '/interactivos/' + i.id; }
+  function bloqueInteractivos(u, s) {
+    var todos = interactivosOrdenados(u);
+    return todos.filter(function (i) { return i.seccion === s.id; }).map(function (i) {
+      return '<div class="interactivo en-seccion" data-int="' + esc(i.id) + '"><div class="kicker">🧪 Ejemplo interactivo</div><h3>' + esc(i.titulo) + '</h3>' +
+        (i.descripcion ? '<p class="muted">' + i.descripcion + '</p>' : '') + '<div class="int-cuerpo"></div>' +
+        '<p class="small" style="margin:14px 0 0"><a href="' + rutaInt(u, i) + '">Ver en «Ejemplos interactivos» (' + (todos.indexOf(i) + 1) + ' de ' + todos.length + ') →</a></p></div>';
+    }).join('');
+  }
+  function montarInteractivos(c, u) {
+    $$('[data-int]', c).forEach(function (caja) {
+      var i = u.interactivos.filter(function (x) { return x.id === caja.getAttribute('data-int'); })[0];
+      var cuerpo = $('.int-cuerpo', caja);
+      if (!i || !cuerpo) return;
+      try { i.montar(cuerpo, E.util); }
+      catch (e) { cuerpo.innerHTML = '<p class="small">Error al cargar el ejemplo: ' + esc(e.message) + '</p>'; }
+    });
   }
   /* ---------------- casos ----------------
      Una sección puede llevar una ficha (pensada para la unidad de casos, tipo:'casos'):
@@ -397,11 +423,12 @@
     if (u.lecturas) html += '<div class="callout"><p><b>Material base:</b> ' + u.lecturas + '</p></div>';
     html += '<div class="diapo-barra">' + chipsIndice(u, d, null) + '<div class="diapo-acciones">' + botonModo('lista') + '</div></div>';
     u.secciones.forEach(function (s) {
-      html += '<section class="seccion" id="sec-' + s.id + '">' + cabeceraSeccion(u, s, d) + fichaCaso(s) + s.html + avisoInteractivos(u, s) + avisoCasos(u, s) + pieCaso(s) + '</section>';
+      html += '<section class="seccion" id="sec-' + s.id + '">' + cabeceraSeccion(u, s, d) + fichaCaso(s) + s.html + avisoCasos(u, s) + pieCaso(s) + bloqueInteractivos(u, s) + '</section>';
     });
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" style="text-decoration:none" href="#/u/' + u.id + '/oral">Preguntas orales</a></div>';
     c.innerHTML = html;
     conectarLeidas(c, u);
+    montarInteractivos(c, u);
     if (ancla) {
       var s = $('#sec-' + ancla, c);
       irAlElemento((sub && s && $('[data-sub="' + sub + '"]', s)) || s, true);
@@ -429,7 +456,7 @@
     html += '<div class="carrusel" id="carrusel">' + flecha(ant, 'izq') +
       '<section class="seccion diapo' + (dir ? ' entra-' + dir : '') + '" id="sec-' + s.id + '">' + cabeceraSeccion(u, s, d) + fichaCaso(s) +
       (subs.length ? '<nav class="subindice" aria-label="Subsecciones">' + subs.map(function (x) { return '<a href="' + rutaSec(u, s, x.id) + '">' + esc(x.titulo) + '</a>'; }).join('') + '</nav>' : '') +
-      s.html + avisoInteractivos(u, s) + avisoCasos(u, s) + pieCaso(s) +
+      s.html + avisoCasos(u, s) + pieCaso(s) + bloqueInteractivos(u, s) +
       '<div class="comprueba" id="comprueba"></div>' +
       '<nav class="diapo-nav">' +
         (ant ? '<a class="btn sec" href="' + rutaSec(u, ant) + '">← ' + esc(ant.titulo) + '</a>' : '<span></span>') +
@@ -438,14 +465,19 @@
       '</nav></section>' + flecha(sig, 'der') + '</div>';
     c.innerHTML = html;
     conectarLeidas(c, u);
+    montarInteractivos(c, u);
     pintarComprueba($('#comprueba', c), u, s, subs);
 
     // Al cambiar de diapositiva, llevar al inicio de la diapositiva (o a la subsección pedida).
     if (sub) irAlElemento($('[data-sub="' + sub + '"]', $('#sec-' + s.id, c)), true);
     else if (ancla) irAlElemento($('#carrusel', c), false);
 
-    // Teclado (← →) y deslizar con el dedo.
-    function ir(x) { if (x) location.hash = rutaSec(u, x); }
+    navegarConTecladoYDedo($('#sec-' + s.id, c), ant, sig, function (x) { return rutaSec(u, x); });
+  }
+
+  // Teclado (← →) y deslizar con el dedo, para cualquier carrusel de diapositivas.
+  function navegarConTecladoYDedo(diapo, ant, sig, ruta) {
+    function ir(x) { if (x) location.hash = ruta(x); }
     function alTeclado(e) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') || (e.target && e.target.isContentEditable)) return;
@@ -454,9 +486,9 @@
     }
     document.addEventListener('keydown', alTeclado);
     E.alSalir(function () { document.removeEventListener('keydown', alTeclado); });
-    var diapo = $('#sec-' + s.id, c), x0 = null, y0 = null;
+    var x0 = null, y0 = null;
     diapo.addEventListener('touchstart', function (e) {
-      if (e.target.closest('.tabla, .comprueba, .interactivo, input, select, textarea, figure')) { x0 = null; return; }
+      if (e.target.closest('.tabla, .comprueba, .interactivo, .int-cuerpo, input, select, textarea, figure')) { x0 = null; return; }
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
     }, { passive: true });
     diapo.addEventListener('touchend', function (e) {
@@ -511,19 +543,47 @@
     inicio();
   }
 
+  /* Pestaña «Ejemplos interactivos»: una diapositiva por ejemplo, en el orden de la materia.
+     El índice agrupa los ejemplos bajo el título de su sección. */
+  var ultimaInter = { u: null, i: -1 };
   function pintarInteractivos(c, u, ancla) {
-    ancla = ancla || (location.hash.split('/')[4]);
-    if (!u.interactivos.length) { c.innerHTML = '<p class="muted">Esta unidad todavía no tiene ejemplos interactivos.</p>'; return; }
-    c.innerHTML = u.interactivos.map(function (i) {
-      return '<div class="interactivo" id="int-' + i.id + '"><div class="kicker">Ejemplo interactivo</div><h2>' + esc(i.titulo) + '</h2>' +
-        (i.descripcion ? '<p class="muted">' + i.descripcion + '</p>' : '') + '<div class="int-cuerpo"></div>' +
-        (i.seccion ? '<p class="small" style="margin-top:14px"><a href="#/u/' + u.id + '/contenido/' + i.seccion + '">← Volver a la sección relacionada</a></p>' : '') + '</div>';
-    }).join('');
-    u.interactivos.forEach(function (i) {
-      try { i.montar($('#int-' + i.id + ' .int-cuerpo'), E.util); }
-      catch (e) { $('#int-' + i.id + ' .int-cuerpo').innerHTML = '<p class="small">Error al cargar el ejemplo: ' + esc(e.message) + '</p>'; }
-    });
-    if (ancla) { var s = $('#int-' + ancla); if (s) setTimeout(function () { s.scrollIntoView({ behavior: 'smooth' }); }, 30); }
+    var lista = interactivosOrdenados(u);
+    if (!lista.length) { c.innerHTML = '<p class="muted">Esta unidad todavía no tiene ejemplos interactivos.</p>'; return; }
+    var k = Math.max(0, lista.map(function (i) { return i.id; }).indexOf(ancla));
+    var it = lista[k], ant = lista[k - 1], sig = lista[k + 1];
+    var dir = ultimaInter.u === u.id && ultimaInter.i !== k ? (k > ultimaInter.i ? 'der' : 'izq') : '';
+    ultimaInter = { u: u.id, i: k };
+    function seccionDe(i) { return u.secciones.filter(function (s) { return s.id === i.seccion; })[0]; }
+    var sec = seccionDe(it);
+
+    var grupo = null;
+    var indice = '<div class="indice">' + lista.map(function (i) {
+      var s = seccionDe(i), cab = '';
+      var g = s ? s.titulo : 'Otros ejemplos';
+      if (g !== grupo) cab = '<span class="indice-grupo">' + esc(g) + '</span>';
+      grupo = g;
+      return cab + '<a href="' + rutaInt(u, i) + '"' + (i === it ? ' class="actual" aria-current="page"' : '') + '>' + esc(i.titulo) + '</a>';
+    }).join('') + '</div>';
+    function flecha(x, lado) {
+      return '<div class="diapo-lado ' + lado + '">' + (x
+        ? '<a class="flecha" href="' + rutaInt(u, x) + '" aria-label="' + (lado === 'izq' ? 'Anterior: ' : 'Siguiente: ') + esc(x.titulo) + '" title="' + esc(x.titulo) + '">' + (lado === 'izq' ? '‹' : '›') + '</a>'
+        : '') + '</div>';
+    }
+    c.innerHTML = '<div class="diapo-barra">' + indice + '<div class="diapo-acciones"><span class="small">' + (k + 1) + ' de ' + lista.length + '</span></div></div>' +
+      '<div class="carrusel" id="carrusel">' + flecha(ant, 'izq') +
+      '<section class="seccion diapo' + (dir ? ' entra-' + dir : '') + '" id="int-' + esc(it.id) + '" data-int="' + esc(it.id) + '">' +
+        '<div class="kicker grupo-seccion">🧪 Ejemplo interactivo' + (sec && sec.grupo ? ' · ' + esc(sec.grupo) : '') + '</div>' +
+        '<h2><span>' + esc(it.titulo) + '</span></h2>' +
+        (sec ? '<p class="small" style="margin-top:0"><a href="' + rutaSec(u, sec) + '">📖 Leer la sección: ' + esc(sec.titulo) + '</a></p>' : '') +
+        (it.descripcion ? '<p class="muted">' + it.descripcion + '</p>' : '') + '<div class="int-cuerpo"></div>' +
+        '<nav class="diapo-nav">' +
+          (ant ? '<a class="btn sec" href="' + rutaInt(u, ant) + '">← ' + esc(ant.titulo) + '</a>' : '<span></span>') +
+          (sig ? '<a class="btn" href="' + rutaInt(u, sig) + '">' + esc(sig.titulo) + ' →</a>'
+               : '<span class="diapo-fin"><a class="btn" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" href="#/u/' + u.id + '/oral">Preguntas orales</a></span>') +
+        '</nav></section>' + flecha(sig, 'der') + '</div>';
+    montarInteractivos(c, u);
+    if (ancla) irAlElemento($('#carrusel', c), false);
+    navegarConTecladoYDedo($('#int-' + it.id, c), ant, sig, function (x) { return rutaInt(u, x); });
   }
 
   function vistaRepaso(v) {

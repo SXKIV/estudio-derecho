@@ -229,6 +229,11 @@ Sandoval no está en el cuaderno de NotebookLM.
      `card`, `grid`, `grid dos`, `callout` (`yellow`, `red`, `green`), `cita` + `fuente`,
      `tabla`, `norma`, `etiqueta`, `flow` + `node` + `arrow`, `figure.diagrama` con un `<svg>`.
    - `interactivos`: `[{ id, titulo, descripcion, seccion, montar: function (el) {…} }]`.
+     El motor los ordena según el orden de su `seccion` y los muestra en dos lugares: dentro de la
+     diapositiva de esa sección (antes de «Comprueba lo que leíste») y en la pestaña «Ejemplos
+     interactivos», como diapositivas (`#/u/<unidad>/interactivos/<id>`). Como pueden montarse varios
+     en la misma página (vista de lista), `montar` debe buscar sus elementos con `el.querySelector`,
+     nunca con `document`.
    - `preguntas`, cada una con `seccion` (para la barra de progreso por tema):
      - `{ tipo:'alternativas', enunciado, opciones:[...], correcta: <índice>, explicacion }`
      - `{ tipo:'vf', enunciado, respuesta: true|false, explicacion }`
