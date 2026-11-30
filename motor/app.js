@@ -151,8 +151,8 @@
     $$('.perfil-item', m.nodo).forEach(function (b) { b.onclick = function () { elegir(b.dataset.id); }; });
     $('#f-perfil', m.nodo).onsubmit = function (e) {
       e.preventDefault();
-      // Guía rápida (tutorial.js): solo al crear el primer perfil de este navegador.
-      var guia = !perfiles.length && !Almacen.tutorialVisto();
+      // Guía rápida (tutorial.js): una vez por navegador, al crear un perfil (aunque ya hubiera otros).
+      var guia = !Almacen.tutorialVisto();
       var p = Almacen.crearPerfil($('#nuevo-perfil', m.nodo).value);
       if (p) { elegir(p.id); if (guia && window.Tutorial) Tutorial.iniciar(E); }
     };

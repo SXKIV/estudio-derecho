@@ -57,8 +57,8 @@ motor/                      igual para todas las materias — no depende del con
   app.js                      carga la materia, navegación, vistas, progreso
   quiz.js                     alternativas, V/F, relacionar, modo Kahoot, modo oral
   chat.js                     buscador de la materia (sin IA)
-  tutorial.js                 guía rápida: pasos que iluminan cada parte de la página; se abre sola solo al crear
-                              el primer perfil del navegador (ed:tutorial-visto en almacen.js) y se puede saltar
+  tutorial.js                 guía rápida: pasos que iluminan cada parte de la página; se abre sola una vez por
+                              navegador, al crear un perfil (ed:tutorial-visto en almacen.js) y se puede saltar
                               (Saltar, Esc o clic fuera). Se vuelve a ver con «Ver la guía rápida» en el inicio
 materias/
   registro.js                 lista de materias de la portada (solo se muestran y se abren las de
