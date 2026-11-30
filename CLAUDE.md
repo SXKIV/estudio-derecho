@@ -180,8 +180,9 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
    índice compacto queda fijo bajo la cabecera (`fijarIndiceLista` en `app.js`, `.nav-indice.fijo` en
    `estilos.css`) y muestra la sección que se está leyendo («dónde estoy», «N de M», barra de avance y la
    pestaña de su grupo). Los saltos a secciones y subsecciones dejan el título bajo el índice (`--margen-fijo`).
-3. **Barra lateral más liviana** (`motor/lateral-compacta`): cada unidad muestra «% dominio · N preguntas»
-   y una barra; dejar ese detalle solo en la unidad activa (o en el `title`) para reducir ruido.
+3. **Barra lateral más liviana** (`motor/lateral-compacta`): **lista.** «% dominio · N preguntas» y la barra
+   se ven solo en la unidad abierta; en las demás, en el `title` (al pasar el mouse). El detalle completo
+   sigue en «Mi progreso».
 4. **Revisión en navegador reproducible** (`.claude/skills/verificar-navegador/`): guardar como skill los
    chequeos usados en los PR #40–#46 (crear perfil, consola sin errores, recorrer pestañas, 390 px), para
    no reescribirlos en cada conversación.
