@@ -151,8 +151,10 @@
     $$('.perfil-item', m.nodo).forEach(function (b) { b.onclick = function () { elegir(b.dataset.id); }; });
     $('#f-perfil', m.nodo).onsubmit = function (e) {
       e.preventDefault();
+      // Guía rápida (tutorial.js): solo al crear el primer perfil de este navegador.
+      var guia = !perfiles.length && !Almacen.tutorialVisto();
       var p = Almacen.crearPerfil($('#nuevo-perfil', m.nodo).value);
-      if (p) elegir(p.id);
+      if (p) { elegir(p.id); if (guia && window.Tutorial) Tutorial.iniciar(E); }
     };
     $('#imp', m.nodo).onchange = function (e) {
       if (!e.target.files[0]) return;
@@ -268,8 +270,11 @@
       html += '<a class="card materia-card" href="#/u/' + u.id + '"><div class="kicker">' + esc(meta.bloque) + '</div><h3 style="margin-top:0">' + nombreUnidadHtml(u) + '</h3>' +
         '<p class="small">' + leidas + ' de ' + u.secciones.length + ' secciones leídas · ' + r.porcentaje + '% dominio</p>' + minibarra(r) + '</a>';
     });
-    html += '</div><div class="callout yellow" style="margin-top:26px"><p><b>Cómo estudiar con esta página:</b> lee la sección, prueba el ejemplo interactivo, practica las preguntas y explica en voz alta en el modo oral. El repaso del día te vuelve a preguntar lo que fallaste, como Anki.</p></div>';
+    html += '</div><div class="callout yellow" style="margin-top:26px"><p><b>Cómo estudiar con esta página:</b> lee la sección, prueba el ejemplo interactivo, practica las preguntas y explica en voz alta en el modo oral. El repaso del día te vuelve a preguntar lo que fallaste, como Anki.</p>' +
+      (window.Tutorial ? '<p><button type="button" class="btn sec" id="ver-guia">Ver la guía rápida</button></p>' : '') + '</div>';
     v.innerHTML = html;
+    var bGuia = $('#ver-guia', v);
+    if (bGuia) bGuia.onclick = function () { Tutorial.iniciar(E); };
   }
 
   function vistaUnidad(v, u, pestana, ancla, sub) {

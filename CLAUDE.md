@@ -56,6 +56,9 @@ motor/                      igual para todas las materias — no depende del con
   app.js                      carga la materia, navegación, vistas, progreso
   quiz.js                     alternativas, V/F, relacionar, modo Kahoot, modo oral
   chat.js                     buscador de la materia (sin IA)
+  tutorial.js                 guía rápida: pasos que iluminan cada parte de la página; se abre sola solo al crear
+                              el primer perfil del navegador (ed:tutorial-visto en almacen.js) y se puede saltar
+                              (Saltar, Esc o clic fuera). Se vuelve a ver con «Ver la guía rápida» en el inicio
 materias/
   registro.js                 lista de materias de la portada (solo se muestran y se abren las de
                               activa: true; DIPr y Tributario están en false hasta tener contenido)
@@ -196,6 +199,8 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
    sigue en «Mi progreso».
 4. **Revisión en navegador reproducible** (`.claude/skills/verificar-navegador/`): **lista.** Skill
    `/verificar-navegador` con el script `revisar.mjs` (ver «Verificar antes de subir»).
+5. **Guía rápida** (`motor/guia-rapida`): **lista.** `tutorial.js` (ver «Estructura»). `revisar.mjs` la salta
+   al crear el perfil de prueba.
 
 ### E. Preguntas para las subsecciones de los casos (contenido, en 4 tandas)
 Objetivo: que cada subsección de `casos.js` con contenido propio tenga al menos una pregunta en
