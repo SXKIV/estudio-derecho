@@ -103,6 +103,9 @@ materias/
   - `/importar-preguntas <id> <unidad>`: genera con NotebookLM (`notebooklm-py`, cuenta de Google
     secundaria) un cuestionario difícil, lo revisa contra el apunte y agrega al final las preguntas
     que sirvan. Los JSON y hojas de revisión quedan en `apuntes/<id>/notebooklm/` (no se suben).
+  - `/verificar-navegador <id> [unidades] [anchos]`: revisa la materia en el navegador automático
+    (`revisar.mjs` con el ejecutor de la skill `browser-automation`): perfil de prueba, consola, todas las
+    vistas, secciones, ejemplos y pestañas, una respuesta, chat, desborde a 390 px y capturas (claro/oscuro).
 - Cambios al `motor/` (por ejemplo, modo oscuro) van en un pull request separado de los de contenido.
 
 ## Pendientes conocidos
@@ -183,9 +186,8 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
 3. **Barra lateral más liviana** (`motor/lateral-compacta`): **lista.** «% dominio · N preguntas» y la barra
    se ven solo en la unidad abierta; en las demás, en el `title` (al pasar el mouse). El detalle completo
    sigue en «Mi progreso».
-4. **Revisión en navegador reproducible** (`.claude/skills/verificar-navegador/`): guardar como skill los
-   chequeos usados en los PR #40–#46 (crear perfil, consola sin errores, recorrer pestañas, 390 px), para
-   no reescribirlos en cada conversación.
+4. **Revisión en navegador reproducible** (`.claude/skills/verificar-navegador/`): **lista.** Skill
+   `/verificar-navegador` con el script `revisar.mjs` (ver «Verificar antes de subir»).
 
 ## Numerar una unidad según el apunte completo y completar sus preguntas
 Objetivo: que cada pestaña y subtítulo lleve el número del apunte completo de clases, para estudiar
@@ -235,9 +237,9 @@ de Gaspar tiene dos partes que reinician la numeración: títulos de crédito (1
    - `node .claude/skills/actualizar-materia/verificar.js financiamiento` (antes del commit compara
      con `HEAD`; después, pasar `main` como segundo argumento). Debe decir «Todo bien»; las preguntas
      que cambian de pestaña solo se informan.
-   - En el navegador (skill `browser-automation`): consola sin errores; recorrer todas las pestañas
-     y revisar que cada subsección con contenido tenga preguntas; responder alguna; el chat responde
-     un término; 390 px sin desborde.
+   - En el navegador (skill `verificar-navegador`, con `VN_UNIDADES=uN`): consola sin errores; recorrer
+     todas las pestañas y revisar que cada subsección con contenido tenga preguntas (el aviso
+     `subseccionesSinPreguntas`); responder alguna; el chat responde un término; 390 px sin desborde.
 9. **Entregar.** Commit, push y pull request hacia `main` describiendo numeración, contenido nuevo,
    preguntas y cambios de pestaña. Si `gh pr create` falla (error de GraphQL), crear el PR con
    `gh api repos/<dueño>/<repo>/pulls -f title=… -f head=<rama> -f base=main -F body=@<archivo>`.
@@ -360,8 +362,11 @@ en el apunte, sin página propia (son ejemplos breves): Real Fondo Capital (7.3)
 ## Verificar antes de subir
 - Abrir `materia.html?m=<id>` y revisar que no haya errores en la consola.
 - Revisar en celular (ancho 390 px).
-- Con el navegador automático (skill `browser-automation`), la página parte sin perfil: primero llenar
-  «Apodo para un perfil nuevo» y pulsar «Crear»; si no, queda en «Cargando…». La URL puede ser
-  `file:///…/materia.html?m=<id>#/u/<unidad>/contenido/<sección>`.
+- Con el navegador automático: usar la skill `verificar-navegador` (`.claude/skills/verificar-navegador/`),
+  que corre `revisar.mjs` con el ejecutor de `browser-automation` y devuelve un JSON con `ok`, errores de
+  consola, desbordes, ejemplos rotos y avisos de preguntas. Para chequeos puntuales: la página parte sin
+  perfil (llenar «Apodo para un perfil nuevo» y pulsar «Crear»; si no, queda en «Cargando…»);
+  `page.evaluate` no ve `window.Estudio` (leer el DOM o `localStorage`); esperar con `state: 'attached'`.
+  La URL puede ser `file:///…/materia.html?m=<id>#/u/<unidad>/contenido/<sección>`.
 - El usuario revisa cada PR en su computador con Live Server (VS Code), en la rama del PR, antes del merge.
   Al entregar, recordarle en qué rama quedó el repo local.
