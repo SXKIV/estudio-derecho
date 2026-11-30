@@ -155,7 +155,7 @@ materias/
 
 ## Próximas tareas (cada una en una conversación nueva)
 Cada tarea es un pull request propio. Al empezar: `git checkout main && git pull`, leer este archivo y
-la sección de la tarea, y crear la rama indicada. La tarea C-contenido es de contenido; C-motor
+la sección de la tarea, y crear la rama indicada. Las tareas C-contenido y E son de contenido; C-motor
 y D son de `motor/` (PR separados, como pide «Fuentes y colaboración»).
 
 ### C. «Preguntas de examen» en la barra lateral
@@ -188,6 +188,33 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
    sigue en «Mi progreso».
 4. **Revisión en navegador reproducible** (`.claude/skills/verificar-navegador/`): **lista.** Skill
    `/verificar-navegador` con el script `revisar.mjs` (ver «Verificar antes de subir»).
+
+### E. Preguntas para las subsecciones de los casos (contenido, en 4 tandas)
+Objetivo: que cada subsección de `casos.js` con contenido propio tenga al menos una pregunta en
+«Comprueba lo que leíste». Hoy casi todas las preguntas de un caso están en la subsección general:
+la revisión de #56 encontró unas 40 subsecciones sin preguntas en los 16 casos («Hechos», «Problema
+jurídico», «Cómo se resolvió», «Por qué importa en la materia» y otras propias de cada caso). En U1–U10
+todas las subsecciones hoja tienen preguntas.
+- **Tandas** (un PR por tanda, en el orden de `casos.js`; rama `actualizacion/financiamiento-casos-preguntas-<N>`):
+  1. Cofisa, Cencosud / tarjeta Jumbo Más, Inverlink, Howey.
+  2. Azul Azul, Aurus, Sartor, Crisis subprime.
+  3. Chang, Clínica Las Condes, Piñera/LAN, Cascadas.
+  4. La Polar, Videla/Cencosud, Blanco y Negro, Navarrete/CAP.
+- **Pasos:**
+  1. Correr `/verificar-navegador financiamiento` con `VN_UNIDADES=casos` y tomar del aviso
+     `subseccionesSinPreguntas` las de la tanda. «Contexto (fuente externa)» no lleva preguntas (es fuente
+     externa, no materia del curso).
+  2. Por subsección faltante, una pregunta (alternativas o V/F; si el caso se presta, relacionar) con un
+     dato de «Lo que dice el apunte»: apunte completo de Gaspar; Cencosud, apunte de Goldenberg (3.14.2).
+     Revisar cada dato contra el apunte. No preguntar por datos marcados con callout amarillo (contradicciones
+     de «Pendientes conocidos») salvo para preguntar justamente qué dice el apunte.
+  3. **Mostrar la tabla subsección ↔ pregunta y esperar el visto bueno antes de editar.**
+  4. Agregar al final del arreglo `preguntas` de `casos.js`, con `seccion` y `sub`. No tocar las ya publicadas
+     (tampoco mover sus `sub`).
+  5. Verificar: `verificar.js financiamiento` («Todo bien») y `/verificar-navegador` con `VN_UNIDADES=casos`
+     (las subsecciones de la tanda ya no aparecen en el aviso).
+  6. Al cerrar cada tanda, anotarla aquí como **lista**; tras la cuarta, actualizar el «Estado» de «Casos
+     vistos en clases».
 
 ## Numerar una unidad según el apunte completo y completar sus preguntas
 Objetivo: que cada pestaña y subtítulo lleve el número del apunte completo de clases, para estudiar
