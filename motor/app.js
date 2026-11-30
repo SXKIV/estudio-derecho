@@ -243,8 +243,12 @@
   function vistaInicio(v) {
     var d = E.datos(), todas = E.todasLasPreguntas(), res = SRS.resumen(todas, d.preguntas);
     var p = Almacen.perfilActivo();
+    // «Seguir donde quedé»: la sección abierta más recientemente, de cualquier unidad.
+    var seguir = E.unidades.map(function (u) { return ultimaSeccion(u, d); }).filter(Boolean)
+      .sort(function (a, b) { return b.t - a.t; })[0];
     var html = '<div class="kicker">' + esc(E.materia.curso || '') + '</div><h1>Hola, ' + esc(p.nombre) + '</h1>' +
       '<p class="lead">' + esc(E.materia.descripcion || '') + '</p>' +
+      (seguir ? '<div class="seguir-fila">' + botonSeguir(seguir, true) + '</div>' : '') +
       '<div class="grid dos" style="margin:20px 0"><div class="panel"><div class="kicker">Dominio de la materia</div><div class="big">' + res.porcentaje + '%</div>' + barraGrande(res) + '</div>' +
       '<div class="panel"><div class="kicker">Para hoy</div><div class="big">' + (res.vencidas + Math.min(res.nueva, 15)) + '</div><p class="muted">' + res.vencidas + ' preguntas por repasar y ' + res.nueva + ' sin ver todavía.</p>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#/repaso" style="text-decoration:none">Empezar repaso</a><a class="btn sec" href="#/kahoot" style="text-decoration:none">Modo Kahoot</a><a class="btn sec" href="#/oral" style="text-decoration:none">Simulacro oral</a></div></div></div>' +
@@ -273,10 +277,14 @@
     var primera = !ancla || (u.secciones[0] && ancla === u.secciones[0].id);
     var completa = pestana === 'contenido' && (primera || modoVista() === 'lista');
     var bloque = esc(u.bloque || (u.profesor ? 'Prof. ' + u.profesor : ''));
+    // Al entrar a la unidad sin elegir sección: botón para volver a la última vista (si no es la primera).
+    var seguir = pestana === 'contenido' && !ancla && ultimaSeccion(u, d);
+    if (seguir && seguir.s === u.secciones[0]) seguir = null;
     var html = completa
       ? '<div class="kicker">' + bloque + '</div>' +
         '<h1>' + nombreUnidadHtml(u) + '</h1><p class="lead">' + esc(u.resumen || '') + '</p>' +
-        '<div style="max-width:520px;margin-top:10px">' + barraGrande(r) + '</div>'
+        '<div style="max-width:520px;margin-top:10px">' + barraGrande(r) + '</div>' +
+        (seguir ? '<div class="seguir-fila">' + botonSeguir(seguir) + '</div>' : '')
       : '<div class="cab-compacta"><h1>' + nombreUnidadHtml(u) + '</h1>' +
         '<span class="cab-dominio" title="Dominadas ' + r.dominada + ' · En proceso ' + (r.bien + r.aprendiendo) + ' · Sin ver ' + r.nueva + '">' +
         '<span class="barra"><i class="dom" style="width:' + (100 * r.dominada / (r.total || 1)) + '%"></i><i class="apr" style="width:' + (100 * (r.bien + r.aprendiendo) / (r.total || 1)) + '%"></i></span>' +
@@ -312,6 +320,23 @@
     return $$('[data-sub]', t.content).map(function (h) { return { id: h.getAttribute('data-sub'), titulo: h.textContent.trim() }; });
   }
   function rutaSec(u, s, sub) { return '#/u/' + u.id + '/contenido/' + s.id + (sub ? '/' + sub : ''); }
+  /* «Seguir donde quedé»: la última sección abierta de cada unidad se guarda en el progreso del
+     perfil (datos.ultima, ver almacen.js). Solo cuenta si se abrió por su ruta (#/u/<u>/contenido/<s>):
+     entrar a la unidad sin sección muestra la primera y no borra lo guardado. */
+  function recordarSeccion(u, sid) {
+    var d = E.datos(); if (!d) return;
+    d.ultima[u.id] = { s: sid, t: Date.now() };
+    Almacen.guardar(E.materia.id, d);
+  }
+  function ultimaSeccion(u, d) {
+    var x = d.ultima[u.id];
+    var s = x && u.secciones.filter(function (y) { return y.id === x.s; })[0];
+    return s ? { u: u, s: s, t: x.t || 0 } : null;
+  }
+  function botonSeguir(x, conUnidad) {
+    return '<a class="btn seguir" href="' + rutaSec(x.u, x.s) + '">' + Icono('abierto') + ' <span>Seguir: ' + esc(x.s.titulo) +
+      (conUnidad ? ' <span class="seguir-unidad">· ' + esc(nombreUnidad(x.u)) + '</span>' : '') + '</span></a>';
+  }
   // Campo opcional de la sección: grupo:'1. Dinero' (punto principal del apunte). Agrupa el índice
   // y se muestra sobre el título de la diapositiva.
   /* Índice compacto: una línea con «dónde estoy», una barra de avance (un segmento por ítem) y un
@@ -521,6 +546,7 @@
   }
 
   function pintarContenido(c, u, ancla, sub) {
+    if (ancla && u.secciones.some(function (s) { return s.id === ancla; })) recordarSeccion(u, ancla);
     if (modoVista() === 'lista') pintarLista(c, u, ancla, sub); else pintarDiapositivas(c, u, ancla, sub);
     var b = $('#cambiar-vista', c);
     if (b) b.onclick = function () { guardarModoVista(b.dataset.modo); ultimaDiapo = { u: null, i: -1 }; pintarContenido(c, u, ancla, sub); };
