@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudio Derecho</title>
+<title>Derecho al Estudio</title>
 <link rel="stylesheet" href="motor/estilos.css">
 <script src="motor/tema.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="top-inner">
-    <a class="marca" href="index.html"><i class="punto"></i><b>Estudio Derecho</b><span>Material de estudio entre compañeros</span></a>
+    <a class="marca" href="index.html"><i class="punto"></i><b>Derecho al Estudio</b><span>Material de estudio entre compañeros</span></a>
     <div class="top-der">
       <button class="iconbtn tema-btn" id="btn-tema" aria-label="Cambiar a modo oscuro"></button>
     </div>
@@ -23,10 +23,12 @@
   <div class="grid" id="materias" style="margin:24px 0"></div>
   <div class="aviso-privacidad"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg> <b>Privacidad:</b> esta página no recopila, no envía y no guarda en internet ningún dato personal. Cada persona crea un perfil con un apodo y su progreso queda guardado solo en su propio navegador. Para llevar tu avance a otro dispositivo, usa «Exportar progreso» e «Importar».</div>
   <p class="small" style="margin-top:16px">Material elaborado por estudiantes a partir de apuntes de clases. No es material oficial de los cursos ni reemplaza las lecturas obligatorias.</p>
+  <p class="firma">© Joaquín Anza Pizarro - DT DEPT</p>
 </div>
 <script src="materias/registro.js"></script>
 <script>
-  document.getElementById('materias').innerHTML = window.REGISTRO_MATERIAS.map(function (m) {
+  // Solo las materias con activa: true; las demás no se muestran hasta que estén listas.
+  document.getElementById('materias').innerHTML = window.REGISTRO_MATERIAS.filter(function (m) { return m.activa; }).map(function (m) {
     return '<a class="card materia-card' + (m.activa ? '' : ' pronto') + '" href="materia.html?m=' + m.id + '" style="border-top:5px solid ' + (m.color || '#c4d0db') + '">' +
       '<div class="kicker">' + (m.sigla || (m.activa ? '' : 'Próximamente')) + '</div><h3 style="margin-top:0">' + m.nombre + '</h3><p class="small">' + m.descripcion + '</p></a>';
   }).join('');

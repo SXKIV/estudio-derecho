@@ -103,7 +103,7 @@
   function iniciar() {
     var id = parametro('m');
     var reg = (window.REGISTRO_MATERIAS || []).filter(function (m) { return m.id === id; })[0];
-    if (!reg) { location.href = 'index.html'; return; }
+    if (!reg || !reg.activa) { location.href = 'index.html'; return; } // las inactivas no se abren ni por link
     var base = 'materias/' + reg.id + '/';
     cargarScript(base + 'materia.js').then(function () {
       var archivos = E.materia.unidades.filter(function (u) { return u.archivo; }).map(function (u) { return base + u.archivo; });
@@ -113,7 +113,7 @@
       var orden = E.materia.unidades.map(function (u) { return u.id; });
       E.unidades.sort(function (a, b) { return orden.indexOf(a.id) - orden.indexOf(b.id); });
       if (E.materia.color) document.documentElement.style.setProperty('--acento', E.materia.color);
-      document.title = E.materia.nombre + ' · Estudio Derecho';
+      document.title = E.materia.nombre + ' · Derecho al Estudio';
       $('#nombre-materia').textContent = E.materia.nombre;
       asegurarPerfil(function () {
         pintarPerfil(); pintarLateral();
@@ -250,6 +250,8 @@
       .sort(function (a, b) { return b.t - a.t; })[0];
     var html = '<div class="kicker">' + esc(E.materia.curso || '') + '</div><h1>Hola, ' + esc(p.nombre) + '</h1>' +
       '<p class="lead">' + esc(E.materia.descripcion || '') + '</p>' +
+      // Campo opcional de materia.js: agradecimiento: 'Gracias a … por …' (texto plano).
+      (E.materia.agradecimiento ? '<p class="agradecimiento">' + esc(E.materia.agradecimiento) + '</p>' : '') +
       (seguir ? '<div class="seguir-fila">' + botonSeguir(seguir, true) + '</div>' : '') +
       '<div class="grid dos" style="margin:20px 0"><div class="panel"><div class="kicker">Dominio de la materia</div><div class="big">' + res.porcentaje + '%</div>' + barraGrande(res) + '</div>' +
       '<div class="panel"><div class="kicker">Para hoy</div><div class="big">' + (res.vencidas + Math.min(res.nueva, 15)) + '</div><p class="muted">' + res.vencidas + ' preguntas por repasar y ' + res.nueva + ' sin ver todavía.</p>' +

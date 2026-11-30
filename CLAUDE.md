@@ -1,4 +1,4 @@
-# Estudio Derecho
+# Derecho al Estudio
 
 ## Qué es este proyecto
 Página de estudio para ramos de Derecho UC, hecha por estudiantes para estudiantes.
@@ -6,6 +6,11 @@ Primera materia: Financiamiento de la Empresa (DER010C), para el examen oral.
 La idea es reutilizar la misma página para otras materias (DIPr, Civil, Tributario…).
 
 Se publica con GitHub Pages desde la rama `main` y se comparte con amigos.
+
+El nombre visible de la página es **«Derecho al Estudio»** (antes «Estudio Derecho»; el repo y el formato
+del archivo de progreso, `formato: 'estudio-derecho'` en `almacen.js`, conservan el nombre antiguo para no
+romper la importación de progresos ya exportados). La portada y cada materia terminan con la firma
+«© Joaquín Anza Pizarro - DT DEPT» (`.firma` en `estilos.css`, con la tipografía de la página): no cambiarla ni quitarla.
 
 ## Reglas de contenido
 - No publicar notas ni calificaciones de nadie, ni datos personales.
@@ -50,7 +55,8 @@ motor/                      igual para todas las materias — no depende del con
   quiz.js                     alternativas, V/F, relacionar, modo Kahoot, modo oral
   chat.js                     buscador de la materia (sin IA)
 materias/
-  registro.js                 lista de materias de la portada
+  registro.js                 lista de materias de la portada (solo se muestran y se abren las de
+                              activa: true; DIPr y Tributario están en false hasta tener contenido)
   financiamiento/
     materia.js                nombre, color, unidades, sinónimos del chat
     u1-dinero-ley18010.js     una unidad por archivo
@@ -382,8 +388,10 @@ en el apunte, sin página propia (son ejemplos breves): Real Fondo Capital (7.3)
 `/importar-preguntas financiamiento casos`.
 
 ## Cómo agregar una materia
-1. Agrega una línea en `materias/registro.js` con `activa: true`.
-2. Crea `materias/<id>/materia.js` (copia el de financiamiento) y sus unidades.
+1. Agrega una línea en `materias/registro.js`. Con `activa: false` la materia no aparece en la portada
+   ni se abre por link; cámbiala a `activa: true` cuando esté lista para compartir.
+2. Crea `materias/<id>/materia.js` (copia el de financiamiento) y sus unidades. Campo opcional
+   `agradecimiento: 'Gracias a … por …'`: una línea bajo la descripción, en el inicio de la materia.
 3. No hay que tocar nada en `motor/`.
 
 ## Verificar antes de subir

@@ -1,4 +1,4 @@
-# Estudio Derecho
+# Derecho al Estudio
 
 Página de estudio para ramos de Derecho UC: resúmenes por unidad, ejemplos interactivos,
 preguntas de alternativas, verdadero o falso y relacionar, modo Kahoot, simulacro oral

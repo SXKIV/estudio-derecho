@@ -1,5 +1,5 @@
 /* =========================================================
-   Estudio Derecho — estilos del motor (iguales para todas las materias)
+   Derecho al Estudio — estilos del motor (iguales para todas las materias)
    Paleta inspirada en el material del OPR "Fundamentos de la IA" (Derecho UC).
    Cada materia puede cambiar --acento en su materia.js (campo "color").
    ========================================================= */
@@ -332,6 +332,10 @@ figure.diagrama figcaption{font-size:13px;color:var(--muted);margin-top:8px;text
 .aviso-privacidad{background:var(--amarillo-fondo);border:1px solid var(--borde-amarillo);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45;color:var(--texto-amarillo)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;z-index:95;font-weight:700;font-size:14px}
 footer.pie{border-top:1px solid var(--line);padding:16px 22px;font-size:12.5px;color:var(--muted);background:var(--card)}
+/* Agradecimiento opcional de la materia (materia.js), bajo la descripción del inicio. */
+.agradecimiento{margin:-4px 0 0;font-size:14.5px;color:var(--muted);font-style:italic}
+/* Firma al pie (portada y materia): centrada, con la tipografía de la página. */
+.firma{margin:14px 0 0;text-align:center;font-size:14.5px;font-weight:700;color:var(--ink)}
 
 /* ---------- Portada ---------- */
 .portada{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
