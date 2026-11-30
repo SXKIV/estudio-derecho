@@ -56,6 +56,7 @@ for (const meta of actual.materia.unidades) {
     if (q.sub && subsDe[q.seccion] && !subsDe[q.seccion].has(q.sub)) falla(`${u.id}-q${i + 1}: 'sub: ${q.sub}' no existe en la sección '${q.seccion}' (falta data-sub="${q.sub}")`);
     if (q.tipo === 'alternativas' && !(q.correcta >= 0 && q.correcta < q.opciones.length)) falla(`${u.id}-q${i + 1}: 'correcta' fuera de rango`);
     if (q.tipo === 'relacionar' && !(q.pares && q.pares.length >= 2)) falla(`${u.id}-q${i + 1}: 'relacionar' necesita al menos 2 pares`);
+    if (q.examen !== undefined && !(q.examen && typeof q.examen.nota === 'string' && q.examen.nota.trim())) falla(`${u.id}-q${i + 1}: 'examen' sin 'nota' (p. ej. examen: { profesor: 'Gaspar', nota: 'Nota al pie del punto 7.3' })`);
     if (q.tipo === 'vf' && typeof q.respuesta !== 'boolean') falla(`${u.id}-q${i + 1}: 'vf' sin respuesta true/false`);
   });
   const ints = new Set(); (u.interactivos || []).forEach(x => { if (ints.has(x.id)) falla(`${u.id}: interactivo repetido '${x.id}'`); ints.add(x.id); });
@@ -63,9 +64,10 @@ for (const meta of actual.materia.unidades) {
   u.glosario.forEach(g => { const k = g.termino.toLowerCase(); if (terminos[k]) falla(`término '${g.termino}' repetido en ${terminos[k]} y ${u.id}`); terminos[k] = u.id; });
   const a = anterior && anterior.unidades.find(x => x.id === u.id);
   if (a) {
-    // Cambiar 'seccion' o 'sub' (reordenar el contenido según el apunte) no altera el id ni el
-    // progreso: se ignora al comparar, pero se informa.
-    const sinSub = q => q && JSON.stringify(Object.assign({}, q, { sub: undefined, seccion: undefined }));
+    // Cambiar 'seccion' o 'sub' (reordenar el contenido según el apunte) o marcarla como pregunta de
+    // examen ('examen') no altera el id ni el progreso: se ignora al comparar, pero se informa.
+    const sinSub = q => q && JSON.stringify(Object.assign({}, q, { sub: undefined, seccion: undefined, examen: undefined }));
+    a.preguntas.forEach((q, i) => { const n = u.preguntas[i]; if (n && JSON.stringify(q.examen) !== JSON.stringify(n.examen)) console.log(`  · ${u.id}-q${i + 1}: ${n.examen ? 'se marca como pregunta de examen' : 'deja de ser pregunta de examen'}`); });
     a.preguntas.forEach((q, i) => { const n = u.preguntas[i]; if (n && q.seccion !== n.seccion) console.log(`  · ${u.id}-q${i + 1}: pasa de la sección '${q.seccion}' a '${n.seccion}'`); });
     a.preguntas.forEach((q, i) => { if (sinSub(q) !== sinSub(u.preguntas[i])) falla(`${u.id}-q${i + 1}: una pregunta que ya existía cambió o se movió (rompe el progreso guardado)`); });
     a.glosario.forEach(g => { if (!u.glosario.some(h => h.termino === g.termino)) falla(`${u.id}: se borró o renombró el término '${g.termino}'`); });

@@ -185,11 +185,12 @@
   }
   function pintarLateral() {
     var d = E.datos(); if (!d) return;
-    var ruta = location.hash;
+    var ruta = location.hash, nExamen = preguntasExamen().length;
     var html = '<a class="lat-link' + (ruta === '' || ruta === '#/inicio' ? ' activo' : '') + '" href="#/inicio">' + Icono('inicio') + ' Inicio</a>' +
       '<a class="lat-link' + (ruta === '#/repaso' ? ' activo' : '') + '" href="#/repaso">' + Icono('repaso') + ' Repaso del día<span class="sub" id="lat-pend"></span></a>' +
       '<a class="lat-link' + (ruta === '#/kahoot' ? ' activo' : '') + '" href="#/kahoot">' + Icono('rayo') + ' Modo Kahoot</a>' +
       '<a class="lat-link' + (ruta === '#/oral' ? ' activo' : '') + '" href="#/oral">' + Icono('microfono') + ' Simulacro oral</a>' +
+      '<a class="lat-link' + (ruta === '#/examen' ? ' activo' : '') + '" href="#/examen">' + Icono('diana') + ' Preguntas de examen' + (nExamen ? '<span class="sub">' + nExamen + (nExamen === 1 ? ' marcada' : ' marcadas') + '</span>' : '') + '</a>' +
       '<a class="lat-link' + (ruta.indexOf('#/glosario') === 0 ? ' activo' : '') + '" href="#/glosario">' + Icono('libro') + ' Glosario<span class="sub">' + E.glosario().length + ' conceptos</span></a>' +
       '<a class="lat-link' + (ruta === '#/progreso' ? ' activo' : '') + '" href="#/progreso">' + Icono('grafico') + ' Mi progreso</a>';
     // Las unidades especiales de casos (tipo:'casos') van arriba, justo después de «Mi progreso»;
@@ -225,6 +226,7 @@
     if (partes[0] === 'repaso') return vistaRepaso(vista);
     if (partes[0] === 'kahoot') return vistaKahoot(vista);
     if (partes[0] === 'oral') return vistaOral(vista);
+    if (partes[0] === 'examen') return vistaExamen(vista);
     if (partes[0] === 'progreso') return vistaProgreso(vista);
     if (partes[0] === 'glosario') return vistaGlosario(vista, decodeURIComponent(partes[1] || ''));
     return vistaInicio(vista);
@@ -712,6 +714,59 @@
     var orales = E.todasLasPreguntas().filter(function (q) { return q.tipo === 'oral'; });
     v.innerHTML = '<div class="kicker">Examen oral</div><h1>Simulacro oral</h1><p class="lead">Preguntas abiertas de todas las unidades, al azar. Responde en voz alta con el cronómetro, después compara con la pauta y evalúate con honestidad.</p><div id="or"></div>';
     Quiz.oral($('#or'), SRS.mezclar(orales.slice()), { simulacro: true });
+  }
+
+  /* ---------------- preguntas de examen ----------------
+     Una pregunta puede llevar examen: { profesor: 'Gaspar', nota: 'Nota al pie del punto 7.3' }
+     (los temas que los profesores dijeron que preguntarían). La vista #/examen las agrupa por
+     unidad, en el orden de materia.js, con el tema, el profesor y la nota. */
+  function preguntasExamen() { return E.todasLasPreguntas().filter(function (q) { return q.examen; }); }
+  function vistaExamen(v) {
+    var d = E.datos(), todas = preguntasExamen();
+    var html = '<div class="kicker">Examen</div><h1>Preguntas de examen</h1>' +
+      '<p class="lead">Los temas que los profesores dijeron que preguntarían, cada uno con una pregunta para responder.</p>';
+    if (!todas.length) { v.innerHTML = html + '<p class="muted">Esta materia todavía no marca preguntas de examen.</p>'; return; }
+    var res = SRS.resumen(todas, d.preguntas);
+    var orales = todas.filter(function (q) { return q.tipo === 'oral'; }), otras = todas.filter(function (q) { return q.tipo !== 'oral'; });
+    html += '<div class="panel" style="margin:18px 0"><div class="kicker">Dominio de estas preguntas</div><div class="big">' + res.porcentaje + '%</div>' + barraGrande(res) +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+      (orales.length ? '<button class="btn" id="ex-orales">' + Icono('microfono') + ' Simulacro con las orales (' + orales.length + ')</button>' : '') +
+      (otras.length ? '<button class="btn sec" id="ex-otras">Practicar las demás (' + otras.length + ')</button>' : '') +
+      '</div><div class="examen-zona" id="ex-zona"></div></div>';
+    var lista = [];
+    E.unidades.forEach(function (u) {
+      var qs = u.preguntas.filter(function (q) { return q.examen; });
+      if (!qs.length) return;
+      var r = SRS.resumen(qs, d.preguntas);
+      html += '<h2 class="examen-unidad" style="margin-top:26px"><a href="#/u/' + u.id + '">' + nombreUnidadHtml(u) + '</a></h2>' +
+        '<p class="small" style="margin-top:0">' + qs.length + (qs.length === 1 ? ' pregunta · ' : ' preguntas · ') + r.porcentaje + '% dominio</p>' + minibarra(r);
+      qs.forEach(function (q) {
+        var s = u.secciones.filter(function (x) { return x.id === q.seccion; })[0];
+        var sub = s && q.sub && subseccionesDe(s).filter(function (y) { return y.id === q.sub; })[0];
+        var tema = s ? '<a href="' + rutaSec(u, s, sub && sub.id) + '">' + esc(nombreUnidad(u)) + ' › ' + esc(s.titulo) + (sub ? ' › ' + esc(sub.titulo) : '') + '</a>' : esc(nombreUnidad(u));
+        var e = SRS.estado(d.preguntas[q.id]);
+        var etq = e === 'dominada' ? '<span class="etiqueta verde">Dominada</span>' : e === 'nueva' ? '<span class="etiqueta">Sin ver</span>' : '<span class="etiqueta amarilla">En proceso</span>';
+        html += '<div class="card examen-item" style="margin-top:10px"><div class="examen-cab"><span class="small">' + tema + '</span>' + etq + '</div>' +
+          '<p style="margin:8px 0"><b>' + esc(q.enunciado) + '</b></p>' +
+          '<p class="small" style="margin:0">' + (q.examen.profesor ? 'Prof. ' + esc(q.examen.profesor) + ' · ' : '') + esc(q.examen.nota || '') + '</p>' +
+          '<div style="margin-top:10px"><button class="btn ghost" data-q="' + lista.length + '">' + (q.tipo === 'oral' ? Icono('microfono') + ' Responder en voz alta' : 'Responder') + '</button></div>' +
+          '<div class="examen-zona"></div></div>';
+        lista.push(q);
+      });
+    });
+    v.innerHTML = html;
+    // Cada pregunta se responde en su propia tarjeta; los botones de arriba, en el panel.
+    function abrir(zona, qs, titulo) {
+      $$('.examen-zona', v).forEach(function (z) { if (z !== zona) z.innerHTML = ''; });
+      if (qs[0].tipo === 'oral') Quiz.oral(zona, qs, { simulacro: true });
+      else Quiz.sesion(zona, qs, { titulo: titulo, alVolver: function () { zona.innerHTML = ''; } });
+      zona.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    $$('[data-q]', v).forEach(function (b) {
+      b.onclick = function () { abrir($('.examen-zona', b.closest('.examen-item')), [lista[+b.dataset.q]], 'Pregunta de examen'); };
+    });
+    if ($('#ex-orales', v)) $('#ex-orales', v).onclick = function () { abrir($('#ex-zona', v), SRS.mezclar(orales.slice()), 'Preguntas de examen'); };
+    if ($('#ex-otras', v)) $('#ex-otras', v).onclick = function () { abrir($('#ex-zona', v), SRS.mezclar(otras.slice()), 'Preguntas de examen'); };
   }
 
   function vistaGlosario(v, foco) {

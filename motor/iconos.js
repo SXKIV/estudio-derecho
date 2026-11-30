@@ -29,6 +29,7 @@
     chat: '<path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20.5l1.7-4.9A8 8 0 1 1 20.5 11.5z"/>',
     fuego: '<path d="M12 21.5a6.5 6.5 0 0 0 6.5-6.5c0-4-3-5.5-3.5-9-1.6 1.3-2.4 3-2.5 4.5C11 9 9.5 7.6 9.5 5.5 7 7.5 5.5 10.6 5.5 15a6.5 6.5 0 0 0 6.5 6.5z"/>',
     reloj: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4.2l2.6 1.8"/><path d="M9.5 2.5h5"/>',
+    diana: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
     trofeo: '<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4"/><path d="M16.5 6h3a3 3 0 0 1-3 4"/><path d="M12 13.5V17"/><path d="M8.5 20.5h7l-1-3.5h-5z"/>'
   };
   // Emojis que pueden venir del contenido (campo icono de una unidad) → nombre del ícono.

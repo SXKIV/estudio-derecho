@@ -160,14 +160,10 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
 - **Datos:** campo opcional `examen` en una pregunta (normalmente oral):
   `examen: { profesor: 'Gaspar', nota: 'Nota al pie del punto 7.3' }`. Marcar una pregunta ya
   publicada se hace en su mismo lugar (no cambia su id); las preguntas tipo nuevas, al final.
-- **C-motor** (rama `motor/preguntas-examen`, primero):
-  - `verificar.js`: hoy falla si cambia una pregunta publicada (compara todo salvo `seccion` y `sub`).
-    Agregar `examen` a lo que se ignora en `sinSub` y revisar que `examen.nota` exista.
-  - Vista `#/examen` y link en la barra lateral después de «Simulacro oral» (ícono nuevo en
-    `iconos.js`). Agrupa por unidad, en el orden de `materia.js`: tema (unidad › sección › subsección,
-    con link), profesor y nota; botones para responder (`Quiz.oral` para las orales, `Quiz.sesion` para
-    el resto) y dominio con `SRS.resumen`. Sin preguntas marcadas: «Esta materia todavía no marca
-    preguntas de examen».
+- **C-motor** (rama `motor/preguntas-examen`): **lista.** `verificar.js` ignora `examen` al comparar
+  (informa «se marca como pregunta de examen») y falla si falta `examen.nota`. Vista `#/examen`
+  («Preguntas de examen» en la barra lateral, ícono `diana`), agrupada por unidad, con tema, profesor,
+  nota, estado y botones para responder cada una o todas.
 - **C-contenido** (rama `actualizacion/financiamiento-preguntas-examen`, después):
   - Buscar las notas en ambos PDF (`pdftotext -layout` + `grep -i -n "examen"`), con la página y el punto.
   - Hacer una tabla nota ↔ unidad/sección/sub ↔ pregunta (existente o nueva) y **mostrarla al usuario
@@ -287,6 +283,9 @@ Sandoval no está en el cuaderno de NotebookLM.
      - `{ tipo:'vf', enunciado, respuesta: true|false, explicacion }`
      - `{ tipo:'relacionar', enunciado, pares:[[izq, der], ...], explicacion }`
      - `{ tipo:'oral', enunciado, puntos:[...], norma }`
+     - Cualquiera puede llevar `examen: { profesor, nota }` si los profesores dijeron que lo
+       preguntarían; aparece en la vista «Preguntas de examen» (`#/examen`). Marcar una pregunta ya
+       publicada no rompe el progreso (`verificar.js` lo permite y exige `nota`).
    - `glosario`: `[{ termino, definicion, fuente, seccion, literal?, alias? }]`.
      - `literal: true` solo si la definición es el texto exacto de la norma o fuente citada
        (se muestra entre comillas). Si es síntesis, no se marca.
