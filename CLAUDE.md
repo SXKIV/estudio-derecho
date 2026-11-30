@@ -42,6 +42,7 @@ index.html                  portada: lista de materias
 materia.html                la app (se abre como materia.html?m=<id>)
 docs/                       planes y propuestas (no se publican en la página)
   plan-infografias-notebooklm.md   propuesta: NotebookLM hace el guion con citas, Claude verifica y dibuja SVG
+  logo-y-favicon.md           pendiente: logo y favicon propios en SVG (qué se probó y qué evitar)
 motor/                      igual para todas las materias — no depende del contenido
   estilos.css                 colores y diseño (paleta UC: azul #1479c9, amarillo #ffdd00);
                               los colores son variables de :root y se redefinen en
@@ -196,6 +197,11 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
    sigue en «Mi progreso».
 4. **Revisión en navegador reproducible** (`.claude/skills/verificar-navegador/`): **lista.** Skill
    `/verificar-navegador` con el script `revisar.mjs` (ver «Verificar antes de subir»).
+
+### F. Logo y favicon en SVG (motor, `motor/logo-favicon`)
+Pendiente. Por ahora la cabecera mantiene el punto amarillo (`.marca .punto`). Antes de empezar, leer
+`docs/logo-y-favicon.md`: la balanza con libro abierto se descartó porque se parece al logo del CADe UC, y
+las tres variantes con § no convencieron. Mostrar opciones en capturas y esperar la elección antes de editar.
 
 ### E. Preguntas para las subsecciones de los casos (contenido, en 4 tandas)
 Objetivo: que cada subsección de `casos.js` con contenido propio tenga al menos una pregunta en
