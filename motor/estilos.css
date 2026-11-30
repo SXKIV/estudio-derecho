@@ -118,13 +118,42 @@ section.seccion{background:var(--card);border:1px solid var(--line);border-radiu
 section.seccion > h2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .marcar-leida{flex:0 0 auto;font-size:12.5px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;cursor:pointer;font-weight:800;color:var(--muted)}
 /* ---------- Diapositivas de contenido ---------- */
-.diapo-barra{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 14px;flex-wrap:wrap;margin:0 0 16px}
-.diapo-barra .indice{margin:0;flex:1 1 420px}
-.diapo-acciones{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.indice-grupo{flex:0 0 100%;font-size:11px;letter-spacing:.12em;font-weight:900;color:var(--muted);text-transform:uppercase;margin:6px 0 0}
-.indice-grupo:first-child{margin-top:0}
+/* Índice compacto (barraIndice en app.js): una línea + barra de avance; el índice completo se abre. */
+.nav-indice{margin:0 0 14px;min-width:0}
+.ni-fila{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.ni-donde{min-width:0;flex:1 1 260px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.ni-donde b{color:var(--ink)}
+.ni-grupo{font-size:11px;letter-spacing:.12em;font-weight:900;color:var(--muted);text-transform:uppercase}
+.ni-sep{color:var(--muted);margin:0 7px}
+.ni-acciones{display:flex;align-items:center;gap:8px;flex:0 0 auto;flex-wrap:wrap}
+.ni-abrir,.ni-modo{font:inherit;font-size:13px;font-weight:800;border-radius:99px;padding:6px 12px;cursor:pointer}
+.ni-abrir{border:1px solid var(--borde-azul);background:var(--azul-sel);color:var(--ucdark)}
+.ni-abrir:hover{border-color:var(--borde-hover)}
+.ni-flecha{display:inline-block;transition:transform .15s}
+.nav-indice.abierto .ni-flecha{transform:rotate(180deg)}
+.ni-modo{border:1px solid transparent;background:none;color:var(--muted)}
+.ni-modo:hover{color:var(--ucdark);border-color:var(--line)}
+.ni-avance{display:flex;gap:3px;margin:9px 0 0}
+.ni-avance a{flex:1 1 0;min-width:4px;height:6px;border-radius:3px;background:var(--neutro-suave)}
+.ni-avance a.leida{background:var(--green);opacity:.55}
+.ni-avance a.actual{background:var(--acento);opacity:1}
+.ni-avance a:hover{opacity:1;outline:1px solid var(--borde-hover)}
+.ni-panel{margin-top:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:4px 12px 12px;box-shadow:var(--soft)}
+.ni-grupos{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 -12px 10px;padding:0 8px;scrollbar-width:thin}
+.ni-grupos button{flex:0 0 auto;font:inherit;font-size:13px;font-weight:800;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 8px 8px;cursor:pointer;white-space:nowrap}
+.ni-grupos button.activo{color:var(--ucdark);border-bottom-color:var(--acento)}
+.ni-cuenta{font-weight:700;font-size:11.5px;color:var(--muted);margin-left:3px}
+.ni-lista{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+.ni-lista[hidden],.ni-panel[hidden]{display:none}
+.ni-lista a{font-size:13px;font-weight:750;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.ni-lista a:hover{border-color:var(--borde-hover);background:var(--hover)}
+.ni-lista a.leida{color:var(--green)}
+.ni-lista a.actual{border-color:var(--acento);background:var(--azul-sel);color:var(--ucdark);box-shadow:0 0 0 2px var(--azul-suave)}
+.material-base{margin:0 0 14px;font-size:14px}
+.material-base summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--muted);width:max-content;max-width:100%}
+.material-base summary:hover{color:var(--ink)}
+.material-base p{margin:8px 0 0;padding:10px 14px;border-left:3px solid var(--borde-azul);background:var(--superficie);border-radius:0 10px 10px 0}
 .grupo-seccion{margin-bottom:4px}
-.indice a.actual{border-color:var(--acento);background:var(--azul-sel);color:var(--ucdark);box-shadow:0 0 0 2px var(--azul-suave)}
 .carrusel{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;overflow:hidden;overflow:clip;padding:4px 0 8px}
 .carrusel > section.diapo{margin:0;position:relative;z-index:1}
 .diapo-lado{position:relative;z-index:2;padding-top:140px}
