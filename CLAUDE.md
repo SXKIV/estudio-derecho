@@ -40,6 +40,9 @@ motor/                      igual para todas las materias — no depende del con
                               los colores son variables de :root y se redefinen en
                               :root[data-theme="dark"] (modo oscuro). Usar var(--…), no #hex.
   tema.js                     botón 🌙/☀️ de modo claro/oscuro (se carga en el <head>)
+  iconos.js                   íconos SVG propios de un color (Icono('libro')); la interfaz no usa emojis.
+                              El campo icono de una unidad acepta un nombre de iconos.js o un emoji
+                              conocido (p. ej. '⚖️'), que se dibuja como SVG
   almacen.js                  perfiles, guardado local, exportar/importar progreso
   srs.js                      repetición espaciada (cajas de Leitner, estilo Anki)
   app.js                      carga la materia, navegación, vistas, progreso

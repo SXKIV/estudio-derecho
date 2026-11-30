@@ -32,7 +32,9 @@
   }
   // Nombre visible de una unidad: «9. Mercado de valores II». Las unidades sin número
   // (p. ej. la de casos, tipo:'casos') muestran solo su ícono y título.
-  function nombreUnidad(u) { return (u.icono ? u.icono + ' ' : '') + (u.numero != null ? u.numero + '. ' : '') + u.titulo; }
+  // Texto plano (para <option>, el chat, etc.). nombreUnidadHtml agrega el ícono de la unidad (SVG).
+  function nombreUnidad(u) { return (u.numero != null ? u.numero + '. ' : '') + u.titulo; }
+  function nombreUnidadHtml(u) { return (u.icono ? Icono.de(u.icono) + ' ' : '') + esc(nombreUnidad(u)); }
   function hoy() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 
   /* ---------------- registro de contenido ---------------- */
@@ -130,7 +132,7 @@
     abrirPerfiles(listo, true);
   }
   function textoPrivacidad() {
-    return '<div class="aviso-privacidad"><b>🔒 Privacidad:</b> esta página no recopila, no envía y no guarda en internet ningún dato personal. ' +
+    return '<div class="aviso-privacidad"><b>' + Icono('candado') + ' Privacidad:</b> esta página no recopila, no envía y no guarda en internet ningún dato personal. ' +
       'Tu perfil y tu progreso se guardan solo en este navegador y en este dispositivo. ' +
       'Usa un apodo como nombre de perfil. Para pasar tu avance a otro dispositivo, usa <b>Exportar progreso</b> e <b>Importar</b>.</div>';
   }
@@ -184,12 +186,12 @@
   function pintarLateral() {
     var d = E.datos(); if (!d) return;
     var ruta = location.hash;
-    var html = '<a class="lat-link' + (ruta === '' || ruta === '#/inicio' ? ' activo' : '') + '" href="#/inicio">🏠 Inicio</a>' +
-      '<a class="lat-link' + (ruta === '#/repaso' ? ' activo' : '') + '" href="#/repaso">🔁 Repaso del día<span class="sub" id="lat-pend"></span></a>' +
-      '<a class="lat-link' + (ruta === '#/kahoot' ? ' activo' : '') + '" href="#/kahoot">⚡ Modo Kahoot</a>' +
-      '<a class="lat-link' + (ruta === '#/oral' ? ' activo' : '') + '" href="#/oral">🎙️ Simulacro oral</a>' +
-      '<a class="lat-link' + (ruta.indexOf('#/glosario') === 0 ? ' activo' : '') + '" href="#/glosario">📘 Glosario<span class="sub">' + E.glosario().length + ' conceptos</span></a>' +
-      '<a class="lat-link' + (ruta === '#/progreso' ? ' activo' : '') + '" href="#/progreso">📊 Mi progreso</a>';
+    var html = '<a class="lat-link' + (ruta === '' || ruta === '#/inicio' ? ' activo' : '') + '" href="#/inicio">' + Icono('inicio') + ' Inicio</a>' +
+      '<a class="lat-link' + (ruta === '#/repaso' ? ' activo' : '') + '" href="#/repaso">' + Icono('repaso') + ' Repaso del día<span class="sub" id="lat-pend"></span></a>' +
+      '<a class="lat-link' + (ruta === '#/kahoot' ? ' activo' : '') + '" href="#/kahoot">' + Icono('rayo') + ' Modo Kahoot</a>' +
+      '<a class="lat-link' + (ruta === '#/oral' ? ' activo' : '') + '" href="#/oral">' + Icono('microfono') + ' Simulacro oral</a>' +
+      '<a class="lat-link' + (ruta.indexOf('#/glosario') === 0 ? ' activo' : '') + '" href="#/glosario">' + Icono('libro') + ' Glosario<span class="sub">' + E.glosario().length + ' conceptos</span></a>' +
+      '<a class="lat-link' + (ruta === '#/progreso' ? ' activo' : '') + '" href="#/progreso">' + Icono('grafico') + ' Mi progreso</a>';
     // Las unidades especiales de casos (tipo:'casos') van arriba, justo después de «Mi progreso»;
     // el resto sigue el orden de materia.js. Solo cambia la barra lateral.
     var bloque = null;
@@ -199,10 +201,10 @@
       if (meta.tipo === 'casos') html += '<div class="lat-sep" aria-hidden="true"></div>';
       else if (meta.bloque !== bloque) { bloque = meta.bloque; html += '<div class="lat-titulo">' + esc(bloque) + '</div>'; }
       var u = E.unidad(meta.id);
-      if (!u) { html += '<span class="lat-link pronto">' + esc(nombreUnidad(meta)) + '<span class="sub">Próximamente</span></span>'; return; }
+      if (!u) { html += '<span class="lat-link pronto">' + nombreUnidadHtml(meta) + '<span class="sub">Próximamente</span></span>'; return; }
       var res = SRS.resumen(u.preguntas, d.preguntas);
       var activo = ruta === '#/u/' + u.id || ruta.indexOf('#/u/' + u.id + '/') === 0;
-      html += '<a class="lat-link' + (activo ? ' activo' : '') + '" href="#/u/' + u.id + '">' + esc(nombreUnidad(u)) +
+      html += '<a class="lat-link' + (activo ? ' activo' : '') + '" href="#/u/' + u.id + '">' + nombreUnidadHtml(u) +
         '<span class="sub">' + res.porcentaje + '% dominio · ' + res.total + ' preguntas</span>' + minibarra(res) + '</a>';
     });
     $('#lateral').innerHTML = html;
@@ -248,12 +250,12 @@
     E.materia.unidades.forEach(function (meta) {
       var u = E.unidad(meta.id);
       if (!u) {
-        html += '<div class="card" style="opacity:.6"><div class="kicker">' + esc(meta.bloque) + '</div><h3 style="margin-top:0">' + esc(nombreUnidad(meta)) + '</h3><span class="etiqueta">Próximamente</span></div>';
+        html += '<div class="card" style="opacity:.6"><div class="kicker">' + esc(meta.bloque) + '</div><h3 style="margin-top:0">' + nombreUnidadHtml(meta) + '</h3><span class="etiqueta">Próximamente</span></div>';
         return;
       }
       var r = SRS.resumen(u.preguntas, d.preguntas);
       var leidas = u.secciones.filter(function (s) { return d.leidas[u.id + ':' + s.id]; }).length;
-      html += '<a class="card materia-card" href="#/u/' + u.id + '"><div class="kicker">' + esc(meta.bloque) + '</div><h3 style="margin-top:0">' + esc(nombreUnidad(u)) + '</h3>' +
+      html += '<a class="card materia-card" href="#/u/' + u.id + '"><div class="kicker">' + esc(meta.bloque) + '</div><h3 style="margin-top:0">' + nombreUnidadHtml(u) + '</h3>' +
         '<p class="small">' + leidas + ' de ' + u.secciones.length + ' secciones leídas · ' + r.porcentaje + '% dominio</p>' + minibarra(r) + '</a>';
     });
     html += '</div><div class="callout yellow" style="margin-top:26px"><p><b>Cómo estudiar con esta página:</b> lee la sección, prueba el ejemplo interactivo, practica las preguntas y explica en voz alta en el modo oral. El repaso del día te vuelve a preguntar lo que fallaste, como Anki.</p></div>';
@@ -271,17 +273,17 @@
     var bloque = esc(u.bloque || (u.profesor ? 'Prof. ' + u.profesor : ''));
     var html = completa
       ? '<div class="kicker">' + bloque + '</div>' +
-        '<h1>' + esc(nombreUnidad(u)) + '</h1><p class="lead">' + esc(u.resumen || '') + '</p>' +
+        '<h1>' + nombreUnidadHtml(u) + '</h1><p class="lead">' + esc(u.resumen || '') + '</p>' +
         '<div style="max-width:520px;margin-top:10px">' + barraGrande(r) + '</div>'
-      : '<div class="cab-compacta"><h1>' + esc(nombreUnidad(u)) + '</h1>' +
+      : '<div class="cab-compacta"><h1>' + nombreUnidadHtml(u) + '</h1>' +
         '<span class="cab-dominio" title="Dominadas ' + r.dominada + ' · En proceso ' + (r.bien + r.aprendiendo) + ' · Sin ver ' + r.nueva + '">' +
         '<span class="barra"><i class="dom" style="width:' + (100 * r.dominada / (r.total || 1)) + '%"></i><i class="apr" style="width:' + (100 * (r.bien + r.aprendiendo) / (r.total || 1)) + '%"></i></span>' +
         r.porcentaje + '% dominio</span></div>';
     // Pestañas: una sola fila (se desliza en el celular, con nombres cortos).
     html += '<nav class="tabs">' +
-      [['contenido', '📖', 'Contenido', ''], ['interactivos', '🧪', 'Ejemplos interactivos', 'Ejemplos', u.interactivos.length], ['practicar', '✍️', 'Practicar', '', u.preguntas.length - orales.length], ['oral', '🎙️', 'Oral', '', orales.length]].map(function (t) {
+      [['contenido', 'abierto', 'Contenido', ''], ['interactivos', 'matraz', 'Ejemplos interactivos', 'Ejemplos', u.interactivos.length], ['practicar', 'lapiz', 'Practicar', '', u.preguntas.length - orales.length], ['oral', 'microfono', 'Oral', '', orales.length]].map(function (t) {
         var nombre = t[3] ? '<span class="tab-largo">' + t[2] + '</span><span class="tab-corto">' + t[3] + '</span>' : t[2];
-        return '<a class="tab' + (pestana === t[0] ? ' activo' : '') + '" href="#/u/' + u.id + '/' + t[0] + '"' + (pestana === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + ' ' + nombre + (t[4] != null ? ' (' + t[4] + ')' : '') + '</a>';
+        return '<a class="tab' + (pestana === t[0] ? ' activo' : '') + '" href="#/u/' + u.id + '/' + t[0] + '"' + (pestana === t[0] ? ' aria-current="page"' : '') + '>' + Icono(t[1]) + ' ' + nombre + (t[4] != null ? ' (' + t[4] + ')' : '') + '</a>';
       }).join('') + '</nav><div id="cuerpo-unidad"></div>';
     v.innerHTML = html;
     var tabs = $('.tabs', v), activa = $('.tab.activo', v);
@@ -375,7 +377,7 @@
     });
   }
   function materialBase(u) {
-    return u.lecturas ? '<details class="material-base"><summary>📚 Material base</summary><p>' + u.lecturas + '</p></details>' : '';
+    return u.lecturas ? '<details class="material-base"><summary>' + Icono('libros') + ' Material base</summary><p>' + u.lecturas + '</p></details>' : '';
   }
   // enLista: en la vista de lista (sin barra de «dónde estoy») el punto principal va sobre el título
   // y el botón «Marcar como leída» al lado del título. En diapositivas, el punto se ve en el índice
@@ -420,7 +422,7 @@
   function bloqueInteractivos(u, s) {
     var todos = interactivosOrdenados(u);
     return todos.filter(function (i) { return i.seccion === s.id; }).map(function (i) {
-      return '<div class="interactivo en-seccion" data-int="' + esc(i.id) + '"><div class="kicker">🧪 Ejemplo interactivo</div><h3>' + esc(i.titulo) + '</h3>' +
+      return '<div class="interactivo en-seccion" data-int="' + esc(i.id) + '"><div class="kicker">' + Icono('matraz') + ' Ejemplo interactivo</div><h3>' + esc(i.titulo) + '</h3>' +
         (i.descripcion ? '<p class="muted">' + i.descripcion + '</p>' : '') + '<div class="int-cuerpo"></div>' +
         '<p class="small" style="margin:14px 0 0"><a href="' + rutaInt(u, i) + '">Ver en «Ejemplos interactivos» (' + (todos.indexOf(i) + 1) + ' de ' + todos.length + ') →</a></p></div>';
     }).join('');
@@ -470,8 +472,8 @@
     });
     if (!refs.length && !fuentes.length) return '';
     return '<div class="ficha-pie">' +
-      (refs.length ? desplegable('📍 Dónde se ve en la materia', refs) : '') +
-      (fuentes.length ? desplegable('🔗 Para saber más: fuentes externas', fuentes) : '') + '</div>';
+      (refs.length ? desplegable(Icono('ubicacion') + ' Dónde se ve en la materia', refs) : '') +
+      (fuentes.length ? desplegable(Icono('enlace') + ' Para saber más: fuentes externas', fuentes) : '') + '</div>';
   }
   function avisoCasos(u, s) {
     var links = [];
@@ -482,7 +484,7 @@
         if (refs.some(function (r) { return r.u === u.id && r.seccion === s.id; })) links.push('<a href="' + rutaSec(cu, cs) + '">' + esc(cs.titulo) + '</a>');
       });
     });
-    return links.length ? '<div class="callout caso-relacionado"><p>⚖️ ' + (links.length === 1 ? 'Caso relacionado: ' : 'Casos relacionados: ') + links.join(' · ') + '</p></div>' : '';
+    return links.length ? '<div class="callout caso-relacionado"><p>' + Icono('balanza') + ' ' + (links.length === 1 ? 'Caso relacionado: ' : 'Casos relacionados: ') + links.join(' · ') + '</p></div>' : '';
   }
   function conectarLeidas(c, u) {
     function marcar(sec, si) {
@@ -627,7 +629,7 @@
         }).join('') + '</div>';
       }
       html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="comp-todas">Empezar (' + lista.length + ')</button>' +
-        (orales.length ? '<a class="btn sec" href="#/u/' + u.id + '/oral">🎙️ ' + 'Modo oral (' + orales.length + (orales.length === 1 ? ' pregunta' : ' preguntas') + ' de esta sección)</a>' : '') + '</div>';
+        (orales.length ? '<a class="btn sec" href="#/u/' + u.id + '/oral">' + Icono('microfono') + ' ' + 'Modo oral (' + orales.length + (orales.length === 1 ? ' pregunta' : ' preguntas') + ' de esta sección)</a>' : '') + '</div>';
       caja.innerHTML = html;
       $('#comp-todas', caja).onclick = function () { empezar(lista, 'Sección: ' + s.titulo); };
       $$('[data-grupo]', caja).forEach(function (b) {
@@ -671,9 +673,9 @@
     c.innerHTML = indice +
       '<div class="carrusel" id="carrusel">' + flecha(ant, 'izq') +
       '<section class="seccion diapo' + (dir ? ' entra-' + dir : '') + '" id="int-' + esc(it.id) + '" data-int="' + esc(it.id) + '">' +
-        '<div class="kicker grupo-seccion">🧪 Ejemplo interactivo</div>' +
+        '<div class="kicker grupo-seccion">' + Icono('matraz') + ' Ejemplo interactivo</div>' +
         '<h2><span>' + esc(it.titulo) + '</span></h2>' +
-        (sec ? '<p class="small" style="margin-top:0"><a href="' + rutaSec(u, sec) + '">📖 Leer la sección: ' + esc(sec.titulo) + '</a></p>' : '') +
+        (sec ? '<p class="small" style="margin-top:0"><a href="' + rutaSec(u, sec) + '">' + Icono('abierto') + ' Leer la sección: ' + esc(sec.titulo) + '</a></p>' : '') +
         (it.descripcion ? '<p class="muted">' + it.descripcion + '</p>' : '') + '<div class="int-cuerpo"></div>' +
         '<nav class="diapo-nav">' +
           (ant ? '<a class="btn sec" href="' + rutaInt(u, ant) + '">← ' + esc(ant.titulo) + '</a>' : '<span></span>') +
@@ -766,7 +768,7 @@
       '<table class="tabla"><tr><th>Unidad / tema</th><th>Preguntas</th><th>Dominio</th><th>Estado</th></tr>';
     E.unidades.forEach(function (u) {
       var r = SRS.resumen(u.preguntas, d.preguntas);
-      html += '<tr><td><b><a href="#/u/' + u.id + '">' + esc(nombreUnidad(u)) + '</a></b></td><td>' + r.total + '</td><td>' + r.porcentaje + '%</td><td style="min-width:160px">' + minibarra(r) + '</td></tr>';
+      html += '<tr><td><b><a href="#/u/' + u.id + '">' + nombreUnidadHtml(u) + '</a></b></td><td>' + r.total + '</td><td>' + r.porcentaje + '%</td><td style="min-width:160px">' + minibarra(r) + '</td></tr>';
       u.secciones.forEach(function (s) {
         var qs = u.preguntas.filter(function (q) { return q.seccion === s.id; });
         if (!qs.length) return;
