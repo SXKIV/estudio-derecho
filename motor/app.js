@@ -264,14 +264,28 @@
     var d = E.datos();
     var r = SRS.resumen(u.preguntas, d.preguntas);
     var orales = u.preguntas.filter(function (q) { return q.tipo === 'oral'; });
-    var html = '<div class="kicker">' + esc(u.bloque || (u.profesor ? 'Prof. ' + u.profesor : '')) + '</div>' +
-      '<h1>' + esc(nombreUnidad(u)) + '</h1><p class="lead">' + esc(u.resumen || '') + '</p>' +
-      '<div style="max-width:520px;margin-top:10px">' + barraGrande(r) + '</div>' +
-      '<nav class="tabs">' +
-      [['contenido', '📖 Contenido'], ['interactivos', '🧪 Ejemplos interactivos (' + u.interactivos.length + ')'], ['practicar', '✍️ Practicar (' + (u.preguntas.length - orales.length) + ')'], ['oral', '🎙️ Oral (' + orales.length + ')']].map(function (t) {
-        return '<a class="tab' + (pestana === t[0] ? ' activo' : '') + '" href="#/u/' + u.id + '/' + t[0] + '">' + t[1] + '</a>';
+    // Cabecera completa solo al entrar a la unidad (primera diapositiva o vista de lista); en el
+    // resto, una línea con el nombre y el dominio, para que la materia quede arriba.
+    var primera = !ancla || (u.secciones[0] && ancla === u.secciones[0].id);
+    var completa = pestana === 'contenido' && (primera || modoVista() === 'lista');
+    var bloque = esc(u.bloque || (u.profesor ? 'Prof. ' + u.profesor : ''));
+    var html = completa
+      ? '<div class="kicker">' + bloque + '</div>' +
+        '<h1>' + esc(nombreUnidad(u)) + '</h1><p class="lead">' + esc(u.resumen || '') + '</p>' +
+        '<div style="max-width:520px;margin-top:10px">' + barraGrande(r) + '</div>'
+      : '<div class="cab-compacta"><h1>' + esc(nombreUnidad(u)) + '</h1>' +
+        '<span class="cab-dominio" title="Dominadas ' + r.dominada + ' · En proceso ' + (r.bien + r.aprendiendo) + ' · Sin ver ' + r.nueva + '">' +
+        '<span class="barra"><i class="dom" style="width:' + (100 * r.dominada / (r.total || 1)) + '%"></i><i class="apr" style="width:' + (100 * (r.bien + r.aprendiendo) / (r.total || 1)) + '%"></i></span>' +
+        r.porcentaje + '% dominio</span></div>';
+    // Pestañas: una sola fila (se desliza en el celular, con nombres cortos).
+    html += '<nav class="tabs">' +
+      [['contenido', '📖', 'Contenido', ''], ['interactivos', '🧪', 'Ejemplos interactivos', 'Ejemplos', u.interactivos.length], ['practicar', '✍️', 'Practicar', '', u.preguntas.length - orales.length], ['oral', '🎙️', 'Oral', '', orales.length]].map(function (t) {
+        var nombre = t[3] ? '<span class="tab-largo">' + t[2] + '</span><span class="tab-corto">' + t[3] + '</span>' : t[2];
+        return '<a class="tab' + (pestana === t[0] ? ' activo' : '') + '" href="#/u/' + u.id + '/' + t[0] + '"' + (pestana === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + ' ' + nombre + (t[4] != null ? ' (' + t[4] + ')' : '') + '</a>';
       }).join('') + '</nav><div id="cuerpo-unidad"></div>';
     v.innerHTML = html;
+    var tabs = $('.tabs', v), activa = $('.tab.activo', v);
+    if (tabs && activa && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = activa.offsetLeft - tabs.offsetLeft - 16;
     var c = $('#cuerpo-unidad');
     if (pestana === 'interactivos') return pintarInteractivos(c, u, ancla);
     if (pestana === 'practicar') return Quiz.selector(c, u.preguntas.filter(function (q) { return q.tipo !== 'oral'; }), { titulo: u.numero != null ? 'Practicar la unidad ' + u.numero : 'Practicar: ' + u.titulo });
@@ -363,9 +377,11 @@
   function materialBase(u) {
     return u.lecturas ? '<details class="material-base"><summary>📚 Material base</summary><p>' + u.lecturas + '</p></details>' : '';
   }
-  function cabeceraSeccion(u, s, d) {
+  // conGrupo: en la vista de lista (sin barra de «dónde estoy») el punto principal va sobre el título;
+  // en diapositivas ya se ve en el índice compacto.
+  function cabeceraSeccion(u, s, d, conGrupo) {
     var leida = d.leidas[u.id + ':' + s.id];
-    return (s.grupo ? '<div class="kicker grupo-seccion">' + esc(s.grupo) + '</div>' : '') + '<h2><span>' + esc(s.titulo) + '</span><button class="marcar-leida' + (leida ? ' si' : '') + '" data-sec="' + s.id + '">' + (leida ? '✓ Leída' : 'Marcar como leída') + '</button></h2>';
+    return (s.grupo && conGrupo ? '<div class="kicker grupo-seccion">' + esc(s.grupo) + '</div>' : '') + '<h2><span>' + esc(s.titulo) + '</span><button class="marcar-leida' + (leida ? ' si' : '') + '" data-sec="' + s.id + '">' + (leida ? '✓ Leída' : 'Marcar como leída') + '</button></h2>';
   }
   /* ---------------- ejemplos interactivos ----------------
      Cada interactivo lleva seccion:'<id>'. Se ordenan según el orden de las secciones de la
@@ -485,7 +501,7 @@
     var html = '';
     html += barraContenido(u, d, null, botonModo('lista')) + materialBase(u);
     u.secciones.forEach(function (s) {
-      html += '<section class="seccion" id="sec-' + s.id + '">' + cabeceraSeccion(u, s, d) + fichaCaso(s) + s.html + avisoCasos(u, s) + pieCaso(s) + bloqueInteractivos(u, s) + '</section>';
+      html += '<section class="seccion" id="sec-' + s.id + '">' + cabeceraSeccion(u, s, d, true) + fichaCaso(s) + s.html + avisoCasos(u, s) + pieCaso(s) + bloqueInteractivos(u, s) + '</section>';
     });
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="#/u/' + u.id + '/practicar">Practicar esta unidad</a><a class="btn sec" style="text-decoration:none" href="#/u/' + u.id + '/oral">Preguntas orales</a></div>';
     c.innerHTML = html;
@@ -632,7 +648,7 @@
     c.innerHTML = indice +
       '<div class="carrusel" id="carrusel">' + flecha(ant, 'izq') +
       '<section class="seccion diapo' + (dir ? ' entra-' + dir : '') + '" id="int-' + esc(it.id) + '" data-int="' + esc(it.id) + '">' +
-        '<div class="kicker grupo-seccion">🧪 Ejemplo interactivo' + (sec && sec.grupo ? ' · ' + esc(sec.grupo) : '') + '</div>' +
+        '<div class="kicker grupo-seccion">🧪 Ejemplo interactivo</div>' +
         '<h2><span>' + esc(it.titulo) + '</span></h2>' +
         (sec ? '<p class="small" style="margin-top:0"><a href="' + rutaSec(u, sec) + '">📖 Leer la sección: ' + esc(sec.titulo) + '</a></p>' : '') +
         (it.descripcion ? '<p class="muted">' + it.descripcion + '</p>' : '') + '<div class="int-cuerpo"></div>' +
