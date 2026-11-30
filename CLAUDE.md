@@ -143,6 +143,74 @@ materias/
 - U10: el apunte ubica el período de bloqueo en el «art. 16 LMV» y no dice si los 30 días son
   corridos o hábiles.
 
+## Próximas tareas (cada una en una conversación nueva)
+Cada tarea es un pull request propio. Al empezar: `git checkout main && git pull`, leer este archivo y
+la sección de la tarea, y crear la rama indicada. Las tareas A, B y C-contenido son de contenido; C-motor
+y D son de `motor/` (PR separados, como pide «Fuentes y colaboración»).
+
+### A. Caso Cencosud / tarjeta Jumbo Más (apunte de Goldenberg, 3.14.2)
+- Rama `actualizacion/financiamiento-casos-cencosud`. Goldenberg tiene hoy un solo caso (Cofisa).
+- **No confundir** con el caso `videla` de `casos.js` (Matías Videla / Cencosud, uso de información
+  privilegiada, apunte de Gaspar). Es otro caso: `id: 'cencosud-jumbo'`, `grupo: 'Prof. Goldenberg'`,
+  título con el año que dé el apunte. Va justo después de Cofisa (las secciones se pueden reordenar).
+- Fuente: `Financiamiento-Gol-Completo.pdf`, punto 3.14.2 (buscar la página con `r.outline`, como en
+  «Numerar una unidad»). La U1 ya lo menciona: sección `credito-consumo`, sub `cc-proconsumidor`, y hay
+  una V/F publicada sobre «Jumbo Más». Usar esos datos como referencia, sin cambiarlos.
+- Forma: la de «Casos vistos en clases» (ficha con `datos`, `enLaMateria` →
+  `{ u: 'u1', seccion: 'credito-consumo', sub: 'cc-proconsumidor' }`, fuentes https; subsecciones
+  `cencosud-jumbo-hechos`, `-problema`, `-decision`, `-importancia`, `-contexto`). Contexto externo solo
+  con datos confirmados en la fuente enlazada; si no coincide con el apunte, callout amarillo.
+- Preguntas al final de `casos.js`: la oral del caso y 2–3 alternativas o V/F. Actualizar el «Estado
+  (financiamiento)» de «Casos vistos en clases» (16 casos).
+
+### B. Ejercicio de cuenta corriente mercantil (Transportes Pacífico SpA con Comercial Andes Ltda.)
+- Rama `actualizacion/financiamiento-u2-ejercicio-ccm`. Ejercicio entregado en papel por Goldenberg.
+- Material: el usuario tiene un PDF transcrito con Gemini y fotos de las hojas. Pedirle que los copie a
+  `apuntes/financiamiento/ejercicio-ccm/` (no se suben). **La transcripción de Gemini no es fuente:**
+  cotejar cada nombre, fecha y cifra con las fotos; si difieren, manda la foto; si la foto no se lee,
+  preguntar. Revisar además qué dice el apunte de Goldenberg del ejercicio (punto 4.4 de la U2).
+- Ya existe el interactivo `liquidacion` (simulador genérico de cuenta corriente mercantil): no tocarlo.
+  El nuevo va **al final** de `interactivos` en `u2-contratos.js`, con `seccion: 'ccm'` e
+  `id: 'ccm-transportes-pacifico'`. El motor lo muestra solo dentro de la sección y en la pestaña de ejemplos.
+- Diseño: enunciado como síntesis de los hechos; tabla de remesas para rellenar (fecha, quién remite,
+  monto, debe/haber); campos para el saldo, quién queda como acreedor y lo que pida el ejercicio
+  (intereses, cierre). Botón «Revisar» que marca cada celda bien o mal, y botón «Ver solución» con el
+  desarrollo y las normas que cita el apunte. Si el papel no trae la solución, calcularla con las reglas
+  del apunte y avisar en un callout amarillo que es una solución propia. `montar` busca sus elementos con
+  `el.querySelector` y usa solo clases de `estilos.css`.
+
+### C. «Preguntas de examen» en la barra lateral
+Objetivo: una vista con los temas que los profesores dijeron que preguntarían (notas al pie
+«Pregunta de examen» de ambos apuntes), cada uno con una pregunta tipo para responder.
+- **Datos:** campo opcional `examen` en una pregunta (normalmente oral):
+  `examen: { profesor: 'Gaspar', nota: 'Nota al pie del punto 7.3' }`. Marcar una pregunta ya
+  publicada se hace en su mismo lugar (no cambia su id); las preguntas tipo nuevas, al final.
+- **C-motor** (rama `motor/preguntas-examen`, primero):
+  - `verificar.js`: hoy falla si cambia una pregunta publicada (compara todo salvo `seccion` y `sub`).
+    Agregar `examen` a lo que se ignora en `sinSub` y revisar que `examen.nota` exista.
+  - Vista `#/examen` y link en la barra lateral después de «Simulacro oral» (ícono nuevo en
+    `iconos.js`). Agrupa por unidad, en el orden de `materia.js`: tema (unidad › sección › subsección,
+    con link), profesor y nota; botones para responder (`Quiz.oral` para las orales, `Quiz.sesion` para
+    el resto) y dominio con `SRS.resumen`. Sin preguntas marcadas: «Esta materia todavía no marca
+    preguntas de examen».
+- **C-contenido** (rama `actualizacion/financiamiento-preguntas-examen`, después):
+  - Buscar las notas en ambos PDF (`pdftotext -layout` + `grep -i -n "examen"`), con la página y el punto.
+  - Hacer una tabla nota ↔ unidad/sección/sub ↔ pregunta (existente o nueva) y **mostrarla al usuario
+    antes de editar**. Los casos marcados ya tienen su oral en `casos.js` (lo dice cada ficha).
+  - Para temas sin oral, una nueva al final de la unidad («pregunta tipo»), con puntos y norma del apunte.
+
+### D. Otras mejoras recomendadas (motor, una por PR)
+1. **Seguir donde quedé** (`motor/seguir-donde-quede`): guardar en el progreso del perfil (`almacen.js`,
+   no en localStorage suelto) la última diapositiva vista por unidad; botón «Seguir: 3.5. Tasas de interés»
+   en el inicio y al entrar a la unidad.
+2. **Índice fijo en la vista de lista** (`motor/indice-lista-fijo`): al bajar por «Ver todo como lista»
+   se pierde el índice; dejar la barra compacta fija arriba, mostrando la sección visible.
+3. **Barra lateral más liviana** (`motor/lateral-compacta`): cada unidad muestra «% dominio · N preguntas»
+   y una barra; dejar ese detalle solo en la unidad activa (o en el `title`) para reducir ruido.
+4. **Revisión en navegador reproducible** (`.claude/skills/verificar-navegador/`): guardar como skill los
+   chequeos usados en los PR #40–#46 (crear perfil, consola sin errores, recorrer pestañas, 390 px), para
+   no reescribirlos en cada conversación.
+
 ## Numerar una unidad según el apunte completo y completar sus preguntas
 Objetivo: que cada pestaña y subtítulo lleve el número del apunte completo de clases, para estudiar
 con el apunte al lado, y que cada subsección tenga preguntas propias en «Comprueba lo que leíste».
