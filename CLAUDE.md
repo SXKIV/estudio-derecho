@@ -176,8 +176,10 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
    guarda por unidad en `datos.ultima` del perfil (`almacen.js`; entra en exportar/importar y se borra al
    reiniciar). Botón «Seguir: …» en el inicio (la más reciente de la materia) y al entrar a la unidad sin
    elegir sección (si no es la primera). Funciona en diapositivas y en lista.
-2. **Índice fijo en la vista de lista** (`motor/indice-lista-fijo`): al bajar por «Ver todo como lista»
-   se pierde el índice; dejar la barra compacta fija arriba, mostrando la sección visible.
+2. **Índice fijo en la vista de lista** (`motor/indice-lista-fijo`): **lista.** En «Ver todo como lista» el
+   índice compacto queda fijo bajo la cabecera (`fijarIndiceLista` en `app.js`, `.nav-indice.fijo` en
+   `estilos.css`) y muestra la sección que se está leyendo («dónde estoy», «N de M», barra de avance y la
+   pestaña de su grupo). Los saltos a secciones y subsecciones dejan el título bajo el índice (`--margen-fijo`).
 3. **Barra lateral más liviana** (`motor/lateral-compacta`): cada unidad muestra «% dominio · N preguntas»
    y una barra; dejar ese detalle solo en la unidad activa (o en el `title`) para reducir ruido.
 4. **Revisión en navegador reproducible** (`.claude/skills/verificar-navegador/`): guardar como skill los

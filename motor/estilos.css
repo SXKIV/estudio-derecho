@@ -154,6 +154,13 @@ section.seccion > h2{display:flex;justify-content:space-between;gap:10px;align-i
 .ni-avance a.leida{background:var(--green);opacity:.55}
 .ni-avance a.actual{background:var(--acento);opacity:1}
 .ni-avance a:hover{opacity:1;outline:1px solid var(--borde-hover)}
+/* Vista de lista: el índice queda fijo bajo la cabecera (app.js, fijarIndiceLista, pone top y
+   --margen-fijo). Con el índice abierto, el panel se desplaza por dentro. */
+.nav-indice.fijo{position:sticky;z-index:30;background:var(--bg);padding:8px 0 10px;margin-top:-8px}
+.nav-indice.fijo.pegado{box-shadow:0 1px 0 var(--line)}
+.nav-indice.fijo .ni-panel{max-height:min(420px,55vh);overflow-y:auto}
+.nav-indice.fijo ~ section.seccion,.nav-indice.fijo ~ section.seccion [data-sub],
+.nav-indice.fijo ~ section.seccion .interactivo.en-seccion{scroll-margin-top:var(--margen-fijo,170px)}
 .ni-panel{margin-top:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:4px 12px 12px;box-shadow:var(--soft)}
 .ni-grupos{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 -12px 10px;padding:0 8px;scrollbar-width:thin}
 .ni-grupos button{flex:0 0 auto;font:inherit;font-size:13px;font-weight:800;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 8px 8px;cursor:pointer;white-space:nowrap}
