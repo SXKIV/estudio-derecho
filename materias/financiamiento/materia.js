@@ -6,6 +6,7 @@ Estudio.registrarMateria({
   nombreCorto: 'Financiamiento',
   curso: 'DER010C · Derecho UC · Profs. Goldenberg y Gaspar',
   descripcion: 'Dinero y operaciones de crédito, contratos bancarios, garantías, títulos de crédito y mercado de valores. Examen oral.',
+  agradecimiento: 'Gracias a Naomi por la redacción y preparación de los apuntes.',
   color: '#1479c9',
   unidades: [
     { id: 'u1', numero: 1, bloque: 'Prof. Goldenberg', titulo: 'Dinero y Ley 18.010', archivo: 'u1-dinero-ley18010.js' },
