@@ -164,11 +164,11 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
   (informa «se marca como pregunta de examen») y falla si falta `examen.nota`. Vista `#/examen`
   («Preguntas de examen» en la barra lateral, ícono `diana`), agrupada por unidad, con tema, profesor,
   nota, estado y botones para responder cada una o todas.
-- **C-contenido** (rama `actualizacion/financiamiento-preguntas-examen`, después):
-  - Buscar las notas en ambos PDF (`pdftotext -layout` + `grep -i -n "examen"`), con la página y el punto.
-  - Hacer una tabla nota ↔ unidad/sección/sub ↔ pregunta (existente o nueva) y **mostrarla al usuario
-    antes de editar**. Los casos marcados ya tienen su oral en `casos.js` (lo dice cada ficha).
-  - Para temas sin oral, una nueva al final de la unidad («pregunta tipo»), con puntos y norma del apunte.
+- **C-contenido** (rama `actualizacion/financiamiento-preguntas-examen`): **lista.** 13 notas al pie
+  (Goldenberg 1; Gaspar 9, 18, 19, 33, 35, 39, 40, 43, 44, 49, 50 y 51) → 14 preguntas marcadas:
+  u1-q28 y u1-q48 (tasas y su cálculo), u9-q37 (art. 54), las orales de 9 casos y 2 orales nuevas al
+  final de U6 (lugar de pago «se indica, no se estipula» y vale vista). Para buscar notas en otra materia:
+  `pdftotext -layout` + `grep -i -n "examen"`, tabla nota ↔ pregunta y mostrarla antes de editar.
 
 ### D. Otras mejoras recomendadas (motor, una por PR)
 1. **Seguir donde quedé** (`motor/seguir-donde-quede`): guardar en el progreso del perfil (`almacen.js`,
