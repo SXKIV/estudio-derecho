@@ -548,7 +548,7 @@
     E.alSalir(function () { document.removeEventListener('keydown', alTeclado); });
     var x0 = null, y0 = null;
     diapo.addEventListener('touchstart', function (e) {
-      if (e.target.closest('.tabla, .comprueba, .interactivo, .int-cuerpo, input, select, textarea, figure')) { x0 = null; return; }
+      if (e.target.closest('.tabla, .subindice, .comprueba, .interactivo, .int-cuerpo, input, select, textarea, figure')) { x0 = null; return; }
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
     }, { passive: true });
     diapo.addEventListener('touchend', function (e) {
