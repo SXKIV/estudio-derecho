@@ -21,14 +21,14 @@
     var res = SRS.resumen(preguntas, registros());
     var cuenta = function (t) { return preguntas.filter(function (q) { return q.tipo === t; }).length; };
     var modos = [
-      ['srs', '🔁', 'Repaso inteligente', res.vencidas + ' pendientes · ' + res.nueva + ' nuevas. Mezcla tipos y prioriza lo que fallas.'],
-      ['alternativas', '🅰️', 'Alternativas', cuenta('alternativas') + ' preguntas de selección múltiple.'],
-      ['vf', '✔️', 'Verdadero o falso', cuenta('vf') + ' afirmaciones para justificar.'],
-      ['relacionar', '🔗', 'Relacionar', cuenta('relacionar') + ' ejercicios de unir conceptos.'],
-      ['definicion', '📘', 'Definiciones', cuenta('definicion') + ' conceptos del glosario para definir de memoria.']
+      ['srs', 'repaso', 'Repaso inteligente', res.vencidas + ' pendientes · ' + res.nueva + ' nuevas. Mezcla tipos y prioriza lo que fallas.'],
+      ['alternativas', 'alternativas', 'Alternativas', cuenta('alternativas') + ' preguntas de selección múltiple.'],
+      ['vf', 'vf', 'Verdadero o falso', cuenta('vf') + ' afirmaciones para justificar.'],
+      ['relacionar', 'enlace', 'Relacionar', cuenta('relacionar') + ' ejercicios de unir conceptos.'],
+      ['definicion', 'libro', 'Definiciones', cuenta('definicion') + ' conceptos del glosario para definir de memoria.']
     ];
     c.innerHTML = '<div class="modos">' + modos.map(function (m) {
-      return '<button class="modo" data-modo="' + m[0] + '"><span class="ico">' + m[1] + '</span><b>' + m[2] + '</b><span>' + m[3] + '</span></button>';
+      return '<button class="modo" data-modo="' + m[0] + '"><span class="ico">' + Icono(m[1]) + '</span><b>' + m[2] + '</b><span>' + m[3] + '</span></button>';
     }).join('') + '</div><div class="fila" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><label class="small" for="cant">Preguntas por sesión</label><select id="cant" style="border:1px solid var(--line);border-radius:8px;padding:6px"><option>10</option><option selected>15</option><option>25</option><option value="999">Todas</option></select></div><div id="zona-sesion"></div>';
     $$('.modo', c).forEach(function (b) {
       b.onclick = function () {
@@ -210,7 +210,7 @@
       var q = lista[i], opciones, correcta;
       if (q.tipo === 'vf') { opciones = [{ t: 'Verdadero', k: 1 }, { t: 'Falso', k: 0 }]; correcta = q.respuesta ? 1 : 0; }
       else { opciones = SRS.mezclar(q.opciones.map(function (t, k) { return { t: t, k: k }; })); correcta = q.correcta; }
-      c.innerHTML = '<div class="kahoot"><div class="k-top"><span>' + (i + 1) + ' / ' + lista.length + '</span><span>' + (racha >= 2 ? '<span class="racha">🔥 Racha ' + racha + '</span> ' : '') + puntos + ' pts</span></div>' +
+      c.innerHTML = '<div class="kahoot"><div class="k-top"><span>' + (i + 1) + ' / ' + lista.length + '</span><span>' + (racha >= 2 ? '<span class="racha">' + Icono('fuego') + ' Racha ' + racha + '</span> ' : '') + puntos + ' pts</span></div>' +
         '<div class="k-tiempo"><i id="kt" style="width:100%"></i></div><div class="k-preg">' + esc(q.enunciado) + '</div><div class="k-grid">' +
         opciones.map(function (o, n) { return '<button class="k-alt k' + (q.tipo === 'vf' ? (o.k ? 1 : 0) : n) + '" data-k="' + o.k + '"><span class="k-forma">' + formas[q.tipo === 'vf' ? (o.k ? 1 : 0) : n] + '</span>' + esc(o.t) + '</button>'; }).join('') +
         '</div><div id="kfb"></div></div>';
@@ -229,7 +229,7 @@
         else racha = 0;
         E.registrarRespuesta(q.id, ok ? 'bien' : 'mal');
         $$('.k-alt', c).forEach(function (b) { b.disabled = true; if (+b.dataset.k !== correcta) b.classList.add('apagada'); });
-        $('#kfb', c).innerHTML = '<div class="k-fb ' + (ok ? 'ok' : 'mal') + '">' + (ok ? '✓ ¡Correcto! +' + gan + ' pts' : k === null ? '⏱ Se acabó el tiempo' : '✗ Incorrecto') +
+        $('#kfb', c).innerHTML = '<div class="k-fb ' + (ok ? 'ok' : 'mal') + '">' + (ok ? '✓ ¡Correcto! +' + gan + ' pts' : k === null ? Icono('reloj') + ' Se acabó el tiempo' : '✗ Incorrecto') +
           '<div style="font-weight:600;margin-top:6px;font-size:14.5px">' + esc(q.explicacion || '') + '</div></div><div style="margin-top:12px;text-align:right"><button class="btn" style="background:#fff;color:#2b1260" id="ksig">Siguiente →</button></div>';
         $('#ksig', c).onclick = function () { i++; pregunta(); };
       }
@@ -237,7 +237,7 @@
     function fin() {
       var record = E.guardarRecord('kahoot', puntos);
       c.innerHTML = '<div class="kahoot" style="text-align:center"><div class="k-top" style="justify-content:center">Resultado final</div><div style="font-size:64px;font-weight:900;margin:10px 0">' + puntos + '</div>' +
-        '<p style="font-size:18px">' + aciertos + ' de ' + lista.length + ' correctas · mejor racha ' + mejorRacha + '</p>' + (record ? '<p class="racha" style="display:inline-block;font-weight:900">🏆 ¡Nuevo récord!</p>' : '') +
+        '<p style="font-size:18px">' + aciertos + ' de ' + lista.length + ' correctas · mejor racha ' + mejorRacha + '</p>' + (record ? '<p class="racha" style="display:inline-block;font-weight:900">' + Icono('trofeo') + ' ¡Nuevo récord!</p>' : '') +
         '<div style="margin-top:16px"><button class="btn" style="background:var(--yellow);color:#2b1260" id="kotra">Jugar otra vez</button></div></div>';
       $('#kotra', c).onclick = function () { Quiz.kahoot(c, SRS.mezclar(lista.slice()), opts); };
     }

@@ -148,14 +148,14 @@
       E = estudio; sinonimos = (E.materia.sinonimos || {});
       construir();
       var esc = E.util.esc;
-      var burbuja = E.util.el('<button class="chat-burbuja" title="Pregúntale a la materia" aria-label="Abrir asistente">💬</button>');
+      var burbuja = E.util.el('<button class="chat-burbuja" title="Pregúntale a la materia" aria-label="Abrir asistente">' + Icono('chat') + '</button>');
       var panel = E.util.el('<div class="chat-panel oculto"><div class="chat-cab"><div><b>Asistente de ' + esc(E.materia.nombreCorto || E.materia.nombre) + '</b><small>Responde solo con el contenido de esta página · sin IA</small></div><button class="iconbtn" id="chat-x">✕</button></div>' +
         '<div class="chat-msgs" id="chat-msgs"></div><form class="chat-form" id="chat-f"><input id="chat-in" placeholder="Ej: ¿qué es el anatocismo?" autocomplete="off"><button class="btn">Enviar</button></form></div>');
       document.body.appendChild(burbuja); document.body.appendChild(panel);
       var msgs = panel.querySelector('#chat-msgs');
       function agregar(html, quien) { var m = E.util.el('<div class="msg ' + quien + '">' + html + '</div>'); msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m; }
       var sugeridas = E.materia.preguntasChat || [];
-      agregar('Hola 👋 Busco en el contenido de esta página y te muestro lo que dice, con el enlace a su sección. No invento respuestas: si algo no está en la página, te lo digo.' +
+      agregar('Hola. Busco en el contenido de esta página y te muestro lo que dice, con el enlace a su sección. No invento respuestas: si algo no está en la página, te lo digo.' +
         (sugeridas.length ? '<div class="sugerencias" style="margin-top:8px">' + sugeridas.map(function (s) { return '<button type="button">' + esc(s) + '</button>'; }).join('') + '</div>' : ''), 'bot');
       msgs.addEventListener('click', function (e) {
         if (e.target.matches('.sugerencias button')) { preguntar(e.target.textContent); }

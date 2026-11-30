@@ -42,6 +42,10 @@ p,li{font-size:16.5px;line-height:1.55}
 p{margin:8px 0}
 .kicker{font-size:11px;letter-spacing:.13em;font-weight:900;color:var(--acento);text-transform:uppercase;margin-bottom:6px}
 .lead{font-size:19px;line-height:1.5;color:var(--muted);max-width:860px}
+/* Íconos SVG (iconos.js): del tamaño y color del texto que los rodea. */
+.icono{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.chat-burbuja .icono{width:26px;height:26px;vertical-align:middle}
+.lat-link > .icono{margin-right:3px;opacity:.85}
 .muted{color:var(--muted)} .small{font-size:13px;color:var(--muted)}
 .oculto{display:none!important}
 
@@ -237,11 +241,12 @@ figure.diagrama figcaption{font-size:13px;color:var(--muted);margin-top:8px;text
 
 /* ---------- Práctica ---------- */
 .modos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:8px 0 20px}
-.modo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;box-shadow:var(--soft)}
+.modo{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;box-shadow:var(--soft)}
 .modo:hover{border-color:var(--borde-hover);background:var(--hover)}
 .modo b{display:block;font-size:16px;margin-bottom:4px}
 .modo span{font-size:13px;color:var(--muted);line-height:1.4;display:block}
-.modo .ico{font-size:22px;margin-bottom:6px;display:block}
+.modo .ico{margin-bottom:6px;display:block;color:var(--acento)}
+.modo .ico .icono{width:26px;height:26px}
 .pregunta{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);max-width:860px}
 .pregunta .enunciado{font-size:20px;font-weight:800;line-height:1.35;margin:6px 0 16px}
 .alternativas{display:grid;gap:10px}
@@ -332,6 +337,7 @@ footer.pie{border-top:1px solid var(--line);padding:16px 22px;font-size:12.5px;c
 }
 @media(max-width:600px){
   .chat-burbuja{width:48px;height:48px;right:14px;bottom:14px;font-size:21px}
+  .chat-burbuja .icono{width:22px;height:22px}
   .chat-burbuja.escondida{transform:translateY(80px);opacity:0;pointer-events:none}
   .chat-panel{right:12px;bottom:72px;width:calc(100vw - 24px);height:min(600px,calc(100vh - 150px))}
   footer.pie{padding-bottom:72px}
