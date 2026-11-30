@@ -53,7 +53,8 @@ materias/
   financiamiento/
     materia.js                nombre, color, unidades, sinónimos del chat
     u1-dinero-ley18010.js     una unidad por archivo
-    u2-contratos.js
+    u2-contratos.js           (al final de interactivos, el ejercicio de clases ccm-transportes-pacifico:
+                              Transportes Pacífico con Comercial Andes; solución propia, la hoja no la trae)
     u3-operaciones-bancarias.js
     u4-garantias.js
     u5-titulos-credito.js     (puntos 1-9 del apunte de Gaspar; al final, Profundización (Sandoval))
@@ -150,24 +151,8 @@ materias/
 
 ## Próximas tareas (cada una en una conversación nueva)
 Cada tarea es un pull request propio. Al empezar: `git checkout main && git pull`, leer este archivo y
-la sección de la tarea, y crear la rama indicada. Las tareas B y C-contenido son de contenido; C-motor
+la sección de la tarea, y crear la rama indicada. La tarea C-contenido es de contenido; C-motor
 y D son de `motor/` (PR separados, como pide «Fuentes y colaboración»).
-
-### B. Ejercicio de cuenta corriente mercantil (Transportes Pacífico SpA con Comercial Andes Ltda.)
-- Rama `actualizacion/financiamiento-u2-ejercicio-ccm`. Ejercicio entregado en papel por Goldenberg.
-- Material: el usuario tiene un PDF transcrito con Gemini y fotos de las hojas. Pedirle que los copie a
-  `apuntes/financiamiento/ejercicio-ccm/` (no se suben). **La transcripción de Gemini no es fuente:**
-  cotejar cada nombre, fecha y cifra con las fotos; si difieren, manda la foto; si la foto no se lee,
-  preguntar. Revisar además qué dice el apunte de Goldenberg del ejercicio (punto 4.4 de la U2).
-- Ya existe el interactivo `liquidacion` (simulador genérico de cuenta corriente mercantil): no tocarlo.
-  El nuevo va **al final** de `interactivos` en `u2-contratos.js`, con `seccion: 'ccm'` e
-  `id: 'ccm-transportes-pacifico'`. El motor lo muestra solo dentro de la sección y en la pestaña de ejemplos.
-- Diseño: enunciado como síntesis de los hechos; tabla de remesas para rellenar (fecha, quién remite,
-  monto, debe/haber); campos para el saldo, quién queda como acreedor y lo que pida el ejercicio
-  (intereses, cierre). Botón «Revisar» que marca cada celda bien o mal, y botón «Ver solución» con el
-  desarrollo y las normas que cita el apunte. Si el papel no trae la solución, calcularla con las reglas
-  del apunte y avisar en un callout amarillo que es una solución propia. `montar` busca sus elementos con
-  `el.querySelector` y usa solo clases de `estilos.css`.
 
 ### C. «Preguntas de examen» en la barra lateral
 Objetivo: una vista con los temas que los profesores dijeron que preguntarían (notas al pie

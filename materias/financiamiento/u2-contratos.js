@@ -329,6 +329,104 @@
           }
           el.querySelectorAll('input').forEach(function (i) { i.oninput = calc; }); calc();
         }
+      },
+      {
+        id: 'ccm-transportes-pacifico', titulo: 'Ejercicio: Transportes Pacífico SpA con Comercial Andes Ltda.', seccion: 'ccm',
+        descripcion: 'Ejercicio entregado en clases por el Prof. Goldenberg. Anota los seis movimientos en las planillas de ambas partes, totaliza y determina el saldo al cierre del 30 de junio.',
+        montar: function (el) {
+          var A = 'Comercial Andes', P = 'Transportes Pacífico';
+          // [fecha, operación, monto, quién remite ('A' o 'P'), concepto corto]
+          var movs = [
+            ['5 de abril', 'Transportes Pacífico presta servicios de transporte a Comercial Andes.', 4000000, 'P', 'Transporte'],
+            ['12 de abril', 'Comercial Andes vende combustible a Transportes Pacífico.', 1500000, 'A', 'Combustible'],
+            ['25 de abril', 'Transportes Pacífico presta servicios de transporte a Comercial Andes.', 2200000, 'P', 'Transporte'],
+            ['10 de mayo', 'Comercial Andes vende repuestos a Transportes Pacífico.', 3000000, 'A', 'Repuestos'],
+            ['2 de junio', 'Transportes Pacífico presta servicios de transporte a Comercial Andes.', 3500000, 'P', 'Transporte'],
+            ['15 de junio', 'Comercial Andes vende neumáticos a Transportes Pacífico.', 2400000, 'A', 'Neumáticos']
+          ];
+          // En la planilla de cada parte: Debe = lo que recibe de la otra; Haber = lo que entrega (como en el ejemplo resuelto).
+          function lado(parte, m) { return m[3] === parte ? 'haber' : 'debe'; }
+          function totales(parte) {
+            var t = { debe: 0, haber: 0 };
+            movs.forEach(function (m) { t[lado(parte, m)] += m[2]; });
+            return t;
+          }
+          var tA = totales('A'), tP = totales('P'), saldo = Math.abs(tA.debe - tA.haber);
+          var acreedor = tA.haber > tA.debe ? 'A' : 'P';
+          function num(v) { v = String(v || '').replace(/[^0-9]/g, ''); return v ? +v : 0; }
+          function inp(id) { return '<div class="campo" style="min-width:0"><input type="text" inputmode="numeric" id="' + id + '" placeholder="$" style="width:120px"><span data-m="' + id + '" style="align-self:flex-start"></span></div>'; }
+          function sel(id, ops) { return '<div class="campo" style="min-width:0"><select id="' + id + '"><option value="">—</option>' + ops.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select><span data-m="' + id + '" style="align-self:flex-start"></span></div>'; }
+          function planilla(parte, nombre) {
+            var p = parte.toLowerCase();
+            return '<h4>Planilla ' + (parte === 'A' ? '1' : '2') + ': ' + nombre + (parte === 'A' ? ' Ltda.' : ' SpA') + '</h4><p class="small">Registra los seis movimientos desde la perspectiva de esta parte.</p>' +
+              '<table class="tabla"><tr><th>N°</th><th>Fecha</th><th>Concepto</th><th>Debe</th><th>Haber</th></tr>' +
+              movs.map(function (m, k) { return '<tr><td>' + (k + 1) + '</td><td>' + m[0] + '</td><td>' + m[4] + '</td><td>' + inp(p + '-d' + k) + '</td><td>' + inp(p + '-h' + k) + '</td></tr>'; }).join('') +
+              '<tr><td colspan="3"><b>Totales</b></td><td>' + inp(p + '-td') + '</td><td>' + inp(p + '-th') + '</td></tr>' +
+              '<tr><td colspan="3"><b>Saldo al 30 de junio</b></td><td colspan="2">' + inp(p + '-s') + sel(p + '-ss', [['favor', 'a favor de esta parte'], ['contra', 'en contra de esta parte']]) + '</td></tr></table>';
+          }
+          el.innerHTML =
+            '<p><b>Antecedentes.</b> ' + A + ' Ltda. vende insumos y repuestos a ' + P + ' SpA, y Pacífico le presta servicios de transporte. Pactaron incorporar estas operaciones a una cuenta corriente mercantil que se cierra el <b>30 de junio</b>. Para simplificar, no se consideran intereses, comisiones ni otros cargos.</p>' +
+            '<p class="small">Cada movimiento se refleja de manera especular en las dos planillas. No se compensa operación por operación: el saldo se determina al cierre.</p>' +
+            '<table class="tabla"><tr><th>N°</th><th>Fecha</th><th>Operación</th><th>Monto</th><th>¿Quién remite?</th></tr>' +
+            movs.map(function (m, k) { return '<tr><td>' + (k + 1) + '</td><td>' + m[0] + '</td><td>' + m[1] + '</td><td>$' + fmt(m[2]) + '</td><td>' + sel('r' + k, [['A', 'Andes'], ['P', 'Pacífico']]) + '</td></tr>'; }).join('') + '</table>' +
+            planilla('A', A) + planilla('P', P) +
+            '<h4>Pregunta final</h4><p>Una vez efectuado el cierre, ¿a favor de cuál de las partes queda el saldo?</p>' +
+            '<div class="fila"><div class="campo"><label>Parte acreedora</label>' + sel('acr', [['A', A], ['P', P]]) + '</div><div class="campo"><label>Parte deudora</label>' + sel('deu', [['A', A], ['P', P]]) + '</div></div>' +
+            '<p class="small">Escribe los montos sin puntos o con puntos (4000000 o 4.000.000). Deja en blanco la columna que no corresponde.</p>' +
+            '<div class="fila"><button class="btn" id="rev">Revisar</button><button class="btn sec" id="sol">Ver solución</button><button class="btn ghost" id="lim">Borrar</button></div><div id="out"></div>';
+          function marcar(id, bien) {
+            var s = el.querySelector('[data-m="' + id + '"]');
+            s.className = 'etiqueta ' + (bien ? 'verde' : 'roja'); s.textContent = bien ? '✓' : '✗';
+          }
+          function val(id) { return el.querySelector('#' + id).value; }
+          el.querySelector('#rev').onclick = function () {
+            var ok = 0, n = 0;
+            function ver(id, bien) { marcar(id, bien); n++; if (bien) ok++; }
+            movs.forEach(function (m, k) { ver('r' + k, val('r' + k) === m[3]); });
+            [['A', tA], ['P', tP]].forEach(function (x) {
+              var p = x[0].toLowerCase(), t = x[1];
+              movs.forEach(function (m, k) {
+                var l = lado(x[0], m);
+                ver(p + '-d' + k, num(val(p + '-d' + k)) === (l === 'debe' ? m[2] : 0));
+                ver(p + '-h' + k, num(val(p + '-h' + k)) === (l === 'haber' ? m[2] : 0));
+              });
+              ver(p + '-td', num(val(p + '-td')) === t.debe);
+              ver(p + '-th', num(val(p + '-th')) === t.haber);
+              ver(p + '-s', num(val(p + '-s')) === saldo);
+              ver(p + '-ss', val(p + '-ss') === (x[0] === acreedor ? 'favor' : 'contra'));
+            });
+            ver('acr', val('acr') === acreedor);
+            ver('deu', val('deu') === (acreedor === 'A' ? 'P' : 'A'));
+            el.querySelector('#out').innerHTML = '<div class="resultado ' + (ok === n ? 'ok' : 'mal') + '"><b>' + ok + ' de ' + n + ' casillas bien.</b> ' +
+              (ok === n ? 'La cuenta está bien liquidada.' : 'Las casillas en blanco del Debe o del Haber cuentan como $0. Pista: en la planilla de cada parte, el Debe recoge lo que esa parte recibe de la otra y el Haber, lo que entrega.') + '</div>';
+          };
+          el.querySelector('#lim').onclick = function () {
+            el.querySelectorAll('input, select').forEach(function (i) { i.value = ''; });
+            el.querySelectorAll('[data-m]').forEach(function (s) { s.className = ''; s.textContent = ''; });
+            el.querySelector('#out').innerHTML = '';
+          };
+          el.querySelector('#sol').onclick = function () {
+            function tabla(parte, t, nombre) {
+              return '<p><b>' + nombre + '</b></p><table class="tabla"><tr><th>N°</th><th>Concepto</th><th>Debe</th><th>Haber</th></tr>' +
+                movs.map(function (m, k) {
+                  var l = lado(parte, m), c = m[4] + (m[3] === parte ? ' entregado' : ' recibido');
+                  return '<tr><td>' + (k + 1) + '</td><td>' + c + '</td><td>' + (l === 'debe' ? '$' + fmt(m[2]) : '—') + '</td><td>' + (l === 'haber' ? '$' + fmt(m[2]) : '—') + '</td></tr>';
+                }).join('') +
+                '<tr><td colspan="2"><b>Totales</b></td><td><b>$' + fmt(t.debe) + '</b></td><td><b>$' + fmt(t.haber) + '</b></td></tr>' +
+                '<tr><td colspan="2"><b>Saldo al 30 de junio</b></td><td colspan="2"><b>$' + fmt(saldo) + '</b> ' + (parte === acreedor ? 'a favor' : 'en contra') + '</td></tr></table>';
+            }
+            el.querySelector('#out').innerHTML = '<div class="resultado">' +
+              '<div class="callout yellow"><p><b>Solución propia.</b> La hoja del ejercicio no trae la solución impresa. Esta se calculó con las reglas del apunte (4.4.3) y con el ejemplo resuelto en clases, que usa las mismas operaciones.</p></div>' +
+              '<p><b>1. Quién remite.</b> Pacífico remite los transportes (1, 3 y 5); Andes, el combustible, los repuestos y los neumáticos (2, 4 y 6). Son operaciones de distinto tipo (servicios y ventas), pero todas entran a la cuenta como remesas.</p>' +
+              '<p><b>2. Anotación especular.</b> En la planilla de cada parte, el <b>Debe</b> recoge lo que esa parte recibe de la otra y el <b>Haber</b>, lo que entrega. Lo que una anota en el Debe, la otra lo anota en el Haber.</p>' +
+              tabla('A', tA, A + ' Ltda.') + tabla('P', tP, P + ' SpA') +
+              '<p><b>3. Compensación al cierre.</b> Durante la cuenta, ninguna parte es acreedora ni deudora (<span class="norma">art. 605 CCom</span>): por eso Pacífico no podía cobrar el transporte de abril antes del 30 de junio. Al liquidar se compensan débito y crédito de una sola vez, hasta la concurrencia del menor (<span class="norma">arts. 602 y 613 CCom</span>): $' + fmt(tP.haber) + ' − $' + fmt(tP.debe) + ' = <b>$' + fmt(saldo) + '</b>.</p>' +
+              '<div class="big">$' + fmt(saldo) + '</div><p><b>' + P + ' SpA es acreedora y ' + A + ' Ltda. es deudora</b> del saldo.</p>' +
+              '<p><b>4. Efectos de la liquidación (art. 613).</b> Las partidas pierden su vínculo con los contratos de origen (transporte, compraventas) y nace un crédito nuevo por el saldo. Desde el cierre, el saldo produce intereses (<span class="norma">art. 614</span>); Pacífico puede pedir que se garantice con hipoteca o prenda (<span class="norma">art. 615</span>); y la acción para cobrarlo prescribe en 4 años desde la liquidación (<span class="norma">art. 619</span>).</p>' +
+              '<p class="small">Sin la simplificación del ejercicio, cada remesa devengaría interés corriente desde su envío hasta la liquidación (art. 606), y se compensarían también esos intereses. En el ejemplo resuelto en clases se suman dos remesas en dinero (Andes entrega $1.000.000 el 22 de mayo y Pacífico entrega $800.000 el 25 de junio): Andes totaliza un Debe de $10.500.000 y un Haber de $7.900.000, y el saldo es de $2.600.000 a favor de Pacífico, la cifra que usa el apunte. En el apunte aparece como «Transporte Pacífico SpA»; en la hoja del ejercicio, «Transportes Pacífico SpA».</p>' +
+              '</div>';
+          };
+        }
       }
     ],
 
