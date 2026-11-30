@@ -380,3 +380,8 @@ en el apunte, sin página propia (son ejemplos breves): Real Fondo Capital (7.3)
 ## Verificar antes de subir
 - Abrir `materia.html?m=<id>` y revisar que no haya errores en la consola.
 - Revisar en celular (ancho 390 px).
+- Con el navegador automático (skill `browser-automation`), la página parte sin perfil: primero llenar
+  «Apodo para un perfil nuevo» y pulsar «Crear»; si no, queda en «Cargando…». La URL puede ser
+  `file:///…/materia.html?m=<id>#/u/<unidad>/contenido/<sección>`.
+- El usuario revisa cada PR en su computador con Live Server (VS Code), en la rama del PR, antes del merge.
+  Al entregar, recordarle en qué rama quedó el repo local.
