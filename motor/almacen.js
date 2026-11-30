@@ -61,14 +61,17 @@
       if (leer(CLAVE_ACTIVO, null) === id) borrar(CLAVE_ACTIVO);
     },
 
-    /* Datos de estudio del perfil activo, por materia */
+    /* Datos de estudio del perfil activo, por materia.
+       ultima: última diapositiva vista por unidad, { <unidad>: { s: <id sección>, t: <fecha> } }
+       (para «Seguir donde quedé»). */
     datos: function (materiaId) {
       var p = this.perfilActivo();
       if (!p) return null;
       var todo = leer('ed:datos:' + p.id, {});
-      if (!todo[materiaId]) todo[materiaId] = { preguntas: {}, leidas: {}, records: {}, actividad: {} };
+      if (!todo[materiaId]) todo[materiaId] = { preguntas: {}, leidas: {}, records: {}, actividad: {}, ultima: {} };
       var d = todo[materiaId];
       d.preguntas = d.preguntas || {}; d.leidas = d.leidas || {}; d.records = d.records || {}; d.actividad = d.actividad || {};
+      d.ultima = d.ultima || {};
       return d;
     },
     guardar: function (materiaId, datosMateria) {

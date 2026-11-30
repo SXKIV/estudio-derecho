@@ -43,7 +43,8 @@ motor/                      igual para todas las materias — no depende del con
   iconos.js                   íconos SVG propios de un color (Icono('libro')); la interfaz no usa emojis.
                               El campo icono de una unidad acepta un nombre de iconos.js o un emoji
                               conocido (p. ej. '⚖️'), que se dibuja como SVG
-  almacen.js                  perfiles, guardado local, exportar/importar progreso
+  almacen.js                  perfiles, guardado local, exportar/importar progreso; última sección
+                              vista por unidad (datos.ultima, para «Seguir donde quedé»)
   srs.js                      repetición espaciada (cajas de Leitner, estilo Anki)
   app.js                      carga la materia, navegación, vistas, progreso
   quiz.js                     alternativas, V/F, relacionar, modo Kahoot, modo oral
@@ -171,9 +172,10 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
   `pdftotext -layout` + `grep -i -n "examen"`, tabla nota ↔ pregunta y mostrarla antes de editar.
 
 ### D. Otras mejoras recomendadas (motor, una por PR)
-1. **Seguir donde quedé** (`motor/seguir-donde-quede`): guardar en el progreso del perfil (`almacen.js`,
-   no en localStorage suelto) la última diapositiva vista por unidad; botón «Seguir: 3.5. Tasas de interés»
-   en el inicio y al entrar a la unidad.
+1. **Seguir donde quedé** (`motor/seguir-donde-quede`): **lista.** La última sección abierta por su ruta se
+   guarda por unidad en `datos.ultima` del perfil (`almacen.js`; entra en exportar/importar y se borra al
+   reiniciar). Botón «Seguir: …» en el inicio (la más reciente de la materia) y al entrar a la unidad sin
+   elegir sección (si no es la primera). Funciona en diapositivas y en lista.
 2. **Índice fijo en la vista de lista** (`motor/indice-lista-fijo`): al bajar por «Ver todo como lista»
    se pierde el índice; dejar la barra compacta fija arriba, mostrando la sección visible.
 3. **Barra lateral más liviana** (`motor/lateral-compacta`): cada unidad muestra «% dominio · N preguntas»
