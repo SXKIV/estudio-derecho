@@ -2,7 +2,7 @@
    Unidad especial (tipo:'casos'): un caso por sección. La ficha de cada caso enlaza con las
    unidades donde se menciona; el motor agrega en esas secciones el aviso «Caso relacionado».
    Fuentes:
-   - «Lo que dice el apunte»: apunte completo de clases del Prof. Goldenberg (Cofisa, 3.3–3.4.2) y del
+   - «Lo que dice el apunte»: apunte completo de clases del Prof. Goldenberg (Cofisa, 3.3–3.4.2; Cencosud / tarjeta Jumbo Más, 3.14.2) y del
      Prof. Gaspar (Inverlink, Azul Azul, Cascadas y La Polar). El apunte de Gaspar marca con la nota
      «Pregunta de examen» los casos que pregunta en el oral (lo indica la ficha de cada caso).
    - «Contexto (fuente externa)»: solo datos confirmados en las páginas enlazadas al final del caso
@@ -86,7 +86,58 @@
 </ul>`
       },
       {
-        id: 'inverlink', grupo: 'Prof. Gaspar · títulos de crédito', titulo: 'Caso Inverlink (2003)',
+        id: 'cencosud-jumbo', grupo: 'Prof. Goldenberg', titulo: 'Caso Cencosud / tarjeta Jumbo Más',
+        ficha: {
+          datos: [['Tribunal', 'Corte Suprema'], ['Partes', 'Sernac con Cencosud'], ['Problema', '¿El silencio o el uso de la tarjeta es aceptación de un alza?'], ['Normas', 'Art. 12 LPDC (según el apunte); art. 3° inc. 2° h) LPDC'], ['Apunte', 'Goldenberg, 3.14.2']],
+          enLaMateria: [
+            { u: 'u1', seccion: 'credito-consumo', sub: 'cc-proconsumidor', nota: 'dualidad CMF–Sernac y Ley Pro Consumidor' }
+          ],
+          fuentes: [
+            { titulo: 'Sernac: gana la primera demanda colectiva en Chile, con cerca de 70 millones de dólares en compensaciones (25 de abril de 2013)', url: 'https://www.sernac.cl/portal/604/w3-article-5134.html' },
+            { titulo: 'Radio Universidad de Chile: la Corte Suprema condena a Cencosud a devolver cobros excesivos de comisiones (24 de abril de 2013)', url: 'https://radio.uchile.cl/2013/04/24/corte-suprema-condena-a-cencosud-a-devolver-cobros-excesivos-de-comisiones/' },
+            { titulo: 'Sernac: tras el fallo ganado a Cencosud, los consumidores con saldo a favor podrán retirarlo en efectivo (24 de octubre de 2013)', url: 'https://www.sernac.cl/portal/604/w3-article-3651.html' }
+          ]
+        },
+        html: `
+<div class="callout green"><p><b>En una frase:</b> el silencio del consumidor no acepta un alza de comisión. Las normas de protección al consumidor prevalecen sobre las circulares del regulador financiero.</p></div>
+<p class="small">No confundir con el caso Matías Videla / Cencosud (información privilegiada, apunte de Gaspar). El apunte no da el año de este caso.</p>
+<h3 data-sub="cencosud-jumbo-hechos">Hechos</h3>
+<ul>
+  <li>Cencosud subió <b>de forma unilateral</b> la comisión mensual por «gastos de administración» de su tarjeta Jumbo Más: de <b>$190 a $490</b>, según el apunte.</li>
+  <li>Avisó a los clientes que el <b>mero uso</b> de la tarjeta o su <b>silencio</b> serían aceptación de las nuevas condiciones.</li>
+</ul>
+<h3 data-sub="cencosud-jumbo-problema">Problema jurídico</h3>
+<p>Un mismo cobro, mirado por dos órganos con criterios distintos:</p>
+<div class="grid dos">
+  <div class="card"><p><span class="etiqueta azul">SBIF (hoy CMF)</span></p><p>Tenía circulares que <b>permitían</b> estas modificaciones si se informaban al cliente. Mira la estabilidad y solvencia del mercado.</p></div>
+  <div class="card"><p><span class="etiqueta roja">Sernac</span></p><p>Demandó <b>colectivamente</b>: según el apunte, el <span class="norma">art. 12 LPDC</span> prohíbe que el silencio del consumidor sea aceptación en un contrato de adhesión.</p></div>
+</div>
+<p>¿Basta cumplir la circular del regulador, o manda la ley de protección al consumidor?</p>
+<h3 data-sub="cencosud-jumbo-decision">Cómo se resolvió</h3>
+<ul>
+  <li>La <b>Corte Suprema</b> falló a favor del Sernac: las normas de protección al consumidor <b>prevalecen</b> sobre las circulares administrativas de la SBIF.</li>
+  <li>Cencosud fue condenada a <b>restituir lo cobrado en exceso</b> durante años. El apunte habla de más de dos millones de tarjetahabientes.</li>
+  <li>Según el apunte, la devolución fue tan grande que agotó la liquidez del grupo y obligó a paralizar temporalmente la construcción de la torre Costanera Center.</li>
+</ul>
+<div class="callout yellow"><p><b>Ojo con las cifras:</b> el apunte dice que la comisión subió de $190 a $490 y, a la vez, que se devolvieron «$400 pesos de exceso» (la diferencia entre esas cifras es $300). Según el Sernac, la comisión pasó de <b>$460 a $990</b> (un alza de $530) desde marzo de 2006, y los afectados fueron unos 608 mil (cifra de abril de 2013) o 700.486 (cifra de octubre de 2013), no más de dos millones. Las fuentes revisadas no mencionan el Costanera Center.</p></div>
+<h3 data-sub="cencosud-jumbo-importancia">Por qué importa en la materia</h3>
+<ul>
+  <li>Es el ejemplo de la <b>dualidad CMF–Sernac</b> (3.14.2): un cobro autorizado por el regulador financiero puede ser abusivo según la ley de consumo. Eso resta certeza jurídica.</li>
+  <li>Explica por qué la <b>Ley Pro Consumidor (21.398)</b> agregó la letra h) al <span class="norma">art. 3° inc. 2° LPDC</span>: los derechos de la Ley 18.010 pasan a ser derechos del consumidor financiero. Son <b>irrenunciables</b> y los fiscaliza el <b>Sernac</b>.</li>
+  <li>Se estudia junto al <b>caso Cofisa</b>: ambos son cobros de tarjetas de retail discutidos por el Sernac ante la Corte Suprema.</li>
+</ul>
+<h3 data-sub="cencosud-jumbo-contexto">Contexto (fuente externa)</h3>
+<p class="small">Fuera del apunte. Datos de los comunicados del Sernac y de la nota de Radio Universidad de Chile enlazados al final del caso.</p>
+<ul>
+  <li>En febrero de 2006, Cencosud avisó en los estados de cuenta que entendería aceptados los nuevos cargos por la sola mantención o uso de la tarjeta. El alza rigió desde marzo de 2006.</li>
+  <li>El tribunal de primera instancia acogió la demanda (30 de diciembre de 2010). La Corte de Apelaciones de Santiago la revocó por estimar prescrita la acción (3 de octubre de 2011).</li>
+  <li>La Primera Sala de la Corte Suprema falló el <b>24 de abril de 2013</b>, por unanimidad. Según Radio Universidad de Chile, la Corte estimó vulnerados los <span class="norma">arts. 3° letra a) y 12 de la Ley 19.496</span>.</li>
+  <li>Según el Sernac, la Corte exigió acreditar que el consumidor <b>aceptó expresamente</b> la propuesta. Declaró nulas, por abusivas, la cláusula usada para el alza y una de mandato irrevocable, amplio y sin obligación de rendir cuenta.</li>
+  <li>El Sernac la presentó como su primera demanda colectiva ganada, tras 7 años de juicio. Estimó las compensaciones en unos 70 millones de dólares, con reajustes e intereses.</li>
+</ul>`
+      },
+      {
+        id: 'inverlink',grupo: 'Prof. Gaspar · títulos de crédito', titulo: 'Caso Inverlink (2003)',
         ficha: {
           datos: [['Año', '2003'], ['Afectado', 'Corfo'], ['Normas', 'Art. 28 Ley 18.092 (inoponibilidad de excepciones)'], ['Apunte', 'Gaspar, 5, 7–8, 10.5.2.6 y 7.6.3.2 · «Pregunta de examen»']],
           enLaMateria: [
@@ -1034,7 +1085,12 @@
       /* ---- Preguntas de razonamiento (borrador de NotebookLM, revisadas contra el apunte de Gaspar), segunda tanda ---- */
       { tipo: 'alternativas', seccion: 'howey', sub: 'howey-importancia', enunciado: 'Una empresa emergente vende tokens digitales. No dan derecho a cobrar una deuda ni son acciones, pero lo recaudado se usa para desarrollar una plataforma cuyas utilidades se reparten entre los tenedores. ¿Cómo se calificaría el token en EE. UU. y en Chile, según el apunte?', opciones: ['En EE. UU. sería un valor (contrato de inversión bajo Howey); en Chile no, porque no es formalmente un título de crédito de inversión', 'En ambos países sería un valor, porque hay expectativa de ganancia por el trabajo de un tercero', 'En EE. UU. no sería valor por ser un activo digital; en Chile sí, por el art. 3° LMV', 'En ninguno sería valor, porque falta la entrega de dinero'], correcta: 0, explicacion: 'Apunte de Gaspar, punto 3: Howey mira la sustancia (dinero, expectativa de ganancia, esfuerzo de un tercero). La LMV chilena exige un título de crédito de inversión con abstracción, autonomía y transferibilidad; por eso los criptoactivos quedaron fuera y se dictó la Ley Fintech.' },
       { tipo: 'alternativas', seccion: 'chang', sub: 'chang-problema', enunciado: 'Un emisor coloca, sin inscribirlos, bonos de 3.500 UF cada uno. Alberto Chang ofrecía, sin inscribirlos, pagarés de bajo valor a cualquier interesado. ¿Cuál de las dos operaciones requería inscripción previa en el Registro de Valores?', opciones: ['Solo la de Chang: los bonos de 3.500 UF caben en la hipótesis de instrumentos de valor unitario igual o superior a 3.000 UF', 'Ambas, porque toda emisión de deuda debe inscribirse', 'Solo la de los bonos, porque superan las 3.000 UF', 'Ninguna, porque los pagarés y bonos privados nunca se inscriben'], correcta: 0, explicacion: 'Apunte de Gaspar, 7.4.2: la NCG 336 (modificada por la NCG 452/2021) no reputa pública la oferta de instrumentos de 3.000 UF o más por unidad. Chang se dirigía al público en general sin calzar en ninguna hipótesis: oferta pública sin inscripción.' },
-      { tipo: 'alternativas', seccion: 'pinera-lan', sub: 'lan-privilegiada', enunciado: 'Videla (Cencosud) y Piñera (LAN) fueron sancionados por transar con información privilegiada. ¿Qué hacía privilegiada la información en cada caso, según el apunte?', opciones: ['Videla: un hecho reservado comunicado a la CMF, privilegiado per se (art. 164 LMV). LAN: estados financieros aprobados por el directorio y aún no entregados al mercado', 'En ambos, que el precio de la acción subiera después de la compra', 'Videla: estados financieros aprobados. LAN: un hecho reservado sobre una fusión', 'En ambos, que la información se publicara en la prensa antes de la compra'], correcta: 0, explicacion: 'Apunte de Gaspar, 9.2.1. En ninguno de los dos casos importa que el precio cambie después: la aptitud de la información se juzga ex ante.' }
+      { tipo: 'alternativas', seccion: 'pinera-lan', sub: 'lan-privilegiada', enunciado: 'Videla (Cencosud) y Piñera (LAN) fueron sancionados por transar con información privilegiada. ¿Qué hacía privilegiada la información en cada caso, según el apunte?', opciones: ['Videla: un hecho reservado comunicado a la CMF, privilegiado per se (art. 164 LMV). LAN: estados financieros aprobados por el directorio y aún no entregados al mercado', 'En ambos, que el precio de la acción subiera después de la compra', 'Videla: estados financieros aprobados. LAN: un hecho reservado sobre una fusión', 'En ambos, que la información se publicara en la prensa antes de la compra'], correcta: 0, explicacion: 'Apunte de Gaspar, 9.2.1. En ninguno de los dos casos importa que el precio cambie después: la aptitud de la información se juzga ex ante.' },
+      // Cencosud / tarjeta Jumbo Más (apunte de Goldenberg, 3.14.2)
+      { tipo: 'oral', seccion: 'cencosud-jumbo', enunciado: 'Explique el caso Cencosud (tarjeta Jumbo Más) y su importancia en la materia.', puntos: ['Hechos: Cencosud subió unilateralmente la comisión de administración de la tarjeta Jumbo Más y avisó que el uso de la tarjeta o el silencio serían aceptación.', 'Problema: la SBIF (hoy CMF) tenía circulares que permitían esos cambios informados; el Sernac demandó colectivamente porque el silencio del consumidor no es aceptación en un contrato de adhesión (art. 12 LPDC, según el apunte).', 'Decisión: la Corte Suprema falló a favor del Sernac; las normas de consumo prevalecen sobre las circulares de la SBIF. Cencosud debió restituir lo cobrado en exceso.', 'Importancia: muestra la dualidad CMF–Sernac (un mismo cobro, válido para uno y abusivo para el otro) y explica la letra h) del art. 3° inc. 2° LPDC (Ley 21.398): los derechos de la Ley 18.010 son derechos irrenunciables del consumidor financiero y los fiscaliza el Sernac.'], norma: 'Arts. 3° inc. 2° h) y 12 LPDC; Ley 21.398' },
+      { tipo: 'alternativas', seccion: 'cencosud-jumbo', sub: 'cencosud-jumbo-problema', enunciado: 'En el caso Cencosud (tarjeta Jumbo Más), ¿qué problema de diseño regulatorio ilustra el choque entre la SBIF y el Sernac, según el apunte?', opciones: ['Que un mismo cobro puede estar permitido por el regulador financiero y ser abusivo según la ley de consumo', 'Que la SBIF no tenía facultades para fiscalizar tarjetas de casas comerciales', 'Que el Sernac solo puede actuar después de que la CMF sanciona', 'Que la Ley 18.010 prohíbe toda comisión en las tarjetas de crédito'], correcta: 0, explicacion: 'Apunte de Goldenberg, 3.14.2: la CMF vela por la estabilidad del mercado y el Sernac por los derechos del consumidor. Las circulares de la SBIF permitían el alza informada; el Sernac la impugnó y la Corte Suprema le dio la razón.' },
+      { tipo: 'alternativas', seccion: 'cencosud-jumbo', sub: 'cencosud-jumbo-decision', enunciado: 'Cencosud avisó que el mero uso de la tarjeta o el silencio del cliente serían aceptación del alza. ¿Por qué no bastó, según el apunte?', opciones: ['Porque en un contrato de adhesión el silencio del consumidor no constituye aceptación (art. 12 LPDC), y esa norma prevalece sobre las circulares de la SBIF', 'Porque la Ley 18.010 prohíbe cobrar comisiones de administración', 'Porque el alza superaba la tasa máxima convencional', 'Porque la SBIF no había dictado ninguna circular sobre modificaciones de contratos'], correcta: 0, explicacion: 'El Sernac alegó que el art. 12 LPDC impide que el silencio sea aceptación en un contrato de adhesión. La Corte Suprema falló a su favor: las normas de consumo prevalecen sobre las circulares administrativas de la SBIF.' },
+      { tipo: 'vf', seccion: 'cencosud-jumbo', sub: 'cencosud-jumbo-importancia', enunciado: 'Según el apunte, para resolver antinomias como la del caso Cencosud, la Ley Pro Consumidor (21.398) dio al Sernac facultades para fiscalizar el cumplimiento de la Ley 18.010.', respuesta: true, explicacion: 'Apunte de Goldenberg, 3.14.2: la Ley 21.398 incorporó la letra h) del art. 3° inc. 2° LPDC y el inc. 3°. Los derechos de la Ley 18.010 pasan a ser derechos irrenunciables del consumidor financiero, fiscalizados por el Sernac.' }
     ],
 
     glosario: []

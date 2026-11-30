@@ -35,6 +35,7 @@ Estudio.registrarMateria({
     'comision': 'comisiones 19 ter ncg 484 cofisa',
     'cofisa': 'comision administracion variable avm din',
     'cofiza': 'cofisa comision administracion variable',
+    'jumbo': 'cencosud tarjeta jumbo mas comision silencio aceptacion sernac sbif',
     'ncg 484': 'comisiones requisitos cmf',
     'reajuste': 'reajustabilidad uf nominalista',
     'reajustabilidad': 'reajuste uf nominalista',
