@@ -279,24 +279,26 @@
     conectarMapaAvance(v);
   }
 
-  /* Mapa de avance (inicio): una fila por unidad con un cuadrito por sección, coloreado según su
-     estado. Al abrir la fila se ve la lista de secciones. Los filtros muestran solo las unidades
-     por empezar, en proceso, con temas débiles o que ya se manejan. */
+  /* Mapa de avance (inicio). Arriba, un gráfico radial con el dominio y lo leído de cada unidad
+     numerada (anillos en 40 % = débil y 75 % = lo manejo) y lo que conviene reforzar. Abajo,
+     plegado, el detalle: una fila por unidad con un cuadrito por sección, coloreado según su estado;
+     al abrir la fila se ve la lista de secciones. Los filtros (se recuerdan en este navegador)
+     muestran solo las unidades por empezar, en proceso, con temas débiles o que ya se manejan. */
   var ESTADOS_SECCION = {
     sin: 'Sin empezar', leida: 'Leída, sin practicar', debil: 'Débil', proceso: 'En proceso', manejo: 'Lo manejo'
   };
   var CLASE_ETIQUETA = { sin: '', leida: 'azul', debil: 'roja', proceso: 'amarilla', manejo: 'verde' };
-  var filtroMapa = 'todas';
+  var CLAVE_FILTRO_MAPA = 'ed:filtro-mapa';
+  function filtroMapa() { try { return localStorage.getItem(CLAVE_FILTRO_MAPA) || 'todas'; } catch (e) { return 'todas'; } }
+  function guardarFiltroMapa(f) { try { localStorage.setItem(CLAVE_FILTRO_MAPA, f); } catch (e) { /* sin almacenamiento */ } }
   function estadoSeccion(rs, leida) {
     if (!rs.total) return leida ? 'leida' : 'sin';
     if (rs.porcentaje >= 75) return 'manejo';
     if (rs.nueva === rs.total) return leida ? 'leida' : 'sin';
     return rs.porcentaje < 40 ? 'debil' : 'proceso';
   }
-  function mapaAvance(d) {
-    var filas = [], cuenta = { todas: 0, sin: 0, proceso: 0, debil: 0, manejo: 0 };
-    E.materia.unidades.forEach(function (meta) {
-      var u = E.unidad(meta.id); if (!u) return;
+  function avanceUnidades(d) {
+    return E.materia.unidades.map(function (meta) { return E.unidad(meta.id); }).filter(Boolean).map(function (u) {
       var r = SRS.resumen(u.preguntas, d.preguntas);
       var secs = u.secciones.map(function (s) {
         var leida = !!d.leidas[u.id + ':' + s.id];
@@ -305,54 +307,132 @@
       });
       var leidas = secs.filter(function (x) { return x.leida; }).length;
       var debiles = secs.filter(function (x) { return x.e === 'debil'; }).length;
-      var estado = r.nueva === r.total && !leidas ? 'sin' : r.porcentaje >= 75 ? 'manejo' : 'proceso';
-      var etiquetas = ['todas', estado].concat(debiles ? ['debil'] : []);
+      return {
+        u: u, r: r, secs: secs, leidas: leidas, debiles: debiles,
+        pctLeido: secs.length ? Math.round(100 * leidas / secs.length) : 0,
+        estado: r.nueva === r.total && !leidas ? 'sin' : r.porcentaje >= 75 ? 'manejo' : 'proceso'
+      };
+    });
+  }
+  // Gráfico radial: un eje por unidad numerada (la de casos no lleva número y queda fuera).
+  function radialAvance(lista) {
+    var n = lista.length; if (n < 3) return '';
+    var cx = 160, cy = 150, R = 100;
+    function punto(i, pct, extra) {
+      var a = -Math.PI / 2 + 2 * Math.PI * i / n, r = R * pct / 100 + (extra || 0);
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    function f1(z) { return z.toFixed(1); }
+    function poligono(pcts) { return pcts.map(function (p, i) { return punto(i, p).map(f1).join(','); }).join(' '); }
+    function anillo(p) { return poligono(lista.map(function () { return p; })); }
+    var svg = '<svg viewBox="0 0 320 300" class="radial" role="img" aria-labelledby="radial-desc">' +
+      '<desc id="radial-desc">Dominio por unidad: ' + esc(lista.map(function (x) { return 'unidad ' + x.u.numero + ', ' + x.r.porcentaje + ' %'; }).join('; ')) + '.</desc>' +
+      [25, 50, 100].map(function (p) { return '<polygon class="rad-grilla" points="' + anillo(p) + '"/>'; }).join('') +
+      '<polygon class="rad-umbral debil" points="' + anillo(40) + '"/><polygon class="rad-umbral manejo" points="' + anillo(75) + '"/>' +
+      lista.map(function (x, i) { var p = punto(i, 100); return '<line class="rad-eje" x1="' + cx + '" y1="' + cy + '" x2="' + f1(p[0]) + '" y2="' + f1(p[1]) + '"/>'; }).join('') +
+      '<text class="rad-marca" x="' + (cx - 5) + '" y="' + f1(cy - R * 0.4 - 3) + '" text-anchor="end">40</text>' +
+      '<text class="rad-marca" x="' + (cx - 5) + '" y="' + f1(cy - R * 0.75 - 3) + '" text-anchor="end">75</text>' +
+      '<polygon class="rad-leido" points="' + poligono(lista.map(function (x) { return x.pctLeido; })) + '"/>' +
+      '<polygon class="rad-dominio" points="' + poligono(lista.map(function (x) { return x.r.porcentaje; })) + '"/>' +
+      lista.map(function (x, i) {
+        var p = punto(i, x.r.porcentaje), t = punto(i, 100, 16);
+        var ancla = Math.abs(t[0] - cx) < 8 ? 'middle' : t[0] > cx ? 'start' : 'end';
+        var etiqueta = nombreUnidad(x.u) + ': ' + x.r.porcentaje + ' % de dominio, ' + x.pctLeido + ' % leído';
+        return '<g class="rad-u" data-u="' + x.u.id + '" tabindex="0" role="button" aria-label="' + esc(etiqueta + '. Ver detalle') + '"><title>' + esc(etiqueta) + '</title>' +
+          '<line class="rad-hit" x1="' + cx + '" y1="' + cy + '" x2="' + f1(t[0]) + '" y2="' + f1(t[1]) + '"/>' +
+          '<circle class="rad-punto" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="4.5"/>' +
+          '<text class="rad-num" x="' + f1(t[0]) + '" y="' + f1(t[1] + 4) + '" text-anchor="' + ancla + '">' + esc(x.u.numero) + '</text></g>';
+      }).join('') + '</svg>';
+    // Qué reforzar: unidades ya empezadas bajo 40 %, de la más baja a la más alta.
+    var reforzar = lista.filter(function (x) { return x.estado !== 'sin' && x.r.porcentaje < 40; })
+      .sort(function (a, b) { return a.r.porcentaje - b.r.porcentaje; });
+    var sinEmpezar = lista.filter(function (x) { return x.estado === 'sin'; });
+    var fuertes = lista.filter(function (x) { return x.r.porcentaje >= 75; });
+    function enlaces(xs) {
+      return '<div class="rad-links">' + xs.map(function (x) {
+        return '<button type="button" class="rad-link" data-u="' + x.u.id + '">' + esc(nombreUnidad(x.u)) + ' <b>' + x.r.porcentaje + '%</b></button>';
+      }).join('') + '</div>';
+    }
+    var texto = '<div class="radial-texto">' +
+      (reforzar.length ? '<div class="kicker">Para reforzar (bajo 40 %)</div>' + enlaces(reforzar) : '') +
+      (fuertes.length ? '<div class="kicker">Lo manejas (75 % o más)</div>' + enlaces(fuertes) : '') +
+      (!reforzar.length && sinEmpezar.length < lista.length ? '<p class="small">Ninguna unidad empezada está bajo 40 %.</p>' : '') +
+      (sinEmpezar.length ? '<p class="small">' + (sinEmpezar.length === lista.length ? 'Todavía no empiezas ninguna unidad.' : 'Sin empezar: ' + (sinEmpezar.length === 1 ? 'unidad ' : 'unidades ') + sinEmpezar.map(function (x) { return x.u.numero; }).join(', ') + '.') + '</p>' : '') +
+      '<div class="leyenda rad-leyenda"><span class="ley-dominio">Dominio</span><span class="ley-leido">Leído</span><span class="ley-umbral">Anillos: 40 % débil · 75 % lo manejo</span></div>' +
+      '<p class="small muted">Cada eje es una unidad. Toca un número para ver su detalle.</p></div>';
+    return '<div class="radial-fila"><figure class="radial-fig">' + svg + '</figure>' + texto + '</div>';
+  }
+  function mapaAvance(d) {
+    var lista = avanceUnidades(d); if (!lista.length) return '';
+    var cuenta = { todas: 0, sin: 0, proceso: 0, debil: 0, manejo: 0 }, filtro = filtroMapa();
+    var filas = lista.map(function (x) {
+      var u = x.u, etiquetas = ['todas', x.estado].concat(x.debiles ? ['debil'] : []);
       etiquetas.forEach(function (k) { cuenta[k]++; });
       // Siguiente paso sugerido: la primera sección débil; si no hay, la primera sin leer o sin practicar.
-      var sig = secs.filter(function (x) { return x.e === 'debil'; })[0] ||
-        secs.filter(function (x) { return x.e === 'sin' || x.e === 'leida'; })[0];
-      filas.push('<details class="mapa-u" data-f="' + etiquetas.join(' ') + '"><summary>' +
+      var sig = x.secs.filter(function (y) { return y.e === 'debil'; })[0] ||
+        x.secs.filter(function (y) { return y.e === 'sin' || y.e === 'leida'; })[0];
+      return '<details class="mapa-u" data-u="' + u.id + '" data-f="' + etiquetas.join(' ') + '"><summary>' +
         '<span class="mapa-nombre">' + nombreUnidadHtml(u) + '</span>' +
-        '<span class="mapa-datos">' + leidas + '/' + secs.length + ' leídas · <b>' + r.porcentaje + '%</b>' +
-        (debiles ? ' · <span class="mapa-debil">' + debiles + (debiles === 1 ? ' débil' : ' débiles') + '</span>' : '') + '</span>' +
-        '<span class="mapa-celdas" aria-hidden="true">' + secs.map(function (x) {
-          return '<i class="c-' + x.e + '" title="' + esc(x.s.titulo + ' — ' + ESTADOS_SECCION[x.e] + (x.rs.total ? ' (' + x.rs.porcentaje + '%)' : '')) + '"></i>';
+        '<span class="mapa-datos">' + x.leidas + '/' + x.secs.length + ' leídas · <b>' + x.r.porcentaje + '%</b>' +
+        (x.debiles ? ' · <span class="mapa-debil">' + x.debiles + (x.debiles === 1 ? ' débil' : ' débiles') + '</span>' : '') + '</span>' +
+        '<span class="mapa-celdas" aria-hidden="true">' + x.secs.map(function (y) {
+          return '<i class="c-' + y.e + '" title="' + esc(y.s.titulo + ' — ' + ESTADOS_SECCION[y.e] + (y.rs.total ? ' (' + y.rs.porcentaje + '%)' : '')) + '"></i>';
         }).join('') + '</span></summary>' +
-        '<ul class="mapa-secs">' + secs.map(function (x) {
-          return '<li><i class="c-' + x.e + '" aria-hidden="true"></i><a href="' + rutaSec(u, x.s) + '">' + esc(x.s.titulo) + '</a>' +
-            '<span class="etiqueta ' + CLASE_ETIQUETA[x.e] + '">' + ESTADOS_SECCION[x.e] + (x.rs.total && x.e !== 'sin' && x.e !== 'leida' ? ' · ' + x.rs.porcentaje + '%' : '') + '</span></li>';
+        '<ul class="mapa-secs">' + x.secs.map(function (y) {
+          return '<li><i class="c-' + y.e + '" aria-hidden="true"></i><a href="' + rutaSec(u, y.s) + '">' + esc(y.s.titulo) + '</a>' +
+            '<span class="etiqueta ' + CLASE_ETIQUETA[y.e] + '">' + ESTADOS_SECCION[y.e] + (y.rs.total && y.e !== 'sin' && y.e !== 'leida' ? ' · ' + y.rs.porcentaje + '%' : '') + '</span></li>';
         }).join('') + '</ul>' +
         '<div class="mapa-acciones">' +
         (sig ? '<a class="btn" href="' + rutaSec(u, sig.s) + '">Siguiente: ' + esc(sig.s.titulo) + '</a>' : '') +
-        '<a class="btn sec" href="#/u/' + u.id + '/practicar">Practicar la unidad</a></div></details>');
+        '<a class="btn sec" href="#/u/' + u.id + '/practicar">Practicar la unidad</a></div></details>';
     });
-    if (!filas.length) return '';
     var filtros = [['todas', 'Todas'], ['sin', 'Por empezar'], ['proceso', 'En proceso'], ['debil', 'Con temas débiles'], ['manejo', 'Lo manejo']];
     return '<section class="mapa-avance panel" aria-labelledby="mapa-titulo">' +
-      '<div class="mapa-cab"><h2 id="mapa-titulo">Tu avance por unidad</h2>' +
+      '<h2 id="mapa-titulo">Tu avance por unidad</h2>' +
+      radialAvance(lista.filter(function (x) { return x.u.numero != null; })) +
+      // El detalle parte cerrado en cada visita; el filtro elegido sí se recuerda.
+      '<details class="mapa-detalle"><summary>Detalle por unidad <span class="small muted">· qué te falta en cada sección</span></summary>' +
       '<div class="mapa-filtros" role="group" aria-label="Filtrar unidades">' + filtros.map(function (f) {
-        return '<button type="button" data-filtro="' + f[0] + '" aria-pressed="' + (filtroMapa === f[0]) + '"' + (!cuenta[f[0]] && f[0] !== 'todas' ? ' disabled' : '') + '>' + f[1] + ' <span>' + cuenta[f[0]] + '</span></button>';
-      }).join('') + '</div></div>' +
+        return '<button type="button" data-filtro="' + f[0] + '" aria-pressed="' + (filtro === f[0]) + '"' + (!cuenta[f[0]] && f[0] !== 'todas' ? ' disabled' : '') + '>' + f[1] + ' <span>' + cuenta[f[0]] + '</span></button>';
+      }).join('') + '</div>' +
       '<div class="mapa-leyenda">' + Object.keys(ESTADOS_SECCION).map(function (k) { return '<span><i class="c-' + k + '"></i>' + ESTADOS_SECCION[k] + '</span>'; }).join('') + '</div>' +
       '<p class="small mapa-vacio" hidden>No hay unidades en este grupo.</p>' +
-      '<div class="mapa-filas">' + filas.join('') + '</div><p class="small mapa-ayuda">Cada cuadrito es una sección. Toca una unidad para ver qué te falta.</p></section>';
+      '<div class="mapa-filas">' + filas.join('') + '</div><p class="small mapa-ayuda">Cada cuadrito es una sección. Toca una unidad para ver qué te falta.</p></details></section>';
   }
   function conectarMapaAvance(v) {
     var mapa = $('.mapa-avance', v); if (!mapa) return;
+    var filtro = filtroMapa();
     function aplicar() {
       var vis = 0;
       $$('.mapa-u', mapa).forEach(function (f) {
-        var si = filtroMapa === 'todas' || f.dataset.f.split(' ').indexOf(filtroMapa) >= 0;
+        var si = filtro === 'todas' || f.dataset.f.split(' ').indexOf(filtro) >= 0;
         f.hidden = !si; if (si) vis++;
       });
-      $$('.mapa-filtros button', mapa).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filtro === filtroMapa)); });
+      $$('.mapa-filtros button', mapa).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filtro === filtro)); });
       $('.mapa-vacio', mapa).hidden = vis > 0;
     }
     $$('.mapa-filtros button', mapa).forEach(function (b) {
-      b.onclick = function () { filtroMapa = filtroMapa === b.dataset.filtro ? 'todas' : b.dataset.filtro; aplicar(); };
+      b.onclick = function () { filtro = filtro === b.dataset.filtro ? 'todas' : b.dataset.filtro; guardarFiltroMapa(filtro); aplicar(); };
     });
-    if ($('.mapa-filtros button[data-filtro="' + filtroMapa + '"]:disabled', mapa)) filtroMapa = 'todas';
+    // Un filtro guardado que hoy no tiene unidades se muestra como «Todas» (sin borrarlo).
+    var bf = $('.mapa-filtros button[data-filtro="' + filtro + '"]', mapa);
+    if (!bf || bf.disabled) filtro = 'todas';
     aplicar();
+    // Tocar una unidad en el gráfico abre el detalle en esa unidad (aunque el filtro la oculte).
+    function irAUnidad(uid) {
+      var fila = $('.mapa-u[data-u="' + uid + '"]', mapa); if (!fila) return;
+      $('.mapa-detalle', mapa).open = true;
+      if (fila.hidden) { filtro = 'todas'; aplicar(); }
+      fila.open = true;
+      fila.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('summary', fila).focus({ preventScroll: true });
+    }
+    $$('.rad-u, .rad-link', mapa).forEach(function (g) {
+      g.addEventListener('click', function () { irAUnidad(g.getAttribute('data-u')); });
+      if (g.tagName !== 'BUTTON') g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); irAUnidad(g.getAttribute('data-u')); }
+      });
+    });
   }
 
   function vistaUnidad(v, u, pestana, ancla, sub) {

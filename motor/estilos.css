@@ -110,9 +110,43 @@ main{padding:28px 36px 90px;max-width:1180px;width:100%}
 /* ---------- Progreso ---------- */
 /* Mapa de avance del inicio: una fila por unidad, un cuadrito por sección. */
 .mapa-avance{margin:0 0 20px;padding:18px 20px}
-.mapa-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.mapa-cab h2{margin:0;font-size:20px}
-.mapa-filtros{display:flex;flex-wrap:wrap;gap:6px}
+.mapa-avance h2{margin:0;font-size:20px}
+/* Gráfico radial: dominio (relleno azul) y leído (línea punteada), anillos en 40 % y 75 %. */
+.radial-fila{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:8px 24px;align-items:center;margin:4px 0 8px}
+.radial-fig{margin:0}
+.radial{display:block;width:100%;height:auto;max-width:360px;margin:0 auto;overflow:visible}
+.rad-grilla{fill:none;stroke:var(--line);stroke-width:1}
+.rad-eje{stroke:var(--line);stroke-width:1}
+.rad-umbral{fill:none;stroke-width:1.5;stroke-dasharray:4 3}
+.rad-umbral.debil{stroke:var(--red);opacity:.7}
+.rad-umbral.manejo{stroke:var(--green);opacity:.7}
+.rad-marca{font-size:10px;fill:var(--muted);font-weight:700}
+.rad-leido{fill:none;stroke:var(--apagado);stroke-width:1.5;stroke-dasharray:5 4;stroke-linejoin:round}
+.rad-dominio{fill:var(--uc);fill-opacity:.18;stroke:var(--uc);stroke-width:2;stroke-linejoin:round}
+.rad-punto{fill:var(--uc);stroke:var(--card);stroke-width:2}
+.rad-num{font-size:13px;font-weight:900;fill:var(--ink)}
+.rad-hit{stroke:transparent;stroke-width:22}
+.rad-u{cursor:pointer;outline:none}
+.rad-u:hover .rad-num,.rad-u:focus-visible .rad-num{fill:var(--acento)}
+.rad-u:hover .rad-punto,.rad-u:focus-visible .rad-punto{r:6.5}
+.rad-u:focus-visible .rad-hit{stroke:var(--azul-suave)}
+.radial-texto .kicker{margin-top:10px}
+.radial-texto .kicker:first-child{margin-top:0}
+.rad-links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.rad-link{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 10px;cursor:pointer;text-align:left}
+.rad-link:hover{border-color:var(--borde-hover);background:var(--hover)}
+.rad-leyenda .ley-dominio{--c:var(--uc)}
+.rad-leyenda .ley-leido::before{background:none;border:2px dashed var(--apagado);width:6px;height:6px}
+.rad-leyenda .ley-umbral::before{background:none;border:2px dashed var(--muted);border-radius:50%;width:6px;height:6px}
+.mapa-detalle{border-top:1px solid var(--line);margin-top:6px}
+.mapa-detalle>summary{cursor:pointer;font-weight:800;padding:12px 26px 10px 4px;list-style:none;position:relative;border-radius:8px}
+.mapa-detalle>summary::-webkit-details-marker{display:none}
+.mapa-detalle>summary::after{content:"";position:absolute;right:8px;top:17px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.mapa-detalle[open]>summary::after{transform:rotate(-135deg);top:20px}
+.mapa-detalle>summary:hover{background:var(--hover)}
+.mapa-detalle>summary .small{font-weight:400}
+.mapa-u{scroll-margin-top:80px}
+.mapa-filtros{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .mapa-filtros button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;cursor:pointer}
 .mapa-filtros button span{color:var(--muted);font-weight:900;margin-left:2px}
 .mapa-filtros button:hover:not(:disabled){border-color:var(--borde-hover)}
@@ -147,6 +181,7 @@ main{padding:28px 36px 90px;max-width:1180px;width:100%}
 .mapa-acciones .btn{text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mapa-ayuda{margin:8px 0 0;color:var(--muted)}
 @media(max-width:600px){
+  .radial-fila{grid-template-columns:minmax(0,1fr)}
   .mapa-u summary{grid-template-areas:"nombre" "datos" "celdas";grid-template-columns:minmax(0,1fr)}
   .mapa-nombre{white-space:normal}
   .mapa-secs li{flex-wrap:wrap}
