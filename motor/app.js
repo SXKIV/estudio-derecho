@@ -324,11 +324,17 @@
     }
     function f1(z) { return z.toFixed(1); }
     function poligono(pcts) { return pcts.map(function (p, i) { return punto(i, p).map(f1).join(','); }).join(' '); }
-    function anillo(p) { return poligono(lista.map(function () { return p; })); }
+    // La grilla y los anillos son circunferencias; la figura de datos sigue con lados rectos
+    // (el valor real está solo en los ejes: curvarla inventaría valores entre unidades).
+    function anillo(p, clase) { return '<circle class="' + clase + '" cx="' + cx + '" cy="' + cy + '" r="' + f1(R * p / 100) + '"/>'; }
+    // Zona como corona entre dos radios (fill-rule evenodd), para el fondo de débil y de lo manejo.
+    function circulo(r) { return 'M' + f1(cx - r) + ' ' + cy + 'a' + f1(r) + ' ' + f1(r) + ' 0 1 0 ' + f1(2 * r) + ' 0a' + f1(r) + ' ' + f1(r) + ' 0 1 0 ' + f1(-2 * r) + ' 0'; }
+    function zona(desde, hasta, clase) { return '<path class="rad-zona ' + clase + '" fill-rule="evenodd" d="' + circulo(R * hasta / 100) + (desde ? circulo(R * desde / 100) : '') + '"/>'; }
     var svg = '<svg viewBox="0 0 320 300" class="radial" role="img" aria-labelledby="radial-desc">' +
       '<desc id="radial-desc">Dominio por unidad: ' + esc(lista.map(function (x) { return 'unidad ' + x.u.numero + ', ' + x.r.porcentaje + ' %'; }).join('; ')) + '.</desc>' +
-      [25, 50, 100].map(function (p) { return '<polygon class="rad-grilla" points="' + anillo(p) + '"/>'; }).join('') +
-      '<polygon class="rad-umbral debil" points="' + anillo(40) + '"/><polygon class="rad-umbral manejo" points="' + anillo(75) + '"/>' +
+      zona(0, 40, 'debil') + zona(75, 100, 'manejo') +
+      [25, 50, 100].map(function (p) { return anillo(p, 'rad-grilla'); }).join('') +
+      anillo(40, 'rad-umbral debil') + anillo(75, 'rad-umbral manejo') +
       lista.map(function (x, i) { var p = punto(i, 100); return '<line class="rad-eje" x1="' + cx + '" y1="' + cy + '" x2="' + f1(p[0]) + '" y2="' + f1(p[1]) + '"/>'; }).join('') +
       '<text class="rad-marca" x="' + (cx - 5) + '" y="' + f1(cy - R * 0.4 - 3) + '" text-anchor="end">40</text>' +
       '<text class="rad-marca" x="' + (cx - 5) + '" y="' + f1(cy - R * 0.75 - 3) + '" text-anchor="end">75</text>' +

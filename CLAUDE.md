@@ -206,7 +206,8 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
 6. **Mapa de avance en el inicio** (`motor/mapa-avance`): **lista.** Entre «Dominio de la materia» y «Unidades»,
    «Tu avance por unidad» (`mapaAvance` y `radialAvance` en `app.js`, `.mapa-*` y `.rad-*` en `estilos.css`).
    Arriba, un gráfico radial con un eje por unidad numerada (la de casos queda fuera): dominio (relleno) y %
-   leído (punteado), anillos en 40 % y 75 %, y al lado «Para reforzar» / «Lo manejas» / «Sin empezar»; tocar
+   leído (punteado), grilla y anillos de 40 % y 75 % como circunferencias (la figura de datos sigue con lados
+   rectos), con fondo suave rojo bajo 40 % y verde sobre 75 % (`.rad-zona`), y al lado «Para reforzar» / «Lo manejas» / «Sin empezar»; tocar
    un eje o una unidad abre su detalle. Abajo, «Detalle por unidad» (parte cerrado en cada visita): una fila
    por unidad con un cuadrito por sección (sin empezar, leída sin practicar, débil, en proceso, lo manejo;
    mismos umbrales que «Mi progreso»), filtros (por empezar, en proceso, con temas débiles, lo manejo; el

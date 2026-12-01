@@ -120,6 +120,9 @@ main{padding:28px 36px 90px;max-width:1180px;width:100%}
 .rad-umbral{fill:none;stroke-width:1.5;stroke-dasharray:4 3}
 .rad-umbral.debil{stroke:var(--red);opacity:.7}
 .rad-umbral.manejo{stroke:var(--green);opacity:.7}
+.rad-zona{stroke:none}
+.rad-zona.debil{fill:var(--red);fill-opacity:.07}
+.rad-zona.manejo{fill:var(--green);fill-opacity:.08}
 .rad-marca{font-size:10px;fill:var(--muted);font-weight:700}
 .rad-leido{fill:none;stroke:var(--apagado);stroke-width:1.5;stroke-dasharray:5 4;stroke-linejoin:round}
 .rad-dominio{fill:var(--uc);fill-opacity:.18;stroke:var(--uc);stroke-width:2;stroke-linejoin:round}
