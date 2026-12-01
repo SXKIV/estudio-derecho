@@ -108,6 +108,50 @@ main{padding:28px 36px 90px;max-width:1180px;width:100%}
 .etiqueta.verde{background:var(--verde-suave);color:var(--green)}.etiqueta.roja{background:var(--rojo-suave);color:var(--red)}.etiqueta.amarilla{background:var(--amarillo-suave);color:var(--amber)}.etiqueta.azul{background:var(--azul-suave);color:var(--ucdark)}
 
 /* ---------- Progreso ---------- */
+/* Mapa de avance del inicio: una fila por unidad, un cuadrito por sección. */
+.mapa-avance{margin:0 0 20px;padding:18px 20px}
+.mapa-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.mapa-cab h2{margin:0;font-size:20px}
+.mapa-filtros{display:flex;flex-wrap:wrap;gap:6px}
+.mapa-filtros button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;cursor:pointer}
+.mapa-filtros button span{color:var(--muted);font-weight:900;margin-left:2px}
+.mapa-filtros button:hover:not(:disabled){border-color:var(--borde-hover)}
+.mapa-filtros button[aria-pressed="true"]{background:var(--acento);border-color:var(--acento);color:#fff}
+.mapa-filtros button[aria-pressed="true"] span{color:#fff}
+.mapa-filtros button:disabled{opacity:.45;cursor:default}
+.mapa-leyenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin:12px 0 6px}
+.mapa-leyenda i{margin-right:5px;vertical-align:-1px}
+.mapa-avance i[class^="c-"]{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.c-sin{background:var(--pista)}
+.c-leida{background:var(--borde-hover)}
+.c-debil{background:var(--red)}
+.c-proceso{background:#f2b632}
+.c-manejo{background:var(--green)}
+.mapa-filas{display:flex;flex-direction:column}
+.mapa-u{border-top:1px solid var(--line)}
+.mapa-u summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nombre datos" "celdas celdas";gap:6px 12px;align-items:center;padding:10px 26px 10px 4px;cursor:pointer;list-style:none;position:relative;border-radius:8px}
+.mapa-u summary::-webkit-details-marker{display:none}
+.mapa-u summary::after{content:"";position:absolute;right:8px;top:16px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.mapa-u[open] summary::after{transform:rotate(-135deg);top:19px}
+.mapa-u summary:hover{background:var(--hover)}
+.mapa-nombre{grid-area:nombre;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapa-datos{grid-area:datos;font-size:13px;color:var(--muted);white-space:nowrap}
+.mapa-datos b{color:var(--ink)}
+.mapa-debil{color:var(--red);font-weight:800}
+.mapa-celdas{grid-area:celdas;display:flex;flex-wrap:wrap;gap:3px}
+.mapa-secs{list-style:none;margin:2px 0 8px;padding:0 4px}
+.mapa-secs li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14.5px}
+.mapa-secs a{flex:1;min-width:0;color:var(--ink)}
+.mapa-secs .etiqueta{flex:none}
+.mapa-acciones{display:flex;flex-wrap:wrap;gap:8px;padding:0 4px 14px}
+.mapa-acciones .btn{text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapa-ayuda{margin:8px 0 0;color:var(--muted)}
+@media(max-width:600px){
+  .mapa-u summary{grid-template-areas:"nombre" "datos" "celdas";grid-template-columns:minmax(0,1fr)}
+  .mapa-nombre{white-space:normal}
+  .mapa-secs li{flex-wrap:wrap}
+  .mapa-secs .etiqueta{margin-left:20px}
+}
 .barra{height:12px;background:var(--pista);border-radius:99px;overflow:hidden;display:flex}
 .barra i{display:block;height:100%;transition:width .3s}
 .barra .dom{background:var(--green)}.barra .apr{background:#f2b632}.barra .fal{background:#e7a3a3}

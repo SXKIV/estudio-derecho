@@ -203,6 +203,11 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
    `/verificar-navegador` con el script `revisar.mjs` (ver «Verificar antes de subir»).
 5. **Guía rápida** (`motor/guia-rapida`): **lista.** `tutorial.js` (ver «Estructura»). `revisar.mjs` la salta
    al crear el perfil de prueba.
+6. **Mapa de avance en el inicio** (`motor/mapa-avance`): **lista.** Entre «Dominio de la materia» y «Unidades»,
+   «Tu avance por unidad» (`mapaAvance` en `app.js`, `.mapa-*` en `estilos.css`): una fila por unidad con un
+   cuadrito por sección (sin empezar, leída sin practicar, débil, en proceso, lo manejo; mismos umbrales que
+   «Mi progreso»), filtros (por empezar, en proceso, con temas débiles, lo manejo) y, al abrir la fila, la
+   lista de secciones con su estado, «Siguiente: …» (la primera débil o sin practicar) y «Practicar la unidad».
 
 ### F. Logo y favicon en SVG (motor, `motor/logo-favicon`)
 Pendiente. Por ahora la cabecera mantiene el punto amarillo (`.marca .punto`). Antes de empezar, leer
