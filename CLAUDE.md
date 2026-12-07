@@ -2,8 +2,10 @@
 
 ## Qué es este proyecto
 Página de estudio para ramos de Derecho UC, hecha por estudiantes para estudiantes.
-Primera materia: Financiamiento de la Empresa (DER010C), para el examen oral.
-La idea es reutilizar la misma página para otras materias (DIPr, Civil, Tributario…).
+Primera materia: Financiamiento de la Empresa (DER010C), para el examen oral (ya rendido y aprobado;
+su contenido se mantiene publicado). Segunda materia, en preparación: Derecho Internacional Privado
+(`dipr`; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
+(Civil, Tributario…).
 
 Se publica con GitHub Pages desde la rama `main` y se comparte con amigos.
 
@@ -17,16 +19,19 @@ página): mantenerla en la portada y en las páginas de materias; no cambiarla n
 - No publicar notas ni calificaciones de nadie, ni datos personales.
 - No copiar párrafos de libros ni subir PDF de apuntes o lecturas: el contenido es una
   síntesis propia. Las citas textuales son solo de normas, de sentencias o frases breves.
-- Todo dato jurídico (artículos, cifras, fechas, casos) debe salir del material del curso
-  que entregó el usuario: los apuntes completos de clases de ambos profesores
-  (`Financiamiento-Gol-Completo.pdf` y `Financiamiento-Gaspar Completo.pdf`), los apuntes y
-  diapositivas del Prof. Goldenberg y Sandoval, Derecho Comercial, tomo II (5ª ed., 2005).
-  A quien redactó y preparó los apuntes se le nombra solo por su nombre de pila («Naomi»), y solo en el
-  agradecimiento del inicio de la materia (`agradecimiento` en `materia.js`); nunca su apellido ni en
-  otra parte de la página o del repo. Lo que viene
-  de Sandoval va en secciones «Profundización (Sandoval)» o con la fuente indicada. No agregar
-  normas ni artículos de memoria. Si algo no está en el material, se deja fuera o se marca
-  como pendiente.
+- Todo dato jurídico (artículos, cifras, fechas, casos) debe salir del material de **esa materia**
+  que entregó el usuario, guardado en `apuntes/<id-materia>/`. No agregar normas ni artículos de
+  memoria. Si algo no está en el material, se deja fuera o se marca como pendiente. Lo que viene de
+  un manual o lectura complementaria va en secciones «Profundización (<autor>)» o con la fuente indicada.
+- A quien redactó y preparó los apuntes de una materia se le nombra solo por su nombre de pila, y solo en
+  el agradecimiento del inicio de la materia (`agradecimiento` en `materia.js`); nunca su apellido ni en
+  otra parte de la página o del repo.
+- Fuentes por materia:
+  - **Financiamiento:** los apuntes completos de clases de ambos profesores
+    (`Financiamiento-Gol-Completo.pdf` y `Financiamiento-Gaspar Completo.pdf`, preparados por «Naomi»),
+    los apuntes y diapositivas del Prof. Goldenberg y Sandoval, Derecho Comercial, tomo II (5ª ed., 2005),
+    en secciones «Profundización (Sandoval)».
+  - **DIPr:** pendiente; se anotan al crear la materia (ver `docs/plan-dipr.md`).
 - Lenguaje claro, en español de Chile. Frases cortas.
 
 ## Tecnología
@@ -43,6 +48,7 @@ index.html                  portada: lista de materias
 materia.html                la app (se abre como materia.html?m=<id>)
 docs/                       planes y propuestas (no se publican en la página)
   plan-infografias-notebooklm.md   propuesta: NotebookLM hace el guion con citas, Claude verifica y dibuja SVG
+  plan-dipr.md                plan de la materia DIPr: material, orden de PR, carga de la página y camino a app
   logo-y-favicon.md           pendiente: logo y favicon propios en SVG (qué se probó y qué evitar)
 motor/                      igual para todas las materias — no depende del contenido
   estilos.css                 colores y diseño (paleta UC: azul #1479c9, amarillo #ffdd00);
@@ -213,6 +219,12 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
    mismos umbrales que «Mi progreso»), filtros (por empezar, en proceso, con temas débiles, lo manejo; el
    elegido se recuerda en `localStorage`, `ed:filtro-mapa`) y, al abrir la fila, la lista de secciones con su
    estado, «Siguiente: …» (la primera débil o sin practicar) y «Practicar la unidad».
+
+### G. Derecho Internacional Privado y mejoras de carga
+**Antes de empezar, leer `docs/plan-dipr.md`**: qué material se necesita (`apuntes/dipr/`), el orden de los
+pull requests (materia por tandas en `materia/dipr`; skeleton, carga en paralelo y PWA en ramas `motor/…`
+separadas) y el diagnóstico de la carga (hoy las unidades se cargan en serie antes de mostrar nada).
+Al cerrar cada etapa, marcarla como **lista** en ese archivo.
 
 ### F. Logo y favicon en SVG (motor, `motor/logo-favicon`)
 Pendiente. Por ahora la cabecera mantiene el punto amarillo (`.marca .punto`). Antes de empezar, leer
