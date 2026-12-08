@@ -35,7 +35,8 @@ página): mantenerla en la portada y en las páginas de materias; no cambiarla n
     Complemento: los apuntes de clases de «Lukas» y «Tomás» (compañeros): lo confuso no se usa y, si contradicen
     al oficial, callout amarillo; se citan como «Complemento (Lukas y Tomás)». Los Materiales I–IV (~2.300 págs.)
     no se leen completos: el mapa está en `apuntes/dipr/indice-materiales.md` y se consultan puntualmente. La
-    Parte General aún no llega: sus unidades (`pg2`–`pg5`) quedan como «Próximamente».
+    Parte General aún no llega: sus unidades (`pg2`–`pg5`) quedan como «Próximamente». Los apuntes de Lukas y
+    Tomás terminan en la clase del 01/10: desde `pe4` las unidades salen solo del apunte oficial.
 - Lenguaje claro, en español de Chile. Frases cortas.
 
 ## Tecnología
@@ -98,6 +99,10 @@ materias/
     pe1-estatuto-personal.js  cap. 3, I-II (estatuto personal: tesis sobre el art. 15 CC; lex societatis)
     pe2-estatuto-real.js      cap. 3, III (estatuto real, art. 16 CC, conflicto móvil, art. 955)
     pe3-matrimonio.js         cap. 3, IV (matrimonio transfronterizo: arts. 80-84 LMC, art. 135 CC)
+    pe4-sucesion.js           cap. 3, V (sucesión: art. 955 CC, arts. 148-149 COT, art. 998 CC, testamento)
+    pe5-forma-contratos.js    cap. 3, VI-VII (forma de los actos, art. 17 CC; contratos internacionales,
+                              art. 113 CCom, CISG y Principios de La Haya)
+    pe6-responsabilidad.js    cap. 3, VIII (responsabilidad civil: arts. 167-168 y 323 CDIPr, Rivas Nielsen)
 ```
 
 ## Plan de trabajo (seguir siempre este orden)
