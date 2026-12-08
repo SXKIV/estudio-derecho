@@ -102,8 +102,8 @@ Sin «Profundización» ni agradecimiento de apuntes.
 | # | Rama | Qué | Estado |
 |---|---|---|---|
 | 1 | `docs/plan-licencia` | Este plan y `CLAUDE.md` | **lista** (#73) |
-| 2 | `motor/acento-oscuro` | Campo opcional `colorOscuro` en `materia.js` para el acento en modo oscuro (hoy `--acento` es el mismo en ambos modos). Probar con Financiamiento (sin cambios) y con un acento negro. Hecho: `colorOscuro` en `materia.js` y en `registro.js` (borde de la portada); `--sobre-acento` elige texto blanco u oscuro según el acento. | en revisión |
-| 3 | `materia/licencia-profesional` (tanda 1) | `registro.js` (`activa: true`), `materia.js` (acento negro), c1, c2, c3, c6, c7 | |
+| 2 | `motor/acento-oscuro` | Campo opcional `colorOscuro` en `materia.js` para el acento en modo oscuro (hoy `--acento` es el mismo en ambos modos). Probar con Financiamiento (sin cambios) y con un acento negro. Hecho: `colorOscuro` en `materia.js` y en `registro.js` (borde de la portada); `--sobre-acento` elige texto blanco u oscuro según el acento. | **lista** (#74) |
+| 3 | `materia/licencia-profesional` (tanda 1) | `registro.js` (`activa: true`), `materia.js` (acento negro), c1, c2, c3, c6, c7 | en revisión |
 | 4 | `motor/simulacro` | Vista `#/simulacro/<id>` y link en la barra lateral solo si hay `simulacros`; los dos modos; cronómetro con `Date.now()` (como Kahoot) y cierre automático (lo no respondido cuenta como error); veredicto y revisión con explicación y link a la sección; respuestas al repaso espaciado; últimas 20 notas en `datos.simulacros` (entran en exportar/importar; un archivo sin ese campo se sigue importando). `verificar.js` revisa bloques, cantidad de preguntas y mínimo. | |
 | 5 | `materia/licencia-profesional` (tanda 2) | bus1, bus2, cam1, cam2, cam3; `simulacros` | |
 | 6 | `materia/licencia-profesional` (tanda 3) | c8 a c12 | |
