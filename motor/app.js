@@ -100,6 +100,29 @@
   /* ---------------- arranque ---------------- */
   function parametro(n) { var m = new RegExp('[?&]' + n + '=([^&#]+)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
 
+  // Acento de la materia: "color" (modo claro) y "colorOscuro" (modo oscuro, opcional; si falta, se usa
+  // "color"). Quedan como --acento-claro / --acento-oscuro, y estilos.css elige según data-theme, así el
+  // botón 🌙/☀️ cambia el acento sin recargar. --sobre-acento-* es el texto encima (blanco u oscuro).
+  function textoSobre(hex) {
+    var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || '').trim()); if (!m) return null;
+    var h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+    var lum = [0, 2, 4].map(function (i) {
+      var c = parseInt(h.substr(i, 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    var L = 0.2126 * lum[0] + 0.7152 * lum[1] + 0.0722 * lum[2];
+    // contraste con blanco (L=1) contra contraste con el fondo oscuro de la página (#0f1722, L≈0,008)
+    return (1.05 / (L + 0.05)) >= ((L + 0.05) / 0.058) ? '#fff' : '#0f1722';
+  }
+  function aplicarAcento(claro, oscuro) {
+    var raiz = document.documentElement.style;
+    [['claro', claro], ['oscuro', oscuro]].forEach(function (par) {
+      if (!par[1]) return;
+      raiz.setProperty('--acento-' + par[0], par[1]);
+      var t = textoSobre(par[1]); if (t) raiz.setProperty('--sobre-acento-' + par[0], t);
+    });
+  }
+
   function iniciar() {
     var id = parametro('m');
     var reg = (window.REGISTRO_MATERIAS || []).filter(function (m) { return m.id === id; })[0];
@@ -112,7 +135,7 @@
       // ordenar unidades según materia.js
       var orden = E.materia.unidades.map(function (u) { return u.id; });
       E.unidades.sort(function (a, b) { return orden.indexOf(a.id) - orden.indexOf(b.id); });
-      if (E.materia.color) document.documentElement.style.setProperty('--acento', E.materia.color);
+      aplicarAcento(E.materia.color, E.materia.colorOscuro);
       document.title = E.materia.nombre + ' · Derecho al Estudio';
       $('#nombre-materia').textContent = E.materia.nombre;
       asegurarPerfil(function () {

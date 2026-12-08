@@ -84,6 +84,8 @@ motor/                      igual para todas las materias — no depende del con
   estilos.css                 colores y diseño (paleta UC: azul #1479c9, amarillo #ffdd00);
                               los colores son variables de :root y se redefinen en
                               :root[data-theme="dark"] (modo oscuro). Usar var(--…), no #hex.
+                              El acento de la materia (--acento) sale de `color` y, en modo oscuro,
+                              de `colorOscuro` si existe; el texto encima usa var(--sobre-acento)
   tema.js                     botón 🌙/☀️ de modo claro/oscuro (se carga en el <head>)
   iconos.js                   íconos SVG propios de un color (Icono('libro')); la interfaz no usa emojis.
                               El campo icono de una unidad acepta un nombre de iconos.js o un emoji
@@ -509,6 +511,9 @@ en el apunte, sin página propia (son ejemplos breves): Real Fondo Capital (7.3)
    ni se abre por link; cámbiala a `activa: true` cuando esté lista para compartir.
 2. Crea `materias/<id>/materia.js` (copia el de financiamiento) y sus unidades. Campo opcional
    `agradecimiento: 'Gracias a … por …'`: una línea bajo la descripción, en el inicio de la materia.
+   `color` es el acento; `colorOscuro` (opcional, también en `registro.js` para la portada) lo reemplaza en modo
+   oscuro cuando `color` no se ve sobre fondo oscuro (p. ej. negro). El texto sobre el acento (blanco u oscuro)
+   se elige solo.
 3. No hay que tocar nada en `motor/`.
 
 ## Verificar antes de subir

@@ -1,13 +1,16 @@
 /* =========================================================
    Derecho al Estudio — estilos del motor (iguales para todas las materias)
    Paleta inspirada en el material del OPR "Fundamentos de la IA" (Derecho UC).
-   Cada materia puede cambiar --acento en su materia.js (campo "color").
+   Cada materia puede cambiar --acento en su materia.js: campo "color" (modo claro) y,
+   opcional, "colorOscuro" (modo oscuro; si falta, se usa "color"). app.js los deja en
+   --acento-claro / --acento-oscuro y calcula --sobre-acento (texto blanco u oscuro encima).
    ========================================================= */
 :root{
   --uc:#1479c9; --ucdark:#0d5d9e; --yellow:#ffdd00; --ink:#172536; --muted:#637386;
   --bg:#f5f7fa; --card:#fff; --line:#dce5ee; --green:#20845c; --red:#b64747; --amber:#9a6714;
   --shadow:0 12px 35px rgba(13,63,100,.10); --soft:0 5px 20px rgba(20,55,80,.04);
-  --acento:var(--uc);
+  --acento:var(--acento-claro,var(--uc));
+  --sobre-acento:var(--sobre-acento-claro,#fff);
   --k-rojo:#e21b3c; --k-azul:#1368ce; --k-amarillo:#d89e00; --k-verde:#26890c;
   /* superficies y tonos suaves: cambian en modo oscuro */
   --superficie:#f6fbff; --hover:#f7fbff; --azul-suave:#eaf4fb; --azul-sel:#edf7ff; --neutro-suave:#eef2f6;
@@ -27,6 +30,8 @@
   --amarillo-fondo:#29240f; --amarillo-suave:#3a3112; --texto-amarillo:#ecd98a;
   --borde-hover:#3d6a8f; --borde-azul:#2e4a63; --borde-verde:#2f6b52; --borde-rojo:#7a3a3a; --borde-amarillo:#8a7520;
   --pista:#2a3848; --apagado:#5f6f80; --texto-cita:#c5d3e0;
+  --acento:var(--acento-oscuro,var(--acento-claro,var(--uc)));
+  --sobre-acento:var(--sobre-acento-oscuro,var(--sobre-acento-claro,#fff));
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -59,7 +64,7 @@ header.top{
 .marca b{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:900}
 .marca span{font-size:13px;color:var(--muted);font-weight:700}
 .top-der{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.btn{border:0;background:var(--acento);color:#fff;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:14px}
+.btn{border:0;background:var(--acento);color:var(--sobre-acento);border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:14px}
 .btn.sec{background:var(--card);color:var(--acento);border:1px solid var(--acento)}
 .btn.ghost{background:var(--azul-sel);color:var(--ucdark)}
 .btn.peligro{background:var(--card);color:var(--red);border:1px solid var(--borde-rojo)}
@@ -153,8 +158,8 @@ main{padding:28px 36px 90px;max-width:1180px;width:100%}
 .mapa-filtros button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;cursor:pointer}
 .mapa-filtros button span{color:var(--muted);font-weight:900;margin-left:2px}
 .mapa-filtros button:hover:not(:disabled){border-color:var(--borde-hover)}
-.mapa-filtros button[aria-pressed="true"]{background:var(--acento);border-color:var(--acento);color:#fff}
-.mapa-filtros button[aria-pressed="true"] span{color:#fff}
+.mapa-filtros button[aria-pressed="true"]{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
+.mapa-filtros button[aria-pressed="true"] span{color:var(--sobre-acento)}
 .mapa-filtros button:disabled{opacity:.45;cursor:default}
 .mapa-leyenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin:12px 0 6px}
 .mapa-leyenda i{margin-right:5px;vertical-align:-1px}
@@ -388,13 +393,13 @@ figure.diagrama figcaption{font-size:13px;color:var(--muted);margin-top:8px;text
 .puntos-clave li{margin:6px 0}
 
 /* ---------- Chat ---------- */
-.chat-burbuja{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:var(--acento);color:#fff;font-size:26px;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,opacity .2s}
+.chat-burbuja{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:var(--acento);color:var(--sobre-acento);font-size:26px;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,opacity .2s}
 .chat-panel{position:fixed;right:22px;bottom:94px;z-index:61;width:min(430px,calc(100vw - 30px));height:min(600px,calc(100vh - 140px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(13,63,100,.22);display:flex;flex-direction:column;overflow:hidden}
 .chat-cab{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;border-top:5px solid var(--acento)}
 .chat-cab b{font-size:15px}.chat-cab small{display:block;color:var(--muted);font-size:12px;font-weight:600}
 .chat-msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--superficie)}
 .msg{max-width:92%;border-radius:14px;padding:10px 13px;font-size:14.5px;line-height:1.45}
-.msg.yo{align-self:flex-end;background:var(--acento);color:#fff;border-bottom-right-radius:4px}
+.msg.yo{align-self:flex-end;background:var(--acento);color:var(--sobre-acento);border-bottom-right-radius:4px}
 .msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
 .msg.bot .frag{border-left:3px solid var(--borde-azul);padding-left:10px;margin:8px 0}
 .msg.bot .frag a{font-size:12px;font-weight:800;text-decoration:none}
@@ -421,8 +426,9 @@ footer.pie{border-top:1px solid var(--line);padding:16px 22px;font-size:12.5px;c
 
 /* ---------- Portada ---------- */
 .portada{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
-.materia-card{display:block;text-decoration:none;color:var(--ink)}
-.materia-card:hover{border-color:var(--borde-hover)}
+.materia-card{display:block;text-decoration:none;color:var(--ink);border-top:5px solid var(--borde-materia,#c4d0db)}
+:root[data-theme="dark"] .materia-card{border-top-color:var(--borde-materia-oscuro,var(--borde-materia,#c4d0db))}
+.materia-card:hover{border-color:var(--borde-hover);border-top-color:var(--borde-materia,#c4d0db)}
 .materia-card.pronto{opacity:.55;pointer-events:none}
 
 /* ---------- Responsive ---------- */

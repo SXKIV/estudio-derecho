@@ -31,7 +31,7 @@
 <script>
   // Solo las materias con activa: true; las demás no se muestran hasta que estén listas.
   document.getElementById('materias').innerHTML = window.REGISTRO_MATERIAS.filter(function (m) { return m.activa; }).map(function (m) {
-    return '<a class="card materia-card' + (m.activa ? '' : ' pronto') + '" href="materia.html?m=' + m.id + '" style="border-top:5px solid ' + (m.color || '#c4d0db') + '">' +
+    return '<a class="card materia-card' + (m.activa ? '' : ' pronto') + '" href="materia.html?m=' + m.id + '" style="' + (m.color ? '--borde-materia:' + m.color + ';' : '') + (m.colorOscuro ? '--borde-materia-oscuro:' + m.colorOscuro : '') + '">' +
       '<div class="kicker">' + (m.sigla || (m.activa ? '' : 'Próximamente')) + '</div><h3 style="margin-top:0">' + m.nombre + '</h3><p class="small">' + m.descripcion + '</p></a>';
   }).join('');
 </script>
