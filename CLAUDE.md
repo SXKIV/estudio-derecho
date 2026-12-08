@@ -5,7 +5,9 @@ Página de estudio para ramos de Derecho UC, hecha por estudiantes para estudian
 Primera materia: Financiamiento de la Empresa (DER010C), para el examen oral (ya rendido y aprobado;
 su contenido se mantiene publicado). Segunda materia, publicada: Derecho Internacional Privado
 (`dipr`: Parte Especial completa, Parte General pendiente; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
-(Civil, Tributario…).
+(Civil, Tributario…). Tercera materia, en preparación y la primera no jurídica: el examen teórico de las licencias
+profesionales Clase A2 y Clase A4 (`licencia-profesional`; plan en `docs/plan-licencia-profesional.md`), para
+probar que la página sirve para cualquier área.
 
 Se publica con GitHub Pages desde la rama `main` y se comparte con amigos.
 
@@ -13,7 +15,9 @@ El nombre visible de la página es **«Derecho al Estudio»** (antes «Estudio D
 del archivo de progreso, `formato: 'estudio-derecho'` en `almacen.js`, conservan el nombre antiguo para no
 romper la importación de progresos ya exportados). La portada y cada materia terminan con la firma
 «Desarrollado por Joaquín Anza Pizarro - Derecho UC - (DT DEPT)» (`.firma` en `estilos.css`, con la tipografía de la
-página): mantenerla en la portada y en las páginas de materias; no cambiarla ni quitarla.
+página): mantenerla en la portada y en las páginas de materias; no cambiarla ni quitarla. Las materias de
+otras áreas (como `licencia-profesional`) mantienen el mismo nombre, la misma firma y la paleta UC; solo
+cambia el color de acento.
 
 ## Reglas de contenido
 - No publicar notas ni calificaciones de nadie, ni datos personales.
@@ -37,6 +41,25 @@ página): mantenerla en la portada y en las páginas de materias; no cambiarla n
     no se leen completos: el mapa está en `apuntes/dipr/indice-materiales.md` y se consultan puntualmente. La
     Parte General aún no llega: sus unidades (`pg2`–`pg5`) quedan como «Próximamente». Los apuntes de Lukas y
     Tomás terminan en la clase del 01/10: desde `pe4` las unidades salen solo del apunte oficial.
+  - **Licencia profesional (A2 y A4):** base, el *Libro del Nuevo Conductor Profesional* de CONASET (ed. agosto de
+    2022, PDF del 02/01/2024); se cita por capítulo y página («Libro CONASET, cap. 2, p. 37»). Complemento, solo
+    para el significado y la figura de las señales: el *Manual de Señalización de Tránsito* (CONASET), caps. 2.2–2.4,
+    3.2–3.5, 4 y 5.2–5.3; lo de ingeniería (diseño, programación de semáforos, dimensiones) no se usa. Material por
+    llegar (preguntas tipo de municipios, material de la escuela de conductores): ver
+    `docs/plan-licencia-profesional.md`, punto 2.
+- Materias no jurídicas (hoy, `licencia-profesional`):
+  - Ningún dato técnico o normativo (velocidades, alcoholemia, pesos y dimensiones, jornadas, mercancías
+    peligrosas) de memoria: si no está en el material, se omite o queda pendiente.
+  - Si el libro parece desactualizado frente a una ley posterior, callout amarillo y nota en «Pendientes
+    conocidos»; no elegir.
+  - No copiar ni reformular preguntas de PracticaTest ni de otros bancos comerciales, ni como base. Las preguntas
+    tipo públicas (municipios) y las de una escuela de conductores sirven para ver el formato y los temas: cada
+    dato se revisa contra el libro y la pregunta se redacta de nuevo.
+  - Sin numeración del apunte: `grupo` lleva el título del libro y cada sección indica sus páginas. Sin preguntas
+    orales (el examen es cerrado), sin «Profundización» ni agradecimiento de apuntes.
+  - Imágenes: nunca fotos del libro (algunas son cedidas por fabricantes). Las señales se dibujan como SVG propios
+    tomando como referencia las figuras del Manual (forma, colores, pictograma y su código); si una cuesta mucho,
+    consultar antes.
 - Lenguaje claro, en español de Chile. Frases cortas.
 
 ## Tecnología
@@ -54,6 +77,8 @@ materia.html                la app (se abre como materia.html?m=<id>)
 docs/                       planes y propuestas (no se publican en la página)
   plan-infografias-notebooklm.md   propuesta: NotebookLM hace el guion con citas, Claude verifica y dibuja SVG
   plan-dipr.md                plan de la materia DIPr: material, orden de PR, carga de la página y camino a app
+  plan-licencia-profesional.md  plan de la materia licencia profesional A2 y A4: decisiones, material por llegar,
+                              unidades por bloque (Común, A2, A4), simulacro y orden de PR
   logo-y-favicon.md           pendiente: logo y favicon propios en SVG (qué se probó y qué evitar)
 motor/                      igual para todas las materias — no depende del contenido
   estilos.css                 colores y diseño (paleta UC: azul #1479c9, amarillo #ffdd00);
@@ -150,6 +175,13 @@ materias/
 - Cambios al `motor/` (por ejemplo, modo oscuro) van en un pull request separado de los de contenido.
 
 ## Pendientes conocidos
+- Licencia profesional: el libro dice que hay un examen teórico por clase de licencia (Anexo, p. 337), pero no da el
+  número de preguntas, el tiempo ni el puntaje mínimo: 20 preguntas, 35 minutos y 18 correctas quedan «por confirmar»
+  hasta tener preguntas tipo o el material de la escuela. No hay cuestionario oficial de CONASET conocido.
+- Licencia profesional: el libro es de agosto de 2022; revisar en cada tanda si cita normas que una ley posterior
+  entregada por el usuario cambió (callout amarillo). Las marcas «Sólo licencias Clases …» salen del índice; en el
+  cuerpo casi no se leen como texto: confirmarlas en las páginas de cada tanda.
+- Licencia profesional: prioridad entre temas, pendiente hasta que el usuario se inscriba en una escuela.
 - DIPr / pg1: «Evolución del DIPr» (programa I.1.4) no está en el apunte oficial recibido. Lukas y Tomás listan
   cuatro ámbitos del DIPr (agregan nacionalidad y condición de los extranjeros); el oficial, tres sectores (callout).
 - DIPr / pe1: condición jurídica de los extranjeros, pendiente. Lukas y Tomás atribuyen la tesis dominante sobre el
@@ -263,6 +295,17 @@ Objetivo: una vista con los temas que los profesores dijeron que preguntarían (
 pull requests (materia por tandas en `materia/dipr`; skeleton, carga en paralelo y PWA en ramas `motor/…`
 separadas) y el diagnóstico de la carga (hoy las unidades se cargan en serie antes de mostrar nada).
 Al cerrar cada etapa, marcarla como **lista** en ese archivo.
+
+### H. Licencia profesional Clases A2 y A4
+**Antes de empezar, leer `docs/plan-licencia-profesional.md`**: decisiones ya tomadas (acento negro con
+`colorOscuro`, activa desde la tanda 1, simulacro con y sin volver atrás, señales SVG), unidades por bloque y orden
+de los PR. Rinde en enero–febrero de 2027: primero el contenido y el simulacro. Al cerrar cada etapa, marcarla como
+**lista** en ese archivo.
+**Material por llegar** (cuando el usuario lo entregue, seguir el punto 2 del plan):
+- Preguntas tipo o cuestionarios (de municipios u otras fuentes públicas) → `apuntes/licencia-profesional/preguntas-tipo/`,
+  con `fuentes.md` (de dónde salió cada uno). Sirven para confirmar el formato del examen y los temas.
+- Material de la escuela de conductores (aún no inscrito) → `apuntes/licencia-profesional/escuela/`, junto con qué temas
+  pesan más: con eso se reordenan las tandas pendientes.
 
 ### F. Logo y favicon en SVG (motor, `motor/logo-favicon`)
 Pendiente. Por ahora la cabecera mantiene el punto amarillo (`.marca .punto`). Antes de empezar, leer
