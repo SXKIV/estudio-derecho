@@ -41,12 +41,16 @@ En el computador, en `apuntes/dipr/` dentro del repo. Esa carpeta, los PDF y los
    (p. ej. `materia.js` + U1–U3 en el primer PR, luego el resto) para revisar cómodo en Live Server.
    - **Tanda 1: lista** (`materia.js`, `pg1` Introducción y fuentes, `pe1` Estatuto personal y lex societatis,
      `pe2` Estatuto real, `pe3` Matrimonio transfronterizo). Las demás unidades se ven como «Próximamente».
-   - Tanda 2: `pe4`–`pe6` (sucesión, forma de los actos y contratos, responsabilidad civil).
-   - Tanda 3: `pe7`–`pe8` (competencia judicial internacional, eficacia de decisiones extranjeras).
-   - Tanda 4: `pe9`–`pe10` (arbitraje comercial internacional).
+   - **Tanda 2: lista** (`pe4` Sucesión, `pe5` Forma de los actos y contratos internacionales, `pe6` Responsabilidad
+     civil; solo apunte oficial, porque los de Lukas y Tomás no cubren esas clases).
+   - **Tanda 3: lista** (`pe7` Competencia judicial internacional, `pe8` Eficacia extraterritorial de actos y decisiones
+     extranjeras; solo apunte oficial, caps. 4 y 5).
+   - **Tanda 4: lista** (`pe9` y `pe10` Arbitraje comercial internacional I y II; solo apunte oficial, cap. 6). Con ella
+     queda completa la Parte Especial.
    - Parte General (`pg2`–`pg5`): cuando llegue el apunte oficial de esa parte.
 3. **Mejoras del motor** (una rama `motor/…` por mejora, en paralelo al contenido o después). Ver punto 4.
-4. **Activar** DIPr en `materias/registro.js` (`activa: true`) cuando tenga contenido suficiente para compartir.
+4. **Activar** DIPr en `materias/registro.js` (`activa: true`): **lista**, con la Parte Especial completa (la Parte
+   General `pg2`–`pg5` sigue como «Próximamente»).
 
 Lista de arreglos ya identificados por el usuario: _pendiente de anotar aquí_ (cada uno será un PR de
 motor, separado del contenido).

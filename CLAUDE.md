@@ -3,8 +3,8 @@
 ## Qué es este proyecto
 Página de estudio para ramos de Derecho UC, hecha por estudiantes para estudiantes.
 Primera materia: Financiamiento de la Empresa (DER010C), para el examen oral (ya rendido y aprobado;
-su contenido se mantiene publicado). Segunda materia, en preparación: Derecho Internacional Privado
-(`dipr`; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
+su contenido se mantiene publicado). Segunda materia, publicada: Derecho Internacional Privado
+(`dipr`: Parte Especial completa, Parte General pendiente; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
 (Civil, Tributario…).
 
 Se publica con GitHub Pages desde la rama `main` y se comparte con amigos.
@@ -35,7 +35,8 @@ página): mantenerla en la portada y en las páginas de materias; no cambiarla n
     Complemento: los apuntes de clases de «Lukas» y «Tomás» (compañeros): lo confuso no se usa y, si contradicen
     al oficial, callout amarillo; se citan como «Complemento (Lukas y Tomás)». Los Materiales I–IV (~2.300 págs.)
     no se leen completos: el mapa está en `apuntes/dipr/indice-materiales.md` y se consultan puntualmente. La
-    Parte General aún no llega: sus unidades (`pg2`–`pg5`) quedan como «Próximamente».
+    Parte General aún no llega: sus unidades (`pg2`–`pg5`) quedan como «Próximamente». Los apuntes de Lukas y
+    Tomás terminan en la clase del 01/10: desde `pe4` las unidades salen solo del apunte oficial.
 - Lenguaje claro, en español de Chile. Frases cortas.
 
 ## Tecnología
@@ -73,7 +74,7 @@ motor/                      igual para todas las materias — no depende del con
                               (Saltar, Esc o clic fuera). Se vuelve a ver con «Ver la guía rápida» en el inicio
 materias/
   registro.js                 lista de materias de la portada (solo se muestran y se abren las de
-                              activa: true; DIPr y Tributario están en false hasta tener contenido)
+                              activa: true; DIPr está activa; Tributario, en false hasta tener contenido)
   financiamiento/
     materia.js                nombre, color, unidades, sinónimos del chat
     u1-dinero-ley18010.js     una unidad por archivo
@@ -91,13 +92,23 @@ materias/
     u10-mercado-valores-3.js  (puntos 7.8-9 de «Mercado de valores» del apunte de Gaspar)
     casos.js                  unidad especial de casos (tipo:'casos'): un caso por sección, con ficha
                               (ver «Casos vistos en clases»)
-  dipr/                       (activa: false hasta tener contenido suficiente; plan en docs/plan-dipr.md)
+  dipr/                       (activa: true desde la tanda 4; plan en docs/plan-dipr.md)
     materia.js                unidades pg1–pg5 (Parte General) y pe1–pe10 (Parte Especial); las sin archivo
                               se ven como «Próximamente». Ids pg*/pe*, número de unidad según el programa
     pg1-introduccion.js       caps. 1-2 del apunte oficial (nociones, sectores, fuentes, CDIPr y su reserva)
     pe1-estatuto-personal.js  cap. 3, I-II (estatuto personal: tesis sobre el art. 15 CC; lex societatis)
     pe2-estatuto-real.js      cap. 3, III (estatuto real, art. 16 CC, conflicto móvil, art. 955)
     pe3-matrimonio.js         cap. 3, IV (matrimonio transfronterizo: arts. 80-84 LMC, art. 135 CC)
+    pe4-sucesion.js           cap. 3, V (sucesión: art. 955 CC, arts. 148-149 COT, art. 998 CC, testamento)
+    pe5-forma-contratos.js    cap. 3, VI-VII (forma de los actos, art. 17 CC; contratos internacionales,
+                              art. 113 CCom, CISG y Principios de La Haya)
+    pe6-responsabilidad.js    cap. 3, VIII (responsabilidad civil: arts. 167-168 y 323 CDIPr, Rivas Nielsen)
+    pe7-competencia.js        cap. 4 (competencia judicial internacional: inmunidad, sumisión, Holzmann con
+                              Gainsborg, art. 134 COT extrapolado, arts. 318-326 y 394 CDIPr, Tompkins)
+    pe8-eficacia.js           cap. 5 (reconocimiento, exequátur arts. 243-251 CPC, apostilla y legalización)
+    pe9-arbitraje-1.js        cap. 6, I-VIII (arbitraje comercial internacional: LACI, CNY, ámbito, principios,
+                              acuerdo arbitral)
+    pe10-arbitraje-2.js       cap. 6, IX-XII (competencia arbitral, derecho aplicable al fondo, nulidad y ejecución)
 ```
 
 ## Plan de trabajo (seguir siempre este orden)
@@ -148,6 +159,13 @@ materias/
   pasajes sobre muebles en tránsito y su tabla del CDIPr sobre concesiones y servidumbres no se usaron.
 - DIPr / pe3: el apunte oficial fecha la sentencia del TC (Vera e Ibars, Rol 7.774-2019) el 4 de junio de 2020 en el
   texto y el 25 de junio de 2020 en la nota 64 (callout). Lukas y Tomás citan una «Ley 18.101» que no se usó.
+- DIPr / pe7: el apunte oficial fecha Marlex en 2007 en el párr. 580 y el 28 de julio de 2008 (Rol 2026-2007) en el
+  párr. 475 y la nota 236 (callout).
+- DIPr / pe8: el apunte oficial fecha la Convención de Panamá en 1976 (párr. 652) y en 1975 (párr. 565). El párr. 645
+  dice que no se reconoce la sentencia si los tribunales chilenos eran competentes; los párrs. 659-660 llaman a eso
+  interpretación restrictiva y dicen que la amplia es la más recurrente (callouts).
+- DIPr / pe9: el apunte oficial describe las directrices IBA sobre conflictos de intereses con listas «verdes, naranjas
+  o rojas» y luego con una «lista amarilla» intermedia (párr. 707, callout).
 - U1 3.8.4.2: las diapositivas/apuntes de clase atribuyen la crítica a la propuesta de Jackson al Banco
   Central y la ABIF; el apunte completo, al Banco Central y la CMF (callout amarillo en la página).
 - U7: descuento y factoring (clase de profesora invitada; falta material). La edición de

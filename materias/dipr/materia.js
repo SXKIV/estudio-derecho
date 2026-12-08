@@ -20,13 +20,13 @@ Estudio.registrarMateria({
     { id: 'pe1', numero: 6, bloque: 'Parte Especial', titulo: 'Estatuto personal y lex societatis', archivo: 'pe1-estatuto-personal.js' },
     { id: 'pe2', numero: 7, bloque: 'Parte Especial', titulo: 'Estatuto real', archivo: 'pe2-estatuto-real.js' },
     { id: 'pe3', numero: 8, bloque: 'Parte Especial', titulo: 'Matrimonio transfronterizo', archivo: 'pe3-matrimonio.js' },
-    { id: 'pe4', numero: 9, bloque: 'Parte Especial', titulo: 'Sucesión transfronteriza' },
-    { id: 'pe5', numero: 10, bloque: 'Parte Especial', titulo: 'Forma de los actos y contratos internacionales' },
-    { id: 'pe6', numero: 11, bloque: 'Parte Especial', titulo: 'Responsabilidad civil transfronteriza' },
-    { id: 'pe7', numero: 12, bloque: 'Parte Especial', titulo: 'Competencia judicial internacional' },
-    { id: 'pe8', numero: 13, bloque: 'Parte Especial', titulo: 'Eficacia extraterritorial de actos y decisiones extranjeras' },
-    { id: 'pe9', numero: 14, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional I' },
-    { id: 'pe10', numero: 15, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional II' }
+    { id: 'pe4', numero: 9, bloque: 'Parte Especial', titulo: 'Sucesión transfronteriza', archivo: 'pe4-sucesion.js' },
+    { id: 'pe5', numero: 10, bloque: 'Parte Especial', titulo: 'Forma de los actos y contratos internacionales', archivo: 'pe5-forma-contratos.js' },
+    { id: 'pe6', numero: 11, bloque: 'Parte Especial', titulo: 'Responsabilidad civil transfronteriza', archivo: 'pe6-responsabilidad.js' },
+    { id: 'pe7', numero: 12, bloque: 'Parte Especial', titulo: 'Competencia judicial internacional', archivo: 'pe7-competencia.js' },
+    { id: 'pe8', numero: 13, bloque: 'Parte Especial', titulo: 'Eficacia extraterritorial de actos y decisiones extranjeras', archivo: 'pe8-eficacia.js' },
+    { id: 'pe9', numero: 14, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional I', archivo: 'pe9-arbitraje-1.js' },
+    { id: 'pe10', numero: 15, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional II', archivo: 'pe10-arbitraje-2.js' }
   ],
   /* El chat suma estas palabras a la búsqueda cuando aparece la clave */
   sinonimos: {
