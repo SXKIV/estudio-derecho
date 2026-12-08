@@ -31,7 +31,11 @@ página): mantenerla en la portada y en las páginas de materias; no cambiarla n
     (`Financiamiento-Gol-Completo.pdf` y `Financiamiento-Gaspar Completo.pdf`, preparados por «Naomi»),
     los apuntes y diapositivas del Prof. Goldenberg y Sandoval, Derecho Comercial, tomo II (5ª ed., 2005),
     en secciones «Profundización (Sandoval)».
-  - **DIPr:** pendiente; se anotan al crear la materia (ver `docs/plan-dipr.md`).
+  - **DIPr:** base, el apunte oficial del curso (Parte Especial, del profesor; se cita por capítulo y párrafo).
+    Complemento: los apuntes de clases de «Lukas» y «Tomás» (compañeros): lo confuso no se usa y, si contradicen
+    al oficial, callout amarillo; se citan como «Complemento (Lukas y Tomás)». Los Materiales I–IV (~2.300 págs.)
+    no se leen completos: el mapa está en `apuntes/dipr/indice-materiales.md` y se consultan puntualmente. La
+    Parte General aún no llega: sus unidades (`pg2`–`pg5`) quedan como «Próximamente».
 - Lenguaje claro, en español de Chile. Frases cortas.
 
 ## Tecnología
@@ -87,6 +91,13 @@ materias/
     u10-mercado-valores-3.js  (puntos 7.8-9 de «Mercado de valores» del apunte de Gaspar)
     casos.js                  unidad especial de casos (tipo:'casos'): un caso por sección, con ficha
                               (ver «Casos vistos en clases»)
+  dipr/                       (activa: false hasta tener contenido suficiente; plan en docs/plan-dipr.md)
+    materia.js                unidades pg1–pg5 (Parte General) y pe1–pe10 (Parte Especial); las sin archivo
+                              se ven como «Próximamente». Ids pg*/pe*, número de unidad según el programa
+    pg1-introduccion.js       caps. 1-2 del apunte oficial (nociones, sectores, fuentes, CDIPr y su reserva)
+    pe1-estatuto-personal.js  cap. 3, I-II (estatuto personal: tesis sobre el art. 15 CC; lex societatis)
+    pe2-estatuto-real.js      cap. 3, III (estatuto real, art. 16 CC, conflicto móvil, art. 955)
+    pe3-matrimonio.js         cap. 3, IV (matrimonio transfronterizo: arts. 80-84 LMC, art. 135 CC)
 ```
 
 ## Plan de trabajo (seguir siempre este orden)
@@ -128,6 +139,15 @@ materias/
 - Cambios al `motor/` (por ejemplo, modo oscuro) van en un pull request separado de los de contenido.
 
 ## Pendientes conocidos
+- DIPr / pg1: «Evolución del DIPr» (programa I.1.4) no está en el apunte oficial recibido. Lukas y Tomás listan
+  cuatro ámbitos del DIPr (agregan nacionalidad y condición de los extranjeros); el oficial, tres sectores (callout).
+- DIPr / pe1: condición jurídica de los extranjeros, pendiente. Lukas y Tomás atribuyen la tesis dominante sobre el
+  art. 15 a Villarroel y otros autores; el oficial, a la doctrina tradicional y a Gesche. Sobre la capacidad, hablan
+  de un «efecto sustancial» que el oficial no recoge (callouts).
+- DIPr / pe2: Lukas y Tomás escriben «Moreno Litón»; el oficial, «Fiscal con Moreno, Melitón Jaime» (callout). Sus
+  pasajes sobre muebles en tránsito y su tabla del CDIPr sobre concesiones y servidumbres no se usaron.
+- DIPr / pe3: el apunte oficial fecha la sentencia del TC (Vera e Ibars, Rol 7.774-2019) el 4 de junio de 2020 en el
+  texto y el 25 de junio de 2020 en la nota 64 (callout). Lukas y Tomás citan una «Ley 18.101» que no se usó.
 - U1 3.8.4.2: las diapositivas/apuntes de clase atribuyen la crítica a la propuesta de Jackson al Banco
   Central y la ABIF; el apunte completo, al Banco Central y la CMF (callout amarillo en la página).
 - U7: descuento y factoring (clase de profesora invitada; falta material). La edición de
