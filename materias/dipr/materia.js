@@ -23,8 +23,8 @@ Estudio.registrarMateria({
     { id: 'pe4', numero: 9, bloque: 'Parte Especial', titulo: 'Sucesión transfronteriza', archivo: 'pe4-sucesion.js' },
     { id: 'pe5', numero: 10, bloque: 'Parte Especial', titulo: 'Forma de los actos y contratos internacionales', archivo: 'pe5-forma-contratos.js' },
     { id: 'pe6', numero: 11, bloque: 'Parte Especial', titulo: 'Responsabilidad civil transfronteriza', archivo: 'pe6-responsabilidad.js' },
-    { id: 'pe7', numero: 12, bloque: 'Parte Especial', titulo: 'Competencia judicial internacional' },
-    { id: 'pe8', numero: 13, bloque: 'Parte Especial', titulo: 'Eficacia extraterritorial de actos y decisiones extranjeras' },
+    { id: 'pe7', numero: 12, bloque: 'Parte Especial', titulo: 'Competencia judicial internacional', archivo: 'pe7-competencia.js' },
+    { id: 'pe8', numero: 13, bloque: 'Parte Especial', titulo: 'Eficacia extraterritorial de actos y decisiones extranjeras', archivo: 'pe8-eficacia.js' },
     { id: 'pe9', numero: 14, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional I' },
     { id: 'pe10', numero: 15, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional II' }
   ],

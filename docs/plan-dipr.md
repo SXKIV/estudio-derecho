@@ -43,7 +43,8 @@ En el computador, en `apuntes/dipr/` dentro del repo. Esa carpeta, los PDF y los
      `pe2` Estatuto real, `pe3` Matrimonio transfronterizo). Las demás unidades se ven como «Próximamente».
    - **Tanda 2: lista** (`pe4` Sucesión, `pe5` Forma de los actos y contratos internacionales, `pe6` Responsabilidad
      civil; solo apunte oficial, porque los de Lukas y Tomás no cubren esas clases).
-   - Tanda 3: `pe7`–`pe8` (competencia judicial internacional, eficacia de decisiones extranjeras).
+   - **Tanda 3: lista** (`pe7` Competencia judicial internacional, `pe8` Eficacia extraterritorial de actos y decisiones
+     extranjeras; solo apunte oficial, caps. 4 y 5).
    - Tanda 4: `pe9`–`pe10` (arbitraje comercial internacional).
    - Parte General (`pg2`–`pg5`): cuando llegue el apunte oficial de esa parte.
 3. **Mejoras del motor** (una rama `motor/…` por mejora, en paralelo al contenido o después). Ver punto 4.

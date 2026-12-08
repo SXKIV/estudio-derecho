@@ -103,6 +103,9 @@ materias/
     pe5-forma-contratos.js    cap. 3, VI-VII (forma de los actos, art. 17 CC; contratos internacionales,
                               art. 113 CCom, CISG y Principios de La Haya)
     pe6-responsabilidad.js    cap. 3, VIII (responsabilidad civil: arts. 167-168 y 323 CDIPr, Rivas Nielsen)
+    pe7-competencia.js        cap. 4 (competencia judicial internacional: inmunidad, sumisión, Holzmann con
+                              Gainsborg, art. 134 COT extrapolado, arts. 318-326 y 394 CDIPr, Tompkins)
+    pe8-eficacia.js           cap. 5 (reconocimiento, exequátur arts. 243-251 CPC, apostilla y legalización)
 ```
 
 ## Plan de trabajo (seguir siempre este orden)
@@ -153,6 +156,11 @@ materias/
   pasajes sobre muebles en tránsito y su tabla del CDIPr sobre concesiones y servidumbres no se usaron.
 - DIPr / pe3: el apunte oficial fecha la sentencia del TC (Vera e Ibars, Rol 7.774-2019) el 4 de junio de 2020 en el
   texto y el 25 de junio de 2020 en la nota 64 (callout). Lukas y Tomás citan una «Ley 18.101» que no se usó.
+- DIPr / pe7: el apunte oficial fecha Marlex en 2007 en el párr. 580 y el 28 de julio de 2008 (Rol 2026-2007) en el
+  párr. 475 y la nota 236 (callout).
+- DIPr / pe8: el apunte oficial fecha la Convención de Panamá en 1976 (párr. 652) y en 1975 (párr. 565). El párr. 645
+  dice que no se reconoce la sentencia si los tribunales chilenos eran competentes; los párrs. 659-660 llaman a eso
+  interpretación restrictiva y dicen que la amplia es la más recurrente (callouts).
 - U1 3.8.4.2: las diapositivas/apuntes de clase atribuyen la crítica a la propuesta de Jackson al Banco
   Central y la ABIF; el apunte completo, al Banco Central y la CMF (callout amarillo en la página).
 - U7: descuento y factoring (clase de profesora invitada; falta material). La edición de
