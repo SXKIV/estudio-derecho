@@ -45,7 +45,8 @@ En el computador, en `apuntes/dipr/` dentro del repo. Esa carpeta, los PDF y los
      civil; solo apunte oficial, porque los de Lukas y Tomás no cubren esas clases).
    - **Tanda 3: lista** (`pe7` Competencia judicial internacional, `pe8` Eficacia extraterritorial de actos y decisiones
      extranjeras; solo apunte oficial, caps. 4 y 5).
-   - Tanda 4: `pe9`–`pe10` (arbitraje comercial internacional).
+   - **Tanda 4: lista** (`pe9` y `pe10` Arbitraje comercial internacional I y II; solo apunte oficial, cap. 6). Con ella
+     queda completa la Parte Especial.
    - Parte General (`pg2`–`pg5`): cuando llegue el apunte oficial de esa parte.
 3. **Mejoras del motor** (una rama `motor/…` por mejora, en paralelo al contenido o después). Ver punto 4.
 4. **Activar** DIPr en `materias/registro.js` (`activa: true`) cuando tenga contenido suficiente para compartir.

@@ -25,8 +25,8 @@ Estudio.registrarMateria({
     { id: 'pe6', numero: 11, bloque: 'Parte Especial', titulo: 'Responsabilidad civil transfronteriza', archivo: 'pe6-responsabilidad.js' },
     { id: 'pe7', numero: 12, bloque: 'Parte Especial', titulo: 'Competencia judicial internacional', archivo: 'pe7-competencia.js' },
     { id: 'pe8', numero: 13, bloque: 'Parte Especial', titulo: 'Eficacia extraterritorial de actos y decisiones extranjeras', archivo: 'pe8-eficacia.js' },
-    { id: 'pe9', numero: 14, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional I' },
-    { id: 'pe10', numero: 15, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional II' }
+    { id: 'pe9', numero: 14, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional I', archivo: 'pe9-arbitraje-1.js' },
+    { id: 'pe10', numero: 15, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional II', archivo: 'pe10-arbitraje-2.js' }
   ],
   /* El chat suma estas palabras a la búsqueda cuando aparece la clave */
   sinonimos: {

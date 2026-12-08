@@ -106,6 +106,9 @@ materias/
     pe7-competencia.js        cap. 4 (competencia judicial internacional: inmunidad, sumisión, Holzmann con
                               Gainsborg, art. 134 COT extrapolado, arts. 318-326 y 394 CDIPr, Tompkins)
     pe8-eficacia.js           cap. 5 (reconocimiento, exequátur arts. 243-251 CPC, apostilla y legalización)
+    pe9-arbitraje-1.js        cap. 6, I-VIII (arbitraje comercial internacional: LACI, CNY, ámbito, principios,
+                              acuerdo arbitral)
+    pe10-arbitraje-2.js       cap. 6, IX-XII (competencia arbitral, derecho aplicable al fondo, nulidad y ejecución)
 ```
 
 ## Plan de trabajo (seguir siempre este orden)
@@ -161,6 +164,8 @@ materias/
 - DIPr / pe8: el apunte oficial fecha la Convención de Panamá en 1976 (párr. 652) y en 1975 (párr. 565). El párr. 645
   dice que no se reconoce la sentencia si los tribunales chilenos eran competentes; los párrs. 659-660 llaman a eso
   interpretación restrictiva y dicen que la amplia es la más recurrente (callouts).
+- DIPr / pe9: el apunte oficial describe las directrices IBA sobre conflictos de intereses con listas «verdes, naranjas
+  o rojas» y luego con una «lista amarilla» intermedia (párr. 707, callout).
 - U1 3.8.4.2: las diapositivas/apuntes de clase atribuyen la crítica a la propuesta de Jackson al Banco
   Central y la ABIF; el apunte completo, al Banco Central y la CMF (callout amarillo en la página).
 - U7: descuento y factoring (clase de profesora invitada; falta material). La edición de
