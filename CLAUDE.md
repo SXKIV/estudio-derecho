@@ -3,8 +3,8 @@
 ## Qué es este proyecto
 Página de estudio para ramos de Derecho UC, hecha por estudiantes para estudiantes.
 Primera materia: Financiamiento de la Empresa (DER010C), para el examen oral (ya rendido y aprobado;
-su contenido se mantiene publicado). Segunda materia, en preparación: Derecho Internacional Privado
-(`dipr`; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
+su contenido se mantiene publicado). Segunda materia, publicada: Derecho Internacional Privado
+(`dipr`: Parte Especial completa, Parte General pendiente; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
 (Civil, Tributario…).
 
 Se publica con GitHub Pages desde la rama `main` y se comparte con amigos.
@@ -74,7 +74,7 @@ motor/                      igual para todas las materias — no depende del con
                               (Saltar, Esc o clic fuera). Se vuelve a ver con «Ver la guía rápida» en el inicio
 materias/
   registro.js                 lista de materias de la portada (solo se muestran y se abren las de
-                              activa: true; DIPr y Tributario están en false hasta tener contenido)
+                              activa: true; DIPr está activa; Tributario, en false hasta tener contenido)
   financiamiento/
     materia.js                nombre, color, unidades, sinónimos del chat
     u1-dinero-ley18010.js     una unidad por archivo
@@ -92,7 +92,7 @@ materias/
     u10-mercado-valores-3.js  (puntos 7.8-9 de «Mercado de valores» del apunte de Gaspar)
     casos.js                  unidad especial de casos (tipo:'casos'): un caso por sección, con ficha
                               (ver «Casos vistos en clases»)
-  dipr/                       (activa: false hasta tener contenido suficiente; plan en docs/plan-dipr.md)
+  dipr/                       (activa: true desde la tanda 4; plan en docs/plan-dipr.md)
     materia.js                unidades pg1–pg5 (Parte General) y pe1–pe10 (Parte Especial); las sin archivo
                               se ven como «Próximamente». Ids pg*/pe*, número de unidad según el programa
     pg1-introduccion.js       caps. 1-2 del apunte oficial (nociones, sectores, fuentes, CDIPr y su reserva)

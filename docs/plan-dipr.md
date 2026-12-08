@@ -49,7 +49,8 @@ En el computador, en `apuntes/dipr/` dentro del repo. Esa carpeta, los PDF y los
      queda completa la Parte Especial.
    - Parte General (`pg2`–`pg5`): cuando llegue el apunte oficial de esa parte.
 3. **Mejoras del motor** (una rama `motor/…` por mejora, en paralelo al contenido o después). Ver punto 4.
-4. **Activar** DIPr en `materias/registro.js` (`activa: true`) cuando tenga contenido suficiente para compartir.
+4. **Activar** DIPr en `materias/registro.js` (`activa: true`): **lista**, con la Parte Especial completa (la Parte
+   General `pg2`–`pg5` sigue como «Próximamente»).
 
 Lista de arreglos ya identificados por el usuario: _pendiente de anotar aquí_ (cada uno será un PR de
 motor, separado del contenido).
