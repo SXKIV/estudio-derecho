@@ -101,7 +101,7 @@ motor/                      igual para todas las materias — no depende del con
                               (Saltar, Esc o clic fuera). Se vuelve a ver con «Ver la guía rápida» en el inicio
 materias/
   registro.js                 lista de materias de la portada (solo se muestran y se abren las de
-                              activa: true; DIPr está activa; Tributario, en false hasta tener contenido)
+                              activa: true; DIPr y licencia-profesional están activas; Tributario, en false hasta tener contenido)
   financiamiento/
     materia.js                nombre, color, unidades, sinónimos del chat
     u1-dinero-ley18010.js     una unidad por archivo
@@ -136,6 +136,16 @@ materias/
     pe9-arbitraje-1.js        cap. 6, I-VIII (arbitraje comercial internacional: LACI, CNY, ámbito, principios,
                               acuerdo arbitral)
     pe10-arbitraje-2.js       cap. 6, IX-XII (competencia arbitral, derecho aplicable al fondo, nulidad y ejecución)
+  licencia-profesional/       (activa: true desde la tanda 1; plan en docs/plan-licencia-profesional.md)
+    materia.js                acento negro (colorOscuro gris claro); unidades c1-c12, sen1-sen2 (Común), bus1-bus2 (A2)
+                              y cam1-cam3 (A4); las sin archivo, «Próximamente». numero = orden en la página
+    c1-definiciones.js        cap. 1, pp. 13-26 (generales, vía y vehículo)
+    c2-via.js                 cap. 2, pp. 29-39 (uso de la vía, velocidad, adelantar, virar, estacionar,
+                              preferencia, emergencias, hechizos, peatones)
+    c3-documentos-luces.js    pp. 40-43 y 45-48 (documentos, permiso, revisión técnica, SOAP, luces, elementos)
+    c6-conductor.js           pp. 99-132 (capacidades, alcohol, drogas, fatiga, salud, distracción, riesgos
+                              laborales, ergonomía, cargas)
+    c7-infracciones.js        pp. 133-140 (delitos, infracciones y multas, suspensión, alcohol, responsables)
 ```
 
 ## Plan de trabajo (seguir siempre este orden)
@@ -184,6 +194,13 @@ materias/
   entregada por el usuario cambió (callout amarillo). Las marcas «Sólo licencias Clases …» salen del índice; en el
   cuerpo casi no se leen como texto: confirmarlas en las páginas de cada tanda.
 - Licencia profesional: prioridad entre temas, pendiente hasta que el usuario se inscriba en una escuela.
+- Licencia profesional / c7: el libro califica «detener o estacionar en puentes, túneles, cuestas, curvas o cruces» como
+  grave (n.° 10, p. 134) y como menos grave (n.° 23, p. 137), y «detener en doble fila» como grave (n.° 26, p. 135) y
+  menos grave (n.° 9, p. 136) (callout). No se preguntó la calificación salvo para preguntar qué dice el libro.
+- Licencia profesional / c7: el libro da la tolerancia de 5 km/h para denunciar excesos de velocidad (p. 137) pero no
+  dice cómo se combina con los tramos de exceso (hasta 10, 11-20, más de 20 km/h).
+- Licencia profesional / c6: el libro usa «gramos por mil» para los límites legales de alcohol (p. 103) y «g/l» en la
+  tabla de efectos (p. 104); no califica dosificaciones de 0,3 o menos.
 - DIPr / pg1: «Evolución del DIPr» (programa I.1.4) no está en el apunte oficial recibido. Lukas y Tomás listan
   cuatro ámbitos del DIPr (agregan nacionalidad y condición de los extranjeros); el oficial, tres sectores (callout).
 - DIPr / pe1: condición jurídica de los extranjeros, pendiente. Lukas y Tomás atribuyen la tesis dominante sobre el
