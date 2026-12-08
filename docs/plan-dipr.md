@@ -39,6 +39,12 @@ En el computador, en `apuntes/dipr/` dentro del repo. Esa carpeta, los PDF y los
 2. **Crear la materia** (rama `materia/dipr`): `/nueva-materia dipr "Derecho Internacional Privado"`.
    Primero, la tabla de unidades, fuentes y pendientes; esperar el visto bueno. Construir **por tandas**
    (p. ej. `materia.js` + U1–U3 en el primer PR, luego el resto) para revisar cómodo en Live Server.
+   - **Tanda 1: lista** (`materia.js`, `pg1` Introducción y fuentes, `pe1` Estatuto personal y lex societatis,
+     `pe2` Estatuto real, `pe3` Matrimonio transfronterizo). Las demás unidades se ven como «Próximamente».
+   - Tanda 2: `pe4`–`pe6` (sucesión, forma de los actos y contratos, responsabilidad civil).
+   - Tanda 3: `pe7`–`pe8` (competencia judicial internacional, eficacia de decisiones extranjeras).
+   - Tanda 4: `pe9`–`pe10` (arbitraje comercial internacional).
+   - Parte General (`pg2`–`pg5`): cuando llegue el apunte oficial de esa parte.
 3. **Mejoras del motor** (una rama `motor/…` por mejora, en paralelo al contenido o después). Ver punto 4.
 4. **Activar** DIPr en `materias/registro.js` (`activa: true`) cuando tenga contenido suficiente para compartir.
 
@@ -76,8 +82,8 @@ Propuestas, de menor a mayor esfuerzo:
 
 ## 6. Próximo paso
 
-1. Copiar el material en `apuntes/dipr/`.
-2. Dar profesores, sigla, tipo de examen y quién hizo los apuntes.
+1. ~~Copiar el material en `apuntes/dipr/`.~~ Hecho (mapa de los Materiales I–IV en `apuntes/dipr/indice-materiales.md`).
+2. ~~Dar profesores, sigla, tipo de examen y quién hizo los apuntes.~~ Hecho.
 3. Anotar en el punto 3 la lista de arreglos identificados.
 4. Elegir si se parte por el skeleton y la carga en paralelo (rápidos) o directo con el contenido.
 5. En una conversación nueva: `git checkout main && git pull`, leer `CLAUDE.md` y este archivo, y seguir el punto 3.
