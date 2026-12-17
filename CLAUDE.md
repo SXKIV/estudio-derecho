@@ -126,6 +126,8 @@ materias/
     materia.js                unidades pg1–pg6 (Parte General) y pe1–pe10 (Parte Especial); las sin archivo
                               se ven como «Próximamente». Ids pg*/pe*, numero = orden en la página (pg6 es la 4)
     pg1-introduccion.js       caps. 1-2 del apunte oficial (nociones, sectores, fuentes, CDIPr y su reserva)
+    pg2-norma-conflicto.js    programa 2.1-2.3 e introducción a 2.4 (norma de conflicto, tratados y lex mercatoria, factores
+                              de conexión, críticas al método; Villarroel, caps. III-IV)
     pg3-reenvio-calificacion.js  programa 2.4.1-2.4.2 (reenvío y calificación; Villarroel, caps. V-VI)
     pg6-cuestion-previa-conflicto-movil.js  programa 2.4.3-2.4.6 (cuestión previa, dépeçage, plurilegislativos y
                               problemas temporales; Villarroel, caps. VII-VIII)
@@ -211,8 +213,11 @@ materias/
   tabla de efectos (p. 104); no califica dosificaciones de 0,3 o menos.
 - DIPr / pg1: «Evolución del DIPr» (programa I.1.4) no está en el apunte oficial recibido. Lukas y Tomás listan
   cuatro ámbitos del DIPr (agregan nacionalidad y condición de los extranjeros); el oficial, tres sectores (callout).
-- DIPr / Parte General: faltan `pg2` (2.1-2.3) y `pg5` (3-4), y la clase 3 del curso. «Ordenamientos
+- DIPr / Parte General: faltan `pg5` (3-4) y la clase 3 del curso. «Ordenamientos
   plurilegislativos» (2.4.5) casi no está en el material: la sección de pg6 trae solo menciones del manual (callout).
+- DIPr / pg2: ninguna fuente define «normas atributivas y sustantivas» (programa 2.1): se leyó como norma de conflicto y
+  norma material (nota en la página). Lukas y Tomás presentan el «falso conflicto» como fundamento de Milliken v. Pratt;
+  según la clase 2, fue la ley del lugar de celebración y el falso conflicto es de Currie (callout).
 - DIPr / pg3: Lukas y Tomás dicen que la doctrina estima que Chile rechaza el reenvío; el manual y la clase 6, que la
   aceptación jurisprudencial sigue vigente. El resultado de Bartholo difiere entre Lukas y Tomás (lex fori) y la clase 4
   (lex causae) (callouts).
