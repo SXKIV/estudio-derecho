@@ -52,12 +52,13 @@ En el computador, en `apuntes/dipr/` dentro del repo. Esa carpeta, los PDF y los
      `pg6`) y las siguientes corrieron un número. No llegó apunte oficial de la Parte General: se usan las clases del
      curso (2 y 4–12; falta la 3), los apuntes de Lukas y Tomás y el manual de Villarroel (2ª ed., 2015).
    - **Tanda 6: lista** (rama `materia/dipr-norma-conflicto`: `pg2`, programa 2.1–2.3 e introducción a 2.4).
-   - Tanda 7, pendiente: `pg5` (programa 3–4) y «Evolución del DIPr» (1.4) al final de `pg1`.
+   - **Tanda 7: lista** (rama `materia/dipr-metodos`: `pg5`, programa 3–4, y «Evolución del DIPr», 1.4, al final de `pg1`).
+     Con ella queda completa la Parte General.
    - Después, solo si el manual lo trata: vacíos de la Parte Especial como «Profundización (Villarroel)» (condición
      jurídica de los extranjeros, exhortos).
 3. **Mejoras del motor** (una rama `motor/…` por mejora, en paralelo al contenido o después). Ver punto 4.
 4. **Activar** DIPr en `materias/registro.js` (`activa: true`): **lista**, con la Parte Especial completa (la Parte
-   General se completa por tandas; `pg5` sigue como «Próximamente»).
+   General se completó después, en las tandas 5 a 7).
 
 Lista de arreglos ya identificados por el usuario: _pendiente de anotar aquí_ (cada uno será un PR de
 motor, separado del contenido).
