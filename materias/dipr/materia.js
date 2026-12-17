@@ -18,7 +18,7 @@ Estudio.registrarMateria({
     { id: 'pg3', numero: 3, bloque: 'Parte General', titulo: 'Reenvío y calificación', archivo: 'pg3-reenvio-calificacion.js' },
     { id: 'pg6', numero: 4, bloque: 'Parte General', titulo: 'Cuestión previa, dépeçage y conflicto móvil', archivo: 'pg6-cuestion-previa-conflicto-movil.js' },
     { id: 'pg4', numero: 5, bloque: 'Parte General', titulo: 'Derecho extranjero, orden público y fraude a la ley', archivo: 'pg4-derecho-extranjero-excepciones.js' },
-    { id: 'pg5', numero: 6, bloque: 'Parte General', titulo: 'Método material y normas de aplicación necesaria' },
+    { id: 'pg5', numero: 6, bloque: 'Parte General', titulo: 'Método material y normas de aplicación necesaria', archivo: 'pg5-metodo-material-policia.js' },
     { id: 'pe1', numero: 7, bloque: 'Parte Especial', titulo: 'Estatuto personal y lex societatis', archivo: 'pe1-estatuto-personal.js' },
     { id: 'pe2', numero: 8, bloque: 'Parte Especial', titulo: 'Estatuto real', archivo: 'pe2-estatuto-real.js' },
     { id: 'pe3', numero: 9, bloque: 'Parte Especial', titulo: 'Matrimonio transfronterizo', archivo: 'pe3-matrimonio.js' },
@@ -95,7 +95,14 @@ Estudio.registrarMateria({
     'depecage': 'desmembramiento fraccionamiento',
     'derecho extranjero': 'naturaleza hecho derecho convenio uruguay prueba casacion',
     'uruguay': 'convenio aplicacion informacion derecho extranjero',
-    'bauffremont': 'fraude a la ley princesa inoponibilidad'
+    'bauffremont': 'fraude a la ley princesa inoponibilidad',
+    'boll': 'educacion protectora tutela suecia policia',
+    'francescakis': 'policia inversion razonamiento aplicacion inmediata',
+    'norma de policia': 'aplicacion necesaria inmediata finalista formalista',
+    'narcisismo': 'mayer clasificacion aplicacion necesaria',
+    'estatutarios': 'teoria estatutos bartolo baldo argentre',
+    'montevideo': 'tratados 1888 domicilio unificacion',
+    'cidip': 'conferencias interamericanas panama montevideo la paz'
   },
   preguntasChat: ['¿Cuáles son los tres sectores del DIPr?', '¿Qué es el Código de Bustamante?', '¿Qué tesis existen sobre el estatuto personal?', '¿Qué es la lex situs?', '¿Qué ley rige el divorcio?']
 });

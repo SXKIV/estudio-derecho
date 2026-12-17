@@ -4,7 +4,7 @@
 Página de estudio para ramos de Derecho UC, hecha por estudiantes para estudiantes.
 Primera materia: Financiamiento de la Empresa (DER010C), para el examen oral (ya rendido y aprobado;
 su contenido se mantiene publicado). Segunda materia, publicada: Derecho Internacional Privado
-(`dipr`: Parte Especial completa, Parte General en curso; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
+(`dipr`: Parte General y Parte Especial completas; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
 (Civil, Tributario…). Tercera materia, en preparación y la primera no jurídica: el examen teórico de las licencias
 profesionales Clase A2 y Clase A4 (`licencia-profesional`; plan en `docs/plan-licencia-profesional.md`), para
 probar que la página sirve para cualquier área.
@@ -125,7 +125,8 @@ materias/
   dipr/                       (activa: true desde la tanda 4; plan en docs/plan-dipr.md)
     materia.js                unidades pg1–pg6 (Parte General) y pe1–pe10 (Parte Especial); las sin archivo
                               se ven como «Próximamente». Ids pg*/pe*, numero = orden en la página (pg6 es la 4)
-    pg1-introduccion.js       caps. 1-2 del apunte oficial (nociones, sectores, fuentes, CDIPr y su reserva)
+    pg1-introduccion.js       caps. 1-2 del apunte oficial (nociones, sectores, fuentes, CDIPr y su reserva); al final,
+                              programa 1.4, evolución del DIPr (Villarroel, pp. 38-43, 184-187 y 457-460)
     pg2-norma-conflicto.js    programa 2.1-2.3 e introducción a 2.4 (norma de conflicto, tratados y lex mercatoria, factores
                               de conexión, críticas al método; Villarroel, caps. III-IV)
     pg3-reenvio-calificacion.js  programa 2.4.1-2.4.2 (reenvío y calificación; Villarroel, caps. V-VI)
@@ -133,6 +134,8 @@ materias/
                               problemas temporales; Villarroel, caps. VII-VIII)
     pg4-derecho-extranjero-excepciones.js  programa 2.5-2.6 (derecho extranjero, orden público y fraude a la ley;
                               Villarroel, caps. IX-XII)
+    pg5-metodo-material-policia.js  programa 3-4 (método material y normas de policía; clase 12; Villarroel,
+                              caps. XIII-XIV)
     pe1-estatuto-personal.js  cap. 3, I-II (estatuto personal: tesis sobre el art. 15 CC; lex societatis)
     pe2-estatuto-real.js      cap. 3, III (estatuto real, art. 16 CC, conflicto móvil, art. 955)
     pe3-matrimonio.js         cap. 3, IV (matrimonio transfronterizo: arts. 80-84 LMC, art. 135 CC)
@@ -211,9 +214,9 @@ materias/
   dice cómo se combina con los tramos de exceso (hasta 10, 11-20, más de 20 km/h).
 - Licencia profesional / c6: el libro usa «gramos por mil» para los límites legales de alcohol (p. 103) y «g/l» en la
   tabla de efectos (p. 104); no califica dosificaciones de 0,3 o menos.
-- DIPr / pg1: «Evolución del DIPr» (programa I.1.4) no está en el apunte oficial recibido. Lukas y Tomás listan
-  cuatro ámbitos del DIPr (agregan nacionalidad y condición de los extranjeros); el oficial, tres sectores (callout).
-- DIPr / Parte General: faltan `pg5` (3-4) y la clase 3 del curso. «Ordenamientos
+- DIPr / pg1: «Evolución del DIPr» (programa 1.4) no está en el apunte oficial: sale del manual. Lukas y Tomás remontan
+  los estatutos al siglo XVI; el manual, a los siglos XIII-XV (pp. 186 y 459) (callout). Lukas y Tomás listan cuatro ámbitos del DIPr (agregan nacionalidad y condición de los extranjeros); el oficial, tres sectores (callout).
+- DIPr / Parte General: falta la clase 3 del curso. «Ordenamientos
   plurilegislativos» (2.4.5) casi no está en el material: la sección de pg6 trae solo menciones del manual (callout).
 - DIPr / pg2: ninguna fuente define «normas atributivas y sustantivas» (programa 2.1): se leyó como norma de conflicto y
   norma material (nota en la página). Lukas y Tomás presentan el «falso conflicto» como fundamento de Milliken v. Pratt;
@@ -223,6 +226,10 @@ materias/
   (lex causae) (callouts).
 - DIPr / pg6: el manual dice que Chile suscribió y no ratificó la Convención Interamericana sobre Normas Generales
   (p. 87) y que no la ha suscrito ni ratificado (p. 145) (callout).
+- DIPr / pg5: la fórmula «interviene un servicio público o autoridad del foro» es de Loussouarn y Bourel según la clase 12
+  y de Lerebours-Pigeonnière según el manual (p. 169). La clase 12 y el manual tratan las normas laborales y de consumo como
+  de policía; el apunte oficial (párrs. 418-420) dice que no lo son automáticamente (callouts). La pauta del ejercicio de la
+  clase 12 no está en el material: la solución de la página es propia (callout).
 - DIPr / pg4: Villarroel extiende el convenio con Uruguay (1984) a todo derecho extranjero; según Lukas y Tomás, el
   profesor discrepa. Derecho extranjero inaccesible: mayor probabilidad (clase 10 y manual) o lex fori y equidad (Lukas y
   Tomás). La clase 10 pone a Duncker contra la casación por ley extranjera mal interpretada; el manual (p. 123), a favor
