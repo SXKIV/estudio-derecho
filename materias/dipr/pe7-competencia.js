@@ -1,10 +1,10 @@
-/* Unidad 12 — Competencia judicial internacional (Parte Especial).
+/* Unidad 13 — Competencia judicial internacional (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Cuarto
    (Competencia judicial internacional, párrs. 473-633). Los apuntes de Lukas y Tomás no cubren estas clases.
    Orden y numeración: los del apunte oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe7', numero: 12, bloque: 'Parte Especial',
+    id: 'pe7', numero: 13, bloque: 'Parte Especial',
     titulo: 'Competencia judicial internacional',
     resumen: 'Jurisdicción, competencia y competencia judicial internacional; sus siete características. Límites: inmunidad de jurisdicción (jure imperii y jure gestionis; Alemania c. Italia) y pactos de sumisión. Forum shopping, procedimientos paralelos y sus mecanismos (forum non conveniens, anti-suit injunctions, litispendencia). Estructura de la norma y foros. Sistema chileno: Holzmann con Gainsborg y el orden de análisis; validez y requisitos de la sumisión (arts. 318-319 CDIPr); inmunidad (D.L. 2.349); arts. 323-326 CDIPr; extrapolación de la regla del domicilio (Bangert con Grob, Marlex); test del domicilio; litispendencia internacional (art. 394 CDIPr, Tompkins).',
     lecturas: 'Apunte oficial del curso, Capítulo Cuarto (Competencia judicial internacional), párrs. 473-633. El apunte se apoya, entre otros, en Calvo Caravaca y Carrascosa (2017), Maturana, Colombo, Villarroel y Villarroel (2015), Ramírez Necochea, Gallegos y Ried. Fallos: CS, Holzmann con Gainsborg (1950); CS, Bangert con Grob (1964); CS, Broom y Cía. con Exportadora Frutícola Antumalal (1999); CS, State Street Bank con Inversiones Errázuriz (2007); CS, Marlex con European Industrial Engineering (2008); CS, Zavala Farfán con Consulado de Argentina (2023); 29° Juzgado Civil de Santiago, CCPartners con Inchcape (2025); Juzgado de Letras de Puerto Varas, Tompkins (2018); CIJ, Alemania c. Italia (2012); High Court inglesa, Joyvio con Isidoro (2024). Los apuntes de Lukas y Tomás no cubren estas clases. El orden y la numeración siguen el apunte oficial.',

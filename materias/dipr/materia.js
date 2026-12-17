@@ -1,8 +1,9 @@
 /* Configuración de la materia Derecho Internacional Privado (DER012C).
    Las unidades sin "archivo" aparecen como "Próximamente".
    Fuente base: «Curso de Derecho Internacional Privado. Parte Especial» (apunte oficial del curso, 2026).
-   Complemento: apuntes de clases de Lukas y Tomás. La Parte General (pg2-pg5) espera su apunte oficial:
-   sus títulos son provisorios. Los ids (pg*, pe*) no dependen del número que se muestra. */
+   Complemento: apuntes de clases de Lukas y Tomás. La Parte General sigue el programa del curso y sale de las
+   clases, de esos apuntes y del manual de Carlos y Gabriel Villarroel (2ª ed., 2015).
+   Los ids (pg*, pe*) no dependen del número que se muestra. */
 Estudio.registrarMateria({
   id: 'dipr',
   nombre: 'Derecho Internacional Privado',
@@ -14,19 +15,20 @@ Estudio.registrarMateria({
   unidades: [
     { id: 'pg1', numero: 1, bloque: 'Parte General', titulo: 'Introducción y fuentes', archivo: 'pg1-introduccion.js' },
     { id: 'pg2', numero: 2, bloque: 'Parte General', titulo: 'La norma de conflicto y los factores de conexión' },
-    { id: 'pg3', numero: 3, bloque: 'Parte General', titulo: 'Problemas de aplicación de la norma de conflicto' },
-    { id: 'pg4', numero: 4, bloque: 'Parte General', titulo: 'Derecho extranjero, orden público y fraude a la ley' },
-    { id: 'pg5', numero: 5, bloque: 'Parte General', titulo: 'Método material y normas de aplicación necesaria' },
-    { id: 'pe1', numero: 6, bloque: 'Parte Especial', titulo: 'Estatuto personal y lex societatis', archivo: 'pe1-estatuto-personal.js' },
-    { id: 'pe2', numero: 7, bloque: 'Parte Especial', titulo: 'Estatuto real', archivo: 'pe2-estatuto-real.js' },
-    { id: 'pe3', numero: 8, bloque: 'Parte Especial', titulo: 'Matrimonio transfronterizo', archivo: 'pe3-matrimonio.js' },
-    { id: 'pe4', numero: 9, bloque: 'Parte Especial', titulo: 'Sucesión transfronteriza', archivo: 'pe4-sucesion.js' },
-    { id: 'pe5', numero: 10, bloque: 'Parte Especial', titulo: 'Forma de los actos y contratos internacionales', archivo: 'pe5-forma-contratos.js' },
-    { id: 'pe6', numero: 11, bloque: 'Parte Especial', titulo: 'Responsabilidad civil transfronteriza', archivo: 'pe6-responsabilidad.js' },
-    { id: 'pe7', numero: 12, bloque: 'Parte Especial', titulo: 'Competencia judicial internacional', archivo: 'pe7-competencia.js' },
-    { id: 'pe8', numero: 13, bloque: 'Parte Especial', titulo: 'Eficacia extraterritorial de actos y decisiones extranjeras', archivo: 'pe8-eficacia.js' },
-    { id: 'pe9', numero: 14, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional I', archivo: 'pe9-arbitraje-1.js' },
-    { id: 'pe10', numero: 15, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional II', archivo: 'pe10-arbitraje-2.js' }
+    { id: 'pg3', numero: 3, bloque: 'Parte General', titulo: 'Reenvío y calificación', archivo: 'pg3-reenvio-calificacion.js' },
+    { id: 'pg6', numero: 4, bloque: 'Parte General', titulo: 'Cuestión previa, dépeçage y conflicto móvil', archivo: 'pg6-cuestion-previa-conflicto-movil.js' },
+    { id: 'pg4', numero: 5, bloque: 'Parte General', titulo: 'Derecho extranjero, orden público y fraude a la ley', archivo: 'pg4-derecho-extranjero-excepciones.js' },
+    { id: 'pg5', numero: 6, bloque: 'Parte General', titulo: 'Método material y normas de aplicación necesaria' },
+    { id: 'pe1', numero: 7, bloque: 'Parte Especial', titulo: 'Estatuto personal y lex societatis', archivo: 'pe1-estatuto-personal.js' },
+    { id: 'pe2', numero: 8, bloque: 'Parte Especial', titulo: 'Estatuto real', archivo: 'pe2-estatuto-real.js' },
+    { id: 'pe3', numero: 9, bloque: 'Parte Especial', titulo: 'Matrimonio transfronterizo', archivo: 'pe3-matrimonio.js' },
+    { id: 'pe4', numero: 10, bloque: 'Parte Especial', titulo: 'Sucesión transfronteriza', archivo: 'pe4-sucesion.js' },
+    { id: 'pe5', numero: 11, bloque: 'Parte Especial', titulo: 'Forma de los actos y contratos internacionales', archivo: 'pe5-forma-contratos.js' },
+    { id: 'pe6', numero: 12, bloque: 'Parte Especial', titulo: 'Responsabilidad civil transfronteriza', archivo: 'pe6-responsabilidad.js' },
+    { id: 'pe7', numero: 13, bloque: 'Parte Especial', titulo: 'Competencia judicial internacional', archivo: 'pe7-competencia.js' },
+    { id: 'pe8', numero: 14, bloque: 'Parte Especial', titulo: 'Eficacia extraterritorial de actos y decisiones extranjeras', archivo: 'pe8-eficacia.js' },
+    { id: 'pe9', numero: 15, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional I', archivo: 'pe9-arbitraje-1.js' },
+    { id: 'pe10', numero: 16, bloque: 'Parte Especial', titulo: 'Arbitraje comercial internacional II', archivo: 'pe10-arbitraje-2.js' }
   ],
   /* El chat suma estas palabras a la búsqueda cuando aparece la clave */
   sinonimos: {
@@ -80,7 +82,16 @@ Estudio.registrarMateria({
     'orden publico': 'prohibitivo permisivo tribunal constitucional suecia',
     'vera': 'ibars tribunal constitucional matrimonio igualitario',
     'auc': 'acuerdo union civil',
-    'fraude a la ley': 'articulo 83 divorcio extranjero tres cinco años'
+    'fraude a la ley': 'articulo 83 divorcio extranjero tres cinco años bauffremont caron',
+    'reenvio': 'remision normas conflicto extranjeras grado forgo tschumi',
+    'forgo': 'reenvio primer grado baviera',
+    'tschumi': 'reenvio corte suprema',
+    'calificacion': 'lex fori lex causae bartin bartholo',
+    'cuestion previa': 'cuestion incidental equivalencia jerarquizacion ponnoucannamalle',
+    'depecage': 'desmembramiento fraccionamiento',
+    'derecho extranjero': 'naturaleza hecho derecho convenio uruguay prueba casacion',
+    'uruguay': 'convenio aplicacion informacion derecho extranjero',
+    'bauffremont': 'fraude a la ley princesa inoponibilidad'
   },
   preguntasChat: ['¿Cuáles son los tres sectores del DIPr?', '¿Qué es el Código de Bustamante?', '¿Qué tesis existen sobre el estatuto personal?', '¿Qué es la lex situs?', '¿Qué ley rige el divorcio?']
 });

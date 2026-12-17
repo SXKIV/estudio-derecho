@@ -1,10 +1,10 @@
-/* Unidad 8 — Matrimonio transfronterizo (Parte Especial).
+/* Unidad 9 — Matrimonio transfronterizo (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Tercero,
    IV (Matrimonio transfronterizo, párrs. 181-258). Complemento: apuntes de Lukas y Tomás.
    Orden y numeración: los del apunte oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe3', numero: 8, bloque: 'Parte Especial',
+    id: 'pe3', numero: 9, bloque: 'Parte Especial',
     titulo: 'Matrimonio transfronterizo',
     resumen: 'Transformación de la familia y DIPr de familia: orden público prohibitivo (TC, caso Vera e Ibars) y permisivo (Suecia y Roma III). La LMC como lex specialis frente a los arts. 15 y 17 CC. Requisitos de forma y fondo (art. 80 LMC) y sus dos correctivos. Efectos del matrimonio (art. 81 LMC) según dónde se celebró y dónde viven los cónyuges. Régimen patrimonial: art. 135 inc. 3° CC y Urizar con Dawidowicz. Alimentos (art. 82 LMC) y sus críticas. Divorcio (arts. 83 y 84 LMC): tres tesis; nulidad; reconocimiento de sentencias extranjeras: resolución judicial, orden público y fraude a la ley (3 o 5 años).',
     lecturas: 'Apunte oficial del curso, Capítulo Tercero, IV (Matrimonio transfronterizo), párrs. 181-258. Complemento: apuntes de clases de Lukas y Tomás. El apunte se apoya en Basedow (El derecho de las sociedades abiertas, 2017), Santos Belandro (2015), Picand Albónico (2006) y Villarroel y Villarroel (2015). Fallos: TC, Rol 7.774-2019 (Vera con Servicio de Registro Civil); CS, 31 de marzo de 2008, Rol 16-2008 (Urizar con Dawidowicz). El orden y la numeración siguen el apunte oficial.',

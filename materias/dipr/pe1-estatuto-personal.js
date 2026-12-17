@@ -1,4 +1,4 @@
-/* Unidad 6 — Estatuto personal y lex societatis (Parte Especial).
+/* Unidad 7 — Estatuto personal y lex societatis (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Tercero,
    I (Estatuto personal, párrs. 52-107) y II (Lex societatis, párrs. 108-137). Complemento: apuntes de Lukas y
    Tomás (clases del 22/09, 24/09 y 29/09).
@@ -6,7 +6,7 @@
    Pendiente: programa II.1.1.2 «condición jurídica de los extranjeros en Chile» (no está en el apunte). */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe1', numero: 6, bloque: 'Parte Especial',
+    id: 'pe1', numero: 7, bloque: 'Parte Especial',
     titulo: 'Estatuto personal y lex societatis',
     resumen: 'Estatuto personal: concepto, materias (estado civil y capacidad de ejercicio), domicilio frente a nacionalidad y territorialidad frente a personalidad de las leyes. Insuficiencias de los arts. 14, 15 y 60 del CC y las cinco posiciones doctrinales. Estado civil, capacidad y relaciones de familia según el art. 15. Lex societatis: por qué no es «estatuto personal», sus materias, los modelos de incorporación y sede real, la competencia regulatoria (Centros, Delaware) y la regulación chilena.',
     lecturas: 'Apunte oficial del curso, Capítulo Tercero, I (Estatuto personal) y II (Lex societatis), párrs. 52-137. Complemento: apuntes de clases de Lukas y Tomás. Lecturas del curso (Materiales III): Villarroel y Villarroel, pp. 183-227; CS, 31 de marzo de 2008, Rol 16-2008, «Urizar con Dawidowicz»; Mardones (tesis, 2014); Basedow (2017), pp. 59-67; Palavecino (2022). El orden y la numeración siguen el apunte oficial. Pendiente: condición jurídica de los extranjeros en Chile (programa), que el apunte no trata.',

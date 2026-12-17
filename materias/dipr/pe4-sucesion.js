@@ -1,10 +1,10 @@
-/* Unidad 9 — Sucesión transfronteriza (Parte Especial).
+/* Unidad 10 — Sucesión transfronteriza (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Tercero,
    V (Sucesión transfronteriza, párrs. 259-308). Los apuntes de Lukas y Tomás no cubren estas clases.
    Orden y numeración: los del apunte oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe4', numero: 9, bloque: 'Parte Especial',
+    id: 'pe4', numero: 10, bloque: 'Parte Especial',
     titulo: 'Sucesión transfronteriza',
     resumen: 'Concepto de sucesión transfronteriza; sistemas germánico, romano, mixto y de professio iuris; materias de la lex successionis. Los dos «tabúes» y la professio iuris. Competencia: arts. 148 y 149 COT, art. 27 Ley 16.271 y arts. 81 N°1 y 95 CC. Art. 955 CC: apertura, último domicilio, norma bilateral, excepción a la lex rei sitae y unidad atenuada. Excepciones: art. 15 N°2 y art. 998 CC (derecho de preferencia, sucesión testada, renuncia). Casos según domicilio y nacionalidad. Sucesión testada: arts. 1027, 1028 y 1029 CC, ológrafo y asignaciones forzosas.',
     lecturas: 'Apunte oficial del curso, Capítulo Tercero, V (Sucesión transfronteriza), párrs. 259-308. El apunte se apoya en Villarroel y Villarroel (2015), Guzmán Latorre (1997) y Picand Albónico (2020). Caso citado: Juzgado de Letras de Puerto Varas, 31 de octubre de 2018, Rol 2261-2017 (Tompkins con The Douglas R. Tompkins). Los apuntes de Lukas y Tomás no cubren estas clases. El orden y la numeración siguen el apunte oficial.',

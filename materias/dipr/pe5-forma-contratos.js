@@ -1,10 +1,10 @@
-/* Unidad 10 — Forma de los actos y contratos internacionales (Parte Especial).
+/* Unidad 11 — Forma de los actos y contratos internacionales (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Tercero,
    VI (Forma de los actos jurídicos, párrs. 309-326) y VII (Contratos internacionales, párrs. 327-424).
    Los apuntes de Lukas y Tomás no cubren estas clases. Orden y numeración: los del apunte oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe5', numero: 10, bloque: 'Parte Especial',
+    id: 'pe5', numero: 11, bloque: 'Parte Especial',
     titulo: 'Forma de los actos y contratos internacionales',
     resumen: 'Forma de los actos: formalismo y consensualidad, principios (favor negotii, conexión autónoma, libertad de forma), clases de formalidades y su estatuto, elección indirecta de la ley formal, lex locus regit actum (art. 17 CC) y las aparentes excepciones de los arts. 18 CC y 420 N°5 COT. Contratos internacionales: civil law y common law, barreras y bases institucionales del comercio, internacionalidad (CISG, Principios de La Haya, State Street), materias de la lex contractus, prelación de soluciones, elección de ley y sus formas, autonomía conflictual en Chile (art. 113 CCom, art. 16 inc. 3° CC, DL 2.349, art. 28 LACI), falta de elección y orden público.',
     lecturas: 'Apunte oficial del curso, Capítulo Tercero, VI (Forma de los actos jurídicos), párrs. 309-326, y VII (Contratos internacionales), párrs. 327-424. El apunte se apoya en Villarroel y Villarroel (2015), Vial Undurraga (2013), Basedow (2017), Grob (2016), Atiyah y los Principios de La Haya. Fallos citados: CS, 14 de mayo de 2007, Rol 2.349-2005 (State Street Bank con Inversiones Errázuriz); Industrie Chimiche Forestali con Comercial Maitencillo (CS, 2015). Los apuntes de Lukas y Tomás no cubren estas clases. El orden y la numeración siguen el apunte oficial.',
