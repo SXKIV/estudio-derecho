@@ -1,10 +1,10 @@
-/* Unidad 15 — Arbitraje comercial internacional II (Parte Especial).
+/* Unidad 16 — Arbitraje comercial internacional II (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Sexto,
    IX-XII (párrs. 790-878). Los apuntes de Lukas y Tomás no cubren estas clases. Orden y numeración: los del
    apunte oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe10', numero: 15, bloque: 'Parte Especial',
+    id: 'pe10', numero: 16, bloque: 'Parte Especial',
     titulo: 'Arbitraje comercial internacional II',
     resumen: 'Competencia del tribunal arbitral: el gateway problem, Kompetenz-Kompetenz positivo y negativo, procesos paralelos con tribunales estatales y entre tribunales arbitrales; excepción de incompetencia (art. 16 LACI) y sus causales; litispendencia. Derecho aplicable al fondo (art. 28 LACI): rechazo del reenvío, «normas de derecho», equidad, métodos sin elección de ley (envío indirecto y directo) y normas internacionalmente imperativas. Impugnación: la petición de nulidad (art. 34 LACI) y sus causales. Reconocimiento y ejecución de laudos extranjeros: exequátur y doble exequátur, requisitos (art. 35) y oposición (art. 36 LACI y art. V CNY).',
     lecturas: 'Apunte oficial del curso, Capítulo Sexto (Arbitraje comercial internacional), IX-XII, párrs. 790-878. El apunte se apoya, entre otros, en Bermann, Palavecino, el informe de la ILA (2006), Hayward (2017), Seraglini, Picand, Conejero y Vásquez Palma. Normas: arts. 8, 16, 28, 33-36 LACI; arts. II, III y V CNY; arts. 242 y 246 CPC. Fallos: CS, Transpacific Steamship con Euroamérica (1999); CA de Santiago, Rol 613-2019. Los apuntes de Lukas y Tomás no cubren estas clases. El orden y la numeración siguen el apunte oficial.',

@@ -1,10 +1,10 @@
-/* Unidad 7 — Estatuto real (Parte Especial).
+/* Unidad 8 — Estatuto real (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Tercero,
    III (Estatuto real, párrs. 138-180). Complemento: apuntes de Lukas y Tomás (clases del 29/09 y 01/10).
    Orden y numeración: los del apunte oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe2', numero: 7, bloque: 'Parte Especial',
+    id: 'pe2', numero: 8, bloque: 'Parte Especial',
     titulo: 'Estatuto real',
     resumen: 'Concepto y materias del estatuto real (derechos reales, modos de adquirir, obligaciones propter rem y posesión); dimensión in rem frente a ad rem. La lex situs: justificación y crítica. Bienes corporales, muebles desplazados y conflicto móvil (tres soluciones), normas especializadas y bienes incorporales. Art. 16 inc. 1° CC: norma unilateral, bilateralización y reglas del CDIPr. Falsa excepción del inc. 2° y verdadera excepción del art. 955. Crítica al uso del art. 16 como norma de competencia y para negar el exequátur (Fiscal con Moreno, 1999; exequátur de medida cautelar, 2010).',
     lecturas: 'Apunte oficial del curso, Capítulo Tercero, III (Estatuto real), párrs. 138-180. Complemento: apuntes de clases de Lukas y Tomás. Lecturas del curso (Materiales III): Ramírez Necochea (2009), pp. 115-121; Villarroel y Villarroel, pp. 270-294; Pablo Pérez, «Calificación del trust en el Derecho chileno» (2023); CS, 17 de noviembre de 1999, «Fiscal con Moreno, Melitón Jaime»; CS, 11 de agosto de 2010 (exequátur de medida cautelar). El orden y la numeración siguen el apunte oficial.',

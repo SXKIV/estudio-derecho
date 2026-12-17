@@ -4,7 +4,7 @@
 Página de estudio para ramos de Derecho UC, hecha por estudiantes para estudiantes.
 Primera materia: Financiamiento de la Empresa (DER010C), para el examen oral (ya rendido y aprobado;
 su contenido se mantiene publicado). Segunda materia, publicada: Derecho Internacional Privado
-(`dipr`: Parte Especial completa, Parte General pendiente; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
+(`dipr`: Parte Especial completa, Parte General en curso; plan en `docs/plan-dipr.md`). La idea es reutilizar la misma página para otras materias
 (Civil, Tributario…). Tercera materia, en preparación y la primera no jurídica: el examen teórico de las licencias
 profesionales Clase A2 y Clase A4 (`licencia-profesional`; plan en `docs/plan-licencia-profesional.md`), para
 probar que la página sirve para cualquier área.
@@ -39,7 +39,10 @@ cambia el color de acento.
     Complemento: los apuntes de clases de «Lukas» y «Tomás» (compañeros): lo confuso no se usa y, si contradicen
     al oficial, callout amarillo; se citan como «Complemento (Lukas y Tomás)». Los Materiales I–IV (~2.300 págs.)
     no se leen completos: el mapa está en `apuntes/dipr/indice-materiales.md` y se consultan puntualmente. La
-    Parte General aún no llega: sus unidades (`pg2`–`pg5`) quedan como «Próximamente». Los apuntes de Lukas y
+    Parte General (`pg2`–`pg6`) no tiene apunte oficial: sigue el orden del programa y sale de las clases del curso
+    (2 y 4–12; falta la 3), de Lukas y Tomás y del manual de Carlos y Gabriel Villarroel (*Derecho Internacional
+    Privado*, 2ª ed., 2015; se cita «Villarroel, p. N»), que es el complemento principal y resuelve las
+    inconsistencias menores; si la discrepancia es de fondo, callout amarillo. Los apuntes de Lukas y
     Tomás terminan en la clase del 01/10: desde `pe4` las unidades salen solo del apunte oficial.
   - **Licencia profesional (A2 y A4):** base, el *Libro del Nuevo Conductor Profesional* de CONASET (ed. agosto de
     2022, PDF del 02/01/2024); se cita por capítulo y página («Libro CONASET, cap. 2, p. 37»). Complemento, solo
@@ -120,9 +123,14 @@ materias/
     casos.js                  unidad especial de casos (tipo:'casos'): un caso por sección, con ficha
                               (ver «Casos vistos en clases»)
   dipr/                       (activa: true desde la tanda 4; plan en docs/plan-dipr.md)
-    materia.js                unidades pg1–pg5 (Parte General) y pe1–pe10 (Parte Especial); las sin archivo
-                              se ven como «Próximamente». Ids pg*/pe*, número de unidad según el programa
+    materia.js                unidades pg1–pg6 (Parte General) y pe1–pe10 (Parte Especial); las sin archivo
+                              se ven como «Próximamente». Ids pg*/pe*, numero = orden en la página (pg6 es la 4)
     pg1-introduccion.js       caps. 1-2 del apunte oficial (nociones, sectores, fuentes, CDIPr y su reserva)
+    pg3-reenvio-calificacion.js  programa 2.4.1-2.4.2 (reenvío y calificación; Villarroel, caps. V-VI)
+    pg6-cuestion-previa-conflicto-movil.js  programa 2.4.3-2.4.6 (cuestión previa, dépeçage, plurilegislativos y
+                              problemas temporales; Villarroel, caps. VII-VIII)
+    pg4-derecho-extranjero-excepciones.js  programa 2.5-2.6 (derecho extranjero, orden público y fraude a la ley;
+                              Villarroel, caps. IX-XII)
     pe1-estatuto-personal.js  cap. 3, I-II (estatuto personal: tesis sobre el art. 15 CC; lex societatis)
     pe2-estatuto-real.js      cap. 3, III (estatuto real, art. 16 CC, conflicto móvil, art. 955)
     pe3-matrimonio.js         cap. 3, IV (matrimonio transfronterizo: arts. 80-84 LMC, art. 135 CC)
@@ -203,6 +211,17 @@ materias/
   tabla de efectos (p. 104); no califica dosificaciones de 0,3 o menos.
 - DIPr / pg1: «Evolución del DIPr» (programa I.1.4) no está en el apunte oficial recibido. Lukas y Tomás listan
   cuatro ámbitos del DIPr (agregan nacionalidad y condición de los extranjeros); el oficial, tres sectores (callout).
+- DIPr / Parte General: faltan `pg2` (2.1-2.3) y `pg5` (3-4), y la clase 3 del curso. «Ordenamientos
+  plurilegislativos» (2.4.5) casi no está en el material: la sección de pg6 trae solo menciones del manual (callout).
+- DIPr / pg3: Lukas y Tomás dicen que la doctrina estima que Chile rechaza el reenvío; el manual y la clase 6, que la
+  aceptación jurisprudencial sigue vigente. El resultado de Bartholo difiere entre Lukas y Tomás (lex fori) y la clase 4
+  (lex causae) (callouts).
+- DIPr / pg6: el manual dice que Chile suscribió y no ratificó la Convención Interamericana sobre Normas Generales
+  (p. 87) y que no la ha suscrito ni ratificado (p. 145) (callout).
+- DIPr / pg4: Villarroel extiende el convenio con Uruguay (1984) a todo derecho extranjero; según Lukas y Tomás, el
+  profesor discrepa. Derecho extranjero inaccesible: mayor probabilidad (clase 10 y manual) o lex fori y equidad (Lukas y
+  Tomás). La clase 10 pone a Duncker contra la casación por ley extranjera mal interpretada; el manual (p. 123), a favor
+  (callouts).
 - DIPr / pe1: condición jurídica de los extranjeros, pendiente. Lukas y Tomás atribuyen la tesis dominante sobre el
   art. 15 a Villarroel y otros autores; el oficial, a la doctrina tradicional y a Gesche. Sobre la capacidad, hablan
   de un «efecto sustancial» que el oficial no recoge (callouts).

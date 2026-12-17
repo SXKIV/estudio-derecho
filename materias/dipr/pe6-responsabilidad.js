@@ -1,10 +1,10 @@
-/* Unidad 11 — Responsabilidad civil transfronteriza (Parte Especial).
+/* Unidad 12 — Responsabilidad civil transfronteriza (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Tercero,
    VIII (Responsabilidad civil transfronteriza, párrs. 425-469). Los apuntes de Lukas y Tomás no cubren estas
    clases. Orden y numeración: los del apunte oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe6', numero: 11, bloque: 'Parte Especial',
+    id: 'pe6', numero: 12, bloque: 'Parte Especial',
     titulo: 'Responsabilidad civil transfronteriza',
     resumen: 'Obligaciones extracontractuales como categoría residual; caracteres, ejemplos y diversidad de los derechos de daños; ilícitos simples, a distancia y plurilocalizados. Materias de la ley de la responsabilidad y materias excluidas. Modelos: lex loci delicti commissi (lugar de la acción) y lex damni (lugar del daño), con sus fundamentos y críticas, y teorías sobre los ilícitos a distancia. Chile: competencia por domicilio del demandado (art. 323 CDIPr, art. 134 COT) y crítica a Rivas Nielsen, Villanueva y Newcom; ley aplicable: arts. 167 y 168 CDIPr, reserva chilena, art. 14 CC y orden público (daños punitivos).',
     lecturas: 'Apunte oficial del curso, Capítulo Tercero, VIII (Responsabilidad civil transfronteriza), párrs. 425-469. El apunte se apoya en Calvo Caravaca y Carrascosa (2022), Villarroel y Villarroel (2015), Lagos Morales (2024) y Basedow (2017). Fallos: CS, Rivas Nielsen con Med-El (2013, Rol 5.969-2011); CS, Villanueva Pizarro con Transportes Cometa (2013, Rol 2.147-2013); CS, Newcom International Perú con Proveedora de Telecomunicaciones (2021, Rol 22.198-2019); TJCE, Bier con Mines de Potasse d\'Alsace (1976). Los apuntes de Lukas y Tomás no cubren estas clases. El orden y la numeración siguen el apunte oficial.',

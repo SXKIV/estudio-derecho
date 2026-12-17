@@ -1,10 +1,10 @@
-/* Unidad 13 — Eficacia extraterritorial de actos y decisiones extranjeras (Parte Especial).
+/* Unidad 14 — Eficacia extraterritorial de actos y decisiones extranjeras (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Quinto
    (párrs. 634-681). Los apuntes de Lukas y Tomás no cubren estas clases. Orden y numeración: los del apunte
    oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe8', numero: 13, bloque: 'Parte Especial',
+    id: 'pe8', numero: 14, bloque: 'Parte Especial',
     titulo: 'Eficacia extraterritorial de actos y decisiones extranjeras',
     resumen: 'El tercer pilar del DIPr: hacer valer en Chile una sentencia, laudo o documento extranjero. Reconocimiento de resoluciones, documentos y actos administrativos; reconocimiento y ejecución. Exequátur ante la Corte Suprema: sistema en cascada (tratados, reciprocidad de los arts. 243-244 CPC y regularidad internacional del art. 245 CPC, con sus cuatro requisitos); procedimiento contencioso y no contencioso (arts. 246-250 CPC) y efectos (art. 251 CPC). Documentos públicos extranjeros: apostilla (art. 345 bis CPC), legalización (art. 345 CPC), traducción (art. 347 CPC) y protocolización.',
     lecturas: 'Apunte oficial del curso, Capítulo Quinto (Eficacia extraterritorial de actos y decisiones extranjeras), párrs. 634-681. El apunte se apoya en Basedow (2017), Villarroel y Villarroel (2015) y Picand. Normas: arts. 243-251, 345, 345 bis y 347 CPC; art. 420 N°5 COT; art. 83 LMC; Convención de La Haya que suprime la legalización. Los apuntes de Lukas y Tomás no cubren estas clases. El orden y la numeración siguen el apunte oficial. La eficacia de las sentencias extranjeras de divorcio y nulidad está en la unidad de matrimonio; la de los laudos, en las de arbitraje.',

@@ -47,10 +47,16 @@ En el computador, en `apuntes/dipr/` dentro del repo. Esa carpeta, los PDF y los
      extranjeras; solo apunte oficial, caps. 4 y 5).
    - **Tanda 4: lista** (`pe9` y `pe10` Arbitraje comercial internacional I y II; solo apunte oficial, cap. 6). Con ella
      queda completa la Parte Especial.
-   - Parte General (`pg2`–`pg5`): cuando llegue el apunte oficial de esa parte.
+   - **Tanda 5: lista** (rama `materia/dipr-parte-general`: `pg3` Reenvío y calificación, `pg6` Cuestión previa, dépeçage y
+     conflicto móvil, `pg4` Derecho extranjero, orden público y fraude a la ley). La unidad 3 se dividió en dos (`pg3` y
+     `pg6`) y las siguientes corrieron un número. No llegó apunte oficial de la Parte General: se usan las clases del
+     curso (2 y 4–12; falta la 3), los apuntes de Lukas y Tomás y el manual de Villarroel (2ª ed., 2015).
+   - Tanda 6, pendiente: `pg2` (programa 2.1–2.3), `pg5` (3–4) y «Evolución del DIPr» (1.4) al final de `pg1`.
+   - Después, solo si el manual lo trata: vacíos de la Parte Especial como «Profundización (Villarroel)» (condición
+     jurídica de los extranjeros, exhortos).
 3. **Mejoras del motor** (una rama `motor/…` por mejora, en paralelo al contenido o después). Ver punto 4.
 4. **Activar** DIPr en `materias/registro.js` (`activa: true`): **lista**, con la Parte Especial completa (la Parte
-   General `pg2`–`pg5` sigue como «Próximamente»).
+   General se completa por tandas; `pg2` y `pg5` siguen como «Próximamente»).
 
 Lista de arreglos ya identificados por el usuario: _pendiente de anotar aquí_ (cada uno será un PR de
 motor, separado del contenido).

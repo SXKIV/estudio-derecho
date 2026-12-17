@@ -1,10 +1,10 @@
-/* Unidad 14 — Arbitraje comercial internacional I (Parte Especial).
+/* Unidad 15 — Arbitraje comercial internacional I (Parte Especial).
    Fuente: apunte oficial «Curso de Derecho Internacional Privado. Parte Especial» (2026), Capítulo Sexto,
    I-VIII (párrs. 682-789). Los apuntes de Lukas y Tomás no cubren estas clases. Orden y numeración: los del
    apunte oficial. */
 (function () {
   Estudio.registrarUnidad({
-    id: 'pe9', numero: 14, bloque: 'Parte Especial',
+    id: 'pe9', numero: 15, bloque: 'Parte Especial',
     titulo: 'Arbitraje comercial internacional I',
     resumen: 'Definición, ventajas y desventajas del arbitraje comercial internacional y su relación con el DIPr. Regulación: costumbre, Convención de Nueva York, Ley Modelo CNUDMI y Ley 19.971 (LACI), reglamentos y soft law (IBA). Arbitraje ad hoc e institucional. Ámbito de la LACI: arbitrabilidad (arts. 229-230 COT), comercialidad amplia (art. 2 g) e internacionalidad (art. 1). Principios: intervención mínima y sede, pro arbitri, no discriminación, Kompetenz-Kompetenz, autonomía, imparcialidad y debido proceso. Acuerdo arbitral: art. 7 LACI y art. II CNY, compromiso y cláusula compromisoria, separabilidad, ley aplicable (SulAmérica), sumisión tácita, redacción y extensión a terceros.',
     lecturas: 'Apunte oficial del curso, Capítulo Sexto (Arbitraje comercial internacional), I-VIII, párrs. 682-789. El apunte se apoya, entre otros, en Gaillard, Born (2021), Redfern y Hunter (2015), Picand y Coulon, Puga Vial y Basedow. Normas: Ley 19.971 (LACI), Convención de Nueva York de 1958 (CNY), Ley Modelo CNUDMI (1985 y 2006), arts. 229-230 COT. Fallos: SulAmérica con Enesa (Court of Appeal inglesa, 2012); Enka con Chubb (Corte Suprema inglesa, 2020); C con D (2007). Los apuntes de Lukas y Tomás no cubren estas clases. El orden y la numeración siguen el apunte oficial.',
